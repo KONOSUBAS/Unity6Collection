@@ -8,13 +8,15 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: Plants
-  m_Shader: {fileID: 4800000, guid: a199f3724579a264080271edde62e534, type: 3}
+  m_Shader: {fileID: 4800000, guid: 893493f404ddf0a4f92268c266964eaf, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
-  - ALPHA_DITHER
   - MAIN_LIGHT_CALCULATE_SHADOWS
-  m_InvalidKeywords: []
+  - _ALPHATEST_ON
+  m_InvalidKeywords:
+  - ALPHA_DITHER
+  - CLIP_NORMAL
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -26,7 +28,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 06dd9b16545e3374da4da4befc835ae8, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -45,12 +47,28 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _DissolveDistortTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveSliceDistortTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveSliceDistortTexture2:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DissolveTexture:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _EmissionMap:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _GlobalNoise:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: f337fea9165121e44acf43e513271af5, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
@@ -100,17 +118,24 @@ Material:
     m_Ints: []
     m_Floats:
     - _AOChannel: 0
+    - _AOMax: 1
+    - _AOMin: 0
     - _AOStrength: 1
     - _AddLightIntensity: 1
-    - _AlphaClip: 0
+    - _AlphaClip: 1
     - _AlphaToMask: 0
     - _AmbientStrength: 1
-    - _BendAmplitude: 0.2
+    - _BendAmplitude: 1.36
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
+    - _BlendRange: 1
+    - _BranchFreqFactor: 0
+    - _BranchMultiplier: 0.03
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
+    - _ClipFadeIntensity: 0.8
+    - _ClipNormal: 0
     - _ColorBlend: 0
     - _CrossClipFade: 0
     - _Cull: 0
@@ -122,6 +147,11 @@ Material:
     - _CutoffNearDistance: 3
     - _DetailAlbedoMapScale: 1
     - _DetailNormalMapScale: 1
+    - _DissolveAnimationSpeed: 0
+    - _DissolveFactor: 0
+    - _DissolveSliceType: 0
+    - _DissolveType: 0
+    - _DissolveWidth: 0
     - _DistanceFade: 0
     - _DistanceFadeCutOff: 0
     - _DistanceFadeFar: 20
@@ -129,20 +159,30 @@ Material:
     - _Dither: 0.2
     - _DstBlend: 0
     - _DstBlendAlpha: 0
+    - _EffectDstBlend: 0
     - _EnableFog: 0
     - _EnableGPUInstancing: 0
     - _EnvironmentReflectionStrength: 0.1
     - _EnvironmentReflections: 1
-    - _FlutterAmplitude: 0.4
+    - _FillSoft: 0
+    - _FlutterAmplitude: 0.9
     - _FresnelMask: 1
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _InteractionAmplitude: 0
+    - _LeafAmplitude: 0.34
+    - _LeafFrequency: 1.02
+    - _LeafMask: 0
+    - _LeafPivotBlend: 1
     - _MaskTex_ON: 0
     - _Metallic: 0
     - _MotionNoiseTilling: 1
-    - _MotionSpeed: 1
+    - _MotionSpeed: 2.82
+    - _NEAR_FADE_MODE_AUTO: 0
+    - _NEAR_FADE_MODE_FRAG: 0
+    - _NEAR_FADE_MODE_OBJECT: 0
+    - _NearFadeAlpha: 0
     - _NoiseJitter: 0.4
     - _NoiseScale: 0.2
     - _NoiseSetting: 0
@@ -152,6 +192,7 @@ Material:
     - _NormalUpDirWeight: 0.2
     - _OcclusionStrength: 1
     - _Parallax: 0.005
+    - _PivotAOStrength: 0.3
     - _PlantColorOptions: 0
     - _PlantPBROptions: 0
     - _PlantTranslucencyOptions: 0
@@ -166,6 +207,9 @@ Material:
     - _ShadowStrength: 0.6
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
+    - _SnowEnable: 0
+    - _SnowFoliageStableMask: 0
+    - _SnowFoliageUpDotFloor: 0.42
     - _SpecularHighlights: 1
     - _SrcBlend: 1
     - _SrcBlendAlpha: 1
@@ -182,16 +226,41 @@ Material:
     - _TransScattering: 2
     - _TransShadow: 0.5
     - _TransStrength: 1
+    - _TransmissionIntensity: 0.2
+    - _TrunkAmplitude: 0
+    - _TrunkFrequency: 1
+    - _TrunkMaskThreshold: 0
+    - _UVPivotBlend: 0
+    - _UseDissolveSlice: 0
     - _UseDitherAlpha: 1
     - _UseVertexNormalColorChannel: 0
+    - _WindNoiseUVScale: 0.1
     - _WindOptions: 0
-    - _WindPower: 0.6
+    - _WindPower: 2.8
+    - _WindTimeSpeed: 5
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
     - _BaseColor: {r: 1, g: 1, b: 1, a: 1}
     - _Color: {r: 1, g: 1, b: 1, a: 1}
+    - _DissolveColor: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveDistortStrength: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveDistortTextureOffsetSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceBoundParams: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceColor: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceColor2: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceDistortStrength: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceDistortStrength2: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceDistortTextureOffsetSpeed: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceDistortTextureOffsetSpeed2: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceMatrix0: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceMatrix1: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceMatrix2: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveSliceParams: {r: 0, g: 0, b: 0, a: 0}
+    - _DissolveTextureOffsetSpeed: {r: 0, g: 0, b: 0, a: 0}
     - _EmissionColor: {r: 0, g: 0, b: 0, a: 1}
+    - _FillInner: {r: 0, g: 0, b: 0, a: 0}
+    - _FillOuter: {r: 0, g: 0, b: 0, a: 0}
     - _GradientColorA: {r: 1, g: 1, b: 1, a: 1}
     - _GradientColorB: {r: 1, g: 1, b: 1, a: 1}
     - _GradientColorFar: {r: 1, g: 1, b: 1, a: 1}
@@ -206,8 +275,9 @@ Material:
     - _SubsurfaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _TerrainPos: {r: 0, g: 0, b: 500, a: 500}
     - _TintHighlightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _WindDirWS: {r: 0, g: 1, b: 0, a: 0}
+    - _WindDirWS: {r: -1, g: 0, b: 0, a: 0}
   m_BuildTextureStacks: []
+  m_AllowLocking: 1
 --- !u!114 &6900875205473540337
 MonoBehaviour:
   m_ObjectHideFlags: 11

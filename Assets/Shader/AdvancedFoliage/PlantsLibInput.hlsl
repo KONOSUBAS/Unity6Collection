@@ -44,14 +44,25 @@ CBUFFER_START(UnityPerMaterial)
 	half _ShadowStrength;
 	half3 _OcclusionColor;
 	half3 _TintHighlightColor;
-	half _MotionNoiseTilling;
-	half _MotionSpeed;
-	half2 _WindDirWS;
-	half _BendAmplitude;
-	half _PivotAOStrength;
-	half _InteractionAmplitude;
+	// ── FoliageWind 参数（与 FoliageWindInput 字段 1:1 对应） ──────────────────
+	half2 _WindDirWS;            // 风向 XZ（x=WorldX, y=WorldZ）
+	half _WindTimeSpeed;         // windTimeSpeed  风噪声时间推进速度
+	half _WindNoiseUVScale;      // windNoiseUVScale  风噪声 UV 缩放
+	half _TrunkFrequency;        // trunkFrequency  主干摆动频率
+	half _TrunkAmplitude;        // trunkAmplitude  主干摆动幅度（度）
+	half _TrunkMaskThreshold;    // trunkMaskThreshold  根部遮罩阈值
+	half _BranchMultiplier;      // branchMultiplier  枝干摆动幅度
+	half _LeafAmplitude;         // leafAmplitude  叶片颤动幅度
+	half _LeafFrequency;         // leafFrequency  叶片颤动频率
+	// ── 草地专用（保留，供 GrassShader/PlantsShader 使用，树木 shader 不暴露）─
+	half _PivotAOStrength;       // 草地根部 AO 遮罩范围
+	half _BendAmplitude;         // 草地弯曲幅度（CalculateOffsetPos）
+	half _InteractionAmplitude;  // 草地环境交互强度
+	half _MotionNoiseTilling;    // 草地 NoiseSample UV 缩放（树木用 _WindNoiseUVScale）
+	half _MotionSpeed;           // 草地 NoiseSample 时间缩放（树木用 _WindTimeSpeed）
+	half _FlutterAmplitude;      // 草地颤动幅度（树木用 _LeafAmplitude）
+	// ─────────────────────────────────────────────────────────────────────────
 	half _NormalUpDirWeight;
-	half _FlutterAmplitude;
 	half4 _BaseMap_ST;
 	half4 _MaskMap_ST;
 	half _Roughness;

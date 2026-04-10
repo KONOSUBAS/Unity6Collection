@@ -1,8 +1,8 @@
 #ifndef PLANTS_LIB_INCLUDED
 #define PLANTS_LIB_INCLUDED
 
-#include "WindLib.hlsl"
 #include "PlantsLibInput.hlsl"
+#include "../FoliageWind.hlsl"
 #include "PlantsLibCommon.hlsl"
 
 ///////////////////////////////////
@@ -184,28 +184,6 @@ half4 NoiseSample(float3 positionWS /*, uint id */ )
     return lerp(noise , noiseDetail, noiseBlendFactor);
 }
 
-// id(per plant has pivot Noise) .....not use
-half3 FlutterNoiseSample(float3 positionWS /*, uint id */ )
-{
-	half time = ( _GlobalTime* _MotionSpeed ) ;
-	float2 uv = positionWS.xz * _MotionNoiseTilling * 0.4 - time*0.02;
-	float3 noise = _GlobalNoise.SampleLevel(sampler_GlobalNoise , uv ,0).xyz;
-	return noise *2-1;
-}
-
-
-// distanceToBranch(R): 离枝节末梢距离，越大越颤动
-// distanceToGround(B): 离地高度，高处颤动更明显
-half3 CalculateFlutterPos(float3 positionWS, half distanceToBranch, half distanceToGround, half globalNoise)
-{
-	#ifdef PLANTS_FLUTTER
-		half3 flutterDir = FlutterNoiseSample(positionWS);
-		half amplitude = pow(globalNoise, lerp(0.5, 2.0, _WindPower)) * _WindPower;
-		amplitude *= distanceToBranch * lerp(0.2, 1.0, distanceToGround) * _FlutterAmplitude;
-		return flutterDir * amplitude;
-	#endif
-	return 0;
-}
 
 //out tintHighlightNoise
 half CalculateTintHighLight(float3 positionWS, half noise, half occlusion)
@@ -246,48 +224,56 @@ float3 CalculateOffsetPos(float3 pivotPositionWS ,float3 relativePos, half2 nois
     return offsetPos;
 }
 
-// Tree Offset - 三层风动（类 Horizon Zero Dawn 方案）
-// distanceToBranch(R): 离枝节末梢距离
-// distanceToTrunk(G):  离主干距离，控制枝条二次摆动权重
-// distanceToGround(B): 离地高度，控制树干整体弯曲幅度
-// tangentWS 随法线一起旋转，雪层/法线贴图与晃动几何一致
-float3 CalculateTreeOffsetPos(float3 pivotPositionWS, float3 relativePos, half2 noiseDir01,
-	half distanceToBranch, half distanceToTrunk, half distanceToGround,
-	inout half3 normalWS, inout half3 srcNormalWS, inout half3 tangentWS)
+// 应用 FoliageWind（FW_Compute）到树木顶点
+// positionWS  : 当前世界空间顶点坐标
+// pivotWS     : 树根世界空间 pivot（旋转中心）
+// leafPivotOS : 对象空间叶片枝端 pivot（由 UV2/UV3 解码）
+// vertexCol   : 顶点色（g=枝干权重, b=叶片权重, a=主干距离/AO）
+float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
+                            float3 leafPivotOS, float4 vertexCol)
 {
-	float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21), length(UNITY_MATRIX_M._m02_m12_m22));
+    FoliageWindInput windIn;
 
-	float3 windDirWS = normalize(float3(_WindDirWS.x, 0, _WindDirWS.y));
+    windIn.vcBranch       = vertexCol.b;
+    windIn.vcLeaf         = vertexCol.g;
+    windIn.vcTrunk        = vertexCol.a;
 
-	float2 interactionDirWS = 0;
+    windIn.vertexWorld    = positionWS;
+    windIn.pivotWorld     = pivotWS;
+    // 对应源码 _969 = any(notEqual(leafPivotOS * _m26, 0))：
+    // 若网格没有编码叶片枢轴（uv3 为零），令 leafPivotWorld = 顶点自身，
+    // 使 FW_Compute 内 length(leafPivotWorld - vertexWorld) == 0 → 自动跳过叶片颤动层。
+    windIn.leafPivotWorld = any(leafPivotOS != 0.0)
+                          ? TransformObjectToWorld(leafPivotOS)
+                          : positionWS;
 
-	// 噪声扰动风向
-	half3 noiseDirWS = half3(noiseDir01.x * 2 - 1, 0, noiseDir01.y * 2 - 1);
-	float2 windDir = lerp(noiseDirWS.xz, windDirWS.xz, _WindPower * 0.6) * scale.xz;
+    windIn.windDir        = normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y));
+    windIn.windStrength   = _WindPower;
+    windIn.windTimeOffset = _Time.y * _WindTimeSpeed;
+    windIn.windTimeSpeed  = _WindTimeSpeed;
+    windIn.windNoiseUVScale = _WindNoiseUVScale;
+    windIn.windNoiseTex     = _GlobalNoise;
+    windIn.windNoiseSampler = sampler_GlobalNoise;
 
-	// Layer 1: 树干整体弯曲（慢频/大幅）
-	// distanceToGround: 0=根部不动，1=树冠弯曲最大
-	float2 trunkBend = windDir * distanceToGround * _BendAmplitude * _WindPower * _WindPower;
+    windIn.trunkFrequency     = _TrunkFrequency;
+    windIn.trunkAmplitude     = _TrunkAmplitude;
+    windIn.trunkMaskThreshold = _TrunkMaskThreshold;
+    windIn.branchMultiplier   = _BranchMultiplier;
+    windIn.leafAmplitude      = _LeafAmplitude;
+    windIn.leafFrequency      = _LeafFrequency;
 
-	// Layer 2: 枝条二次摆动（中频/中幅，带相位差）
-	// 用 Pivot 位置偏移相位，使不同棵树的枝条有差异感
-	float branchPhase = frac(dot(pivotPositionWS.xz, float2(0.317, 0.247))) * 6.2832;
-	float branchOsc = sin(_GlobalTime * _MotionSpeed * 2.1 + branchPhase) * 0.5 + 0.5;
-	// distanceToTrunk * distanceToGround: 枝梢且在高处时运动最强
-	float2 branchBend = windDir * (distanceToTrunk * distanceToGround) * _BendAmplitude * 0.3 * branchOsc;
+    // 树木固定值
+    windIn.isGroundPlant    = false;
+    // uvPivotBlend = 1.0：枝干噪声统一在树根 pivotWorld 位置采样，
+    // 使同一棵树所有枝干共享相同 windNoiseXY → 整体同相摇摆，而不是逐顶点乱序颤动。
+    // （源码 _m50=0 是因为其 uvScale 极小，相邻顶点差异可忽略；
+    //  我们的实现 uvScale 默认 0.08 下顶点间相位差不可忽视，必须锚定到树根。）
+    windIn.uvPivotBlend     = 1.0;
+    windIn.leafPivotBlend   = 0.0;
+    windIn.branchFreqFactor = 0.0;
+    windIn.uvPhaseOffset    = 0.0;
 
-	float2 totalBend = trunkBend + branchBend;
-	float3 angle = float3(totalBend.x, 0, totalBend.y);
-
-	// 环境交互（如角色推挤），用 distanceToGround 控制根部稳定
-	float2 interaction = interactionDirWS * distanceToGround * _InteractionAmplitude * scale.xz;
-	relativePos += float3(interaction.x, 0, interaction.y);
-
-	float3 offsetPos = ComputeRotationXZ(relativePos, angle);
-	normalWS = ComputeRotationNormalXZ(normalWS, angle);
-	srcNormalWS = ComputeRotationNormalXZ(srcNormalWS, angle);
-	tangentWS = ComputeRotationNormalXZ(tangentWS, angle);
-	return offsetPos;
+    return positionWS + FW_Compute(windIn);
 }
 
 half4 CalculateRMO(half4 specGloss, half roughness, half metallic, half occlusion)
@@ -671,19 +657,9 @@ PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input
 		positionWS = CalculateOffsetPos(pivotPosWS ,relativePos, noise.xy, ao , normalWS, tangentDummy);
 		positionWS += pivotPosWS;
 	#elif defined (PLANTS_SHADOW)
-		half4 noise = NoiseSample(positionWS );
-		float3 pivotPosOS = float3(0,0,0);
-		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS) ;
-		half3 relativePos = positionWS - pivotPosWS;
-		half3 srcNormalWS = normalWS;
-		half3 tangentDummy = normalWS;
-		half distanceToBranch = input.vertexCol.r;
-		half distanceToTrunk  = input.vertexCol.g;
-		half distanceToGround = input.vertexCol.b;
-		// Tree Forward 使用 CalculateTreeOffsetPos，这里深度 pass 也需要一致，避免深度形体与前向形体错位（看起来像穿插）
-		positionWS = CalculateTreeOffsetPos(pivotPosWS, relativePos, noise.xy, distanceToBranch, distanceToTrunk, distanceToGround, normalWS, srcNormalWS, tangentDummy);
-		positionWS += CalculateFlutterPos(relativePos, distanceToBranch, distanceToGround, noise.b);
-		positionWS += pivotPosWS;
+		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
+		float3 leafPivotOS = input.uv3.xyz;
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
@@ -761,18 +737,9 @@ PlantsVaryings PlantsDepthNormalPassVertex(PlantsAttributes input
 		positionWS = CalculateOffsetPos(pivotPosWS ,relativePos, noise.xy, ao , normalWS, tangentDummy);
 		positionWS += pivotPosWS;
 	#elif defined (PLANTS_SHADOW)
-		half4 noise = NoiseSample(positionWS );
-		float3 pivotPosOS = float3(0,0,0);
-		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS) ;
-		half3 relativePos = positionWS - pivotPosWS;
-		half3 srcNormalWS2 = normalWS;
-		half3 tangentDummy = normalWS;
-		half distanceToBranch = input.vertexCol.r;
-		half distanceToTrunk  = input.vertexCol.g;
-		half distanceToGround = input.vertexCol.b;
-		positionWS = CalculateTreeOffsetPos(pivotPosWS, relativePos, noise.xy, distanceToBranch, distanceToTrunk, distanceToGround, normalWS, srcNormalWS2, tangentDummy);
-		positionWS += CalculateFlutterPos(relativePos, distanceToBranch, distanceToGround, noise.b);
-		positionWS += pivotPosWS;
+		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
+		float3 leafPivotOS = input.uv3.xyz;
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
@@ -860,19 +827,9 @@ PlantsVaryings PlantsDepthOnlyPassVertex(PlantsAttributes input
 		positionWS = CalculateOffsetPos(pivotPosWS ,relativePos, noise.xy, ao , normalWS, tangentDummy);
 		positionWS += pivotPosWS;
 	#elif defined (PLANTS_SHADOW)
-		half4 noise = NoiseSample(positionWS );
-		float3 pivotPosOS = _PivotPositionOffset;
-		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS) ;
-		half3 relativePos = positionWS - pivotPosWS;
-		half3 srcNormalWS = normalWS;
-		half3 tangentDummy = normalWS;
-		half distanceToBranch = input.vertexCol.r;
-		half distanceToTrunk  = input.vertexCol.g;
-		half distanceToGround = input.vertexCol.b;
-		// Tree Forward 使用 CalculateTreeOffsetPos，这里深度 pass 也需要一致，避免深度形体与前向形体错位（看起来像穿插）
-		positionWS = CalculateTreeOffsetPos(pivotPosWS, relativePos, noise.xy, distanceToBranch, distanceToTrunk, distanceToGround, normalWS, srcNormalWS, tangentDummy);
-		positionWS += CalculateFlutterPos(relativePos, distanceToBranch, distanceToGround, noise.b);
-		positionWS += pivotPosWS;
+		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
+		float3 leafPivotOS = input.uv3.xyz;
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;

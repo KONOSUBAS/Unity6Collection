@@ -8,9 +8,9 @@ Shader "Environment/Foliage/AdvancedTree"
 
         [SubToggle(SurfaceOptions, _ALPHATEST_ON)] _AlphaClip("Alpha Clip", Float) = 1.0
         [Sub(SurfaceOptions)][ShowIf(_AlphaClip, Equal, 1)] _Cutoff("Alpha Cutoff", Range(0.0, 1.0)) = 0.5
-        [SubToggle(SurfaceOptions, CLIP_NORMAL)]_ClipNormal ("有插片法线", Float) = 1
-        [Sub(SurfaceOptions)][ShowIf(_ClipNormal, Equal, 1)] _ClipFadeIntensity("削弱插片强度", Range(0.0, 1.0)) = 0.8
-        [HideInInspector][Sub(SurfaceOptions)]_Dither("Dither" , Range(0,1)) = 0.2
+//        [SubToggle(SurfaceOptions, CLIP_NORMAL)]_ClipNormal ("有插片法线", Float) = 1
+//        [Sub(SurfaceOptions)][ShowIf(_ClipNormal, Equal, 1)] _ClipFadeIntensity("削弱插片强度", Range(0.0, 1.0)) = 0.8
+//        [HideInInspector][Sub(SurfaceOptions)]_Dither("Dither" , Range(0,1)) = 0.2
 
         [Header(ShaodowSettings)]
         [SubToggle(SurfaceOptions, MAIN_LIGHT_CALCULATE_SHADOWS)] _RecieveShadows("Receive Shadows", Float) = 1.0
@@ -29,17 +29,20 @@ Shader "Environment/Foliage/AdvancedTree"
         [Sub(TranslucencyOptions)]_SubsurfaceIntensity("次表面散射强度" , float )=0.2
         
         [Main(WindOptions)] _WindOptions ("风力设置", Float) = 0.0
-        [Sub(WindOptions)]_GlobalNoise("Global Noise" ,2D) = "white"{}
-        [Sub(WindOptions)]_MotionNoiseTilling("Global Noise Tilling" , float) = 1
-        [Sub(WindOptions)]_WindPower("风力" , Range(0,2)) = 0.6
-        [Sub(WindOptions)]_MotionSpeed("风速" , float) = 1
-        [Sub(WindOptions)]_WindDirWS("风力方向" , vector) = (0,1,0,0)
-        [Sub(WindOptions)]_BendAmplitude("弯曲幅度" , float) = 0.2
-        [Sub(WindOptions)]_FlutterAmplitude("颤动幅度" , float) = 0.4
+        [Sub(WindOptions)]_GlobalNoise("Wind Noise Tex" ,2D) = "white"{}
+        [Sub(WindOptions)]_WindDirWS("风向 XZ (x=WorldX, y=WorldZ)" , vector) = (1,0,0,0)
+        [Sub(WindOptions)]_WindPower("风力强度 windStrength" , Range(0,100)) = 1.0
+        [Sub(WindOptions)]_WindTimeSpeed("风速（时间缩放）windTimeSpeed" , float) = 1.0
+        [Sub(WindOptions)]_WindNoiseUVScale("风噪声UV缩放 windNoiseUVScale" , float) = 0.08
+        [Sub(WindOptions)]_TrunkFrequency("主干摆动频率 trunkFrequency" , float) = 0.5
+        [Sub(WindOptions)]_TrunkAmplitude("主干摆动幅度（度）trunkAmplitude" , float) = 3.0
+        [Sub(WindOptions)]_TrunkMaskThreshold("主干根部遮罩 trunkMaskThreshold" , Range(0,1)) = 0.1
+        [Sub(WindOptions)]_BranchMultiplier("枝干摆动幅度 branchMultiplier" , float) = 0.2
+        [Sub(WindOptions)]_LeafAmplitude("叶片颤动幅度 leafAmplitude" , float) = 0.4
+        [Sub(WindOptions)]_LeafFrequency("叶片颤动频率 leafFrequency" , float) = 2.0
         [Sub(WindOptions)][HDR]_TintHighlightColor("运动高光颜色" ,color ) = (1 ,1 ,1)
-        [HideInInspector][Sub(WindOptions)]_PivotAOStrength("根部固定范围" , Range(0,1)) = 0.3
-
-        [Sub(WindOptions)]_InteractionAmplitude("交互强度" , Range(0,1)) = 0.1
+        [HideInInspector]_MotionNoiseTilling("", float) = 1
+        [HideInInspector]_MotionSpeed("", float) = 1
 
         ////////////  PlantColor Settings ////////////
         [Main(PlantColorOptions)] _PlantColorOptions ("植被基础颜色", Float) = 0.0
@@ -185,10 +188,8 @@ Shader "Environment/Foliage/AdvancedTree"
 
                 half3 positionOS = v.positionOS.xyz;
                 half ao = v.vertexCol.a;
-                // R=distanceToBranch, G=distanceToTrunk, B=distanceToGround
-                half distanceToBranch = v.vertexCol.r;
-                half distanceToTrunk  = v.vertexCol.g;
-                half distanceToGround = v.vertexCol.b;
+                // 顶点色通道：g=枝干权重, b=叶片权重, a=主干距离（根部AO）
+                // UV2(v.uv3.xyz)：对象空间叶片枝端 pivot 偏移
                 // Reset Object WorldMatrix
                 #ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
 				SetupMatrix(ID);
@@ -196,25 +197,16 @@ Shader "Environment/Foliage/AdvancedTree"
 
                 float3 positionWS = TransformObjectToWorld(positionOS);
                 half3 normalWS = TransformObjectToWorldNormal(v.normalOS);
+                #ifdef NORMAL_TEX
+                half3 tangentWS = TransformObjectToWorldDir(v.tangentOS.xyz);
+                #endif
 
                 half4 noise = NoiseSample(positionWS);
-                float3 pivotPosOS = float3(0, 0, 0);
-                float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
-                half3 relativePos = positionWS - pivotPosWS;
-                positionWS = CalculateVegetationWind(positionWS, pivotPosOS , v.vertexCol,float3(_WindDirWS.x , 0.0 , _WindDirWS.y) , _WindPower , _Time.y , noise.x);
-                // half3 srcNormal = normalWS;
-                // #ifdef NORMAL_TEX
-                //     half3 tangentWS = mul((float3x3)UNITY_MATRIX_M, v.tangentOS.xyz);
-                //     positionWS = CalculateTreeOffsetPos(pivotPosWS, relativePos, noise.xy, distanceToBranch, distanceToTrunk, distanceToGround, normalWS, srcNormal, tangentWS);
-                // #else
-                //     half3 tangentDummy = normalWS;
-                //     positionWS = CalculateTreeOffsetPos(pivotPosWS, relativePos, noise.xy, distanceToBranch, distanceToTrunk, distanceToGround, normalWS, srcNormal, tangentDummy);
-                // #endif
-                // positionWS += CalculateFlutterPos(relativePos, distanceToBranch, distanceToGround, noise.b);
-                // positionWS += pivotPosWS;
+                float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
+                float3 leafPivotOS = v.uv3.xyz;  // UV2/UV3 编码的叶片枝端 pivot（对象空间）
+                positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, v.vertexCol);
 
                 o.tintHighlight = CalculateTintHighLight(positionWS, noise.a, ao);
-                // o.color.xyz = srcNormal;
                 
                 #ifdef NORMAL_TEX
                     half3 bitangentWS = cross(normalWS, tangentWS) * v.tangentOS.w;
@@ -265,7 +257,6 @@ Shader "Environment/Foliage/AdvancedTree"
             half4 frag(VertexOutput IN, half facing : VFACE) : SV_Target
             {
                 UNITY_SETUP_INSTANCE_ID(IN);
-                return float4(IN.color.yyy, 1);
 
                 #ifdef LOD_FADE_CROSSFADE
 					LODDitheringTransition(uint2(IN.positionCS.xy), unity_LODFade.x);
@@ -273,6 +264,7 @@ Shader "Environment/Foliage/AdvancedTree"
                 // 球形法线
                 half3 normalWS = IN.normalWS.xyz;
                 half3 srcNormal = IN.normalWS.xyz;
+                return float4(IN.color.xyz, 1);
                 
                 #ifdef NORMAL_TEX
                     float3 WorldPosition = float3(IN.normalWS.w, IN.tangentWS.w, IN.bitangentWS.w);
