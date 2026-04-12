@@ -30,7 +30,8 @@ Shader "Environment/Foliage/AdvancedTree"
         
         [Main(WindOptions)] _WindOptions ("风力设置", Float) = 0.0
         [Sub(WindOptions)]_GlobalNoise("Wind Noise Tex" ,2D) = "white"{}
-        [Sub(WindOptions)]_WindDirWS("风向 XZ (x=WorldX, y=WorldZ)" , vector) = (1,0,0,0)
+        [Sub(WindOptions)]_WindDirWS("风向水平 (x=WorldX, y=WorldZ)" , vector) = (1,0,0,0)
+        [Sub(WindOptions)]_WindDirY("风向 世界Y（上下）windDirY" , Range(-1,1)) = 0.0
         [Sub(WindOptions)]_WindPower("风力强度 windStrength" , Range(0,100)) = 1.0
         [Sub(WindOptions)]_WindTimeSpeed("风速（时间缩放）windTimeSpeed" , float) = 1.0
         [Sub(WindOptions)]_WindNoiseUVScale("风噪声UV缩放 windNoiseUVScale" , float) = 0.08
@@ -188,8 +189,8 @@ Shader "Environment/Foliage/AdvancedTree"
 
                 half3 positionOS = v.positionOS.xyz;
                 half ao = v.vertexCol.a;
-                // 顶点色通道：g=枝干权重, b=叶片权重, a=主干距离（根部AO）
-                // UV2(v.uv3.xyz)：对象空间叶片枝端 pivot 偏移
+                // 顶点色：g=枝干权重、b=叶片权重、a=主干距离（根部遮罩/ AO）
+                // uv3.xy：对象空间枢轴在 XZ 上的位置；枢轴 Y 与顶点 OS 对齐（垂线枢轴）
                 // Reset Object WorldMatrix
                 #ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
 				SetupMatrix(ID);
@@ -203,8 +204,7 @@ Shader "Environment/Foliage/AdvancedTree"
 
                 half4 noise = NoiseSample(positionWS);
                 float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-                float3 leafPivotOS = v.uv3.xyz;  // UV2/UV3 编码的叶片枝端 pivot（对象空间）
-                positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, v.vertexCol);
+                positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, v.uv3.xy, float3(positionOS), v.vertexCol);
 
                 o.tintHighlight = CalculateTintHighLight(positionWS, noise.a, ao);
                 
@@ -246,6 +246,7 @@ Shader "Environment/Foliage/AdvancedTree"
                 #endif
 
                 o.color = v.vertexCol;
+                // o.color.xyz = float3(v.uv3.x, positionOS.y, v.uv3.y);
                 // o.color.a = v.vertexCol.a;
                 o.uv = TRANSFORM_TEX(v.uv.xy, _BaseMap);
                 o.positionOS_Coverage = v.positionOS.xyz;
@@ -264,7 +265,7 @@ Shader "Environment/Foliage/AdvancedTree"
                 // 球形法线
                 half3 normalWS = IN.normalWS.xyz;
                 half3 srcNormal = IN.normalWS.xyz;
-                return float4(IN.color.xyz, 1);
+                // return float4(IN.color.xyz, 1);
                 
                 #ifdef NORMAL_TEX
                     float3 WorldPosition = float3(IN.normalWS.w, IN.tangentWS.w, IN.bitangentWS.w);

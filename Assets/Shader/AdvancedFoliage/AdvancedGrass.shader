@@ -24,6 +24,7 @@ Shader "Environment/Foliage/AdvancedGrass"
         [Sub(WindOptions)]_WindPower("风力" , Range(0,2)) = 0.6
         [Sub(WindOptions)]_MotionSpeed("风速" , float) = 1
         [Sub(WindOptions)]_WindDirWS("风力方向" , vector) = (0,1,0,0)
+        [HideInInspector] _WindDirY("", Float) = 0
         [Sub(WindOptions)]_PivotAOStrength("根部固定范围" , Range(0,1)) = 0.3
         [Sub(WindOptions)]_InteractionAmplitude("交互强度" , Range(0,1)) = 0.1
         [Sub(WindOptions)]_BendAmplitude("弯曲幅度" , float) = 0.6

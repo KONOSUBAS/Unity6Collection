@@ -224,30 +224,39 @@ float3 CalculateOffsetPos(float3 pivotPositionWS ,float3 relativePos, half2 nois
     return offsetPos;
 }
 
+// uv3.xy：对象空间枢轴在 XZ 平面上的坐标；Y 与顶点 OS 对齐（垂线枢轴，常见 SpeedTree/烘焙习惯）
+float3 FoliageTree_DecodePivotOS(float2 pivotXZ_OS, float3 positionOS)
+{
+    return float3(pivotXZ_OS.x, positionOS.y, pivotXZ_OS.y);
+}
+
 // 应用 FoliageWind（FW_Compute）到树木顶点
-// positionWS  : 当前世界空间顶点坐标
-// pivotWS     : 树根世界空间 pivot（旋转中心）
-// leafPivotOS : 对象空间叶片枝端 pivot（由 UV2/UV3 解码）
-// vertexCol   : 顶点色（g=枝干权重, b=叶片权重, a=主干距离/AO）
+// positionWS   : 当前世界空间顶点坐标
+// pivotWS      : 树根世界空间 pivot（旋转中心）
+// pivotXZ_OS   : uv3.xy，枢轴在对象空间 XZ 上的位置
+// positionOS   : 顶点对象空间位置（用于补全枢轴 Y）
+// vertexCol    : 顶点色（g=枝干、b=树叶、a=主干距离/AO）
 float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
-                            float3 leafPivotOS, float4 vertexCol)
+                            float2 pivotXZ_OS, float3 positionOS, float4 vertexCol)
 {
     FoliageWindInput windIn;
 
-    windIn.vcBranch       = vertexCol.b;
-    windIn.vcLeaf         = vertexCol.g;
+    // 与 FoliageWind.hlsl / AdvancedTree 注释一致：g=枝干、b=树叶、a=主干距离
+    windIn.vcBranch       = vertexCol.g;
+    windIn.vcLeaf         = vertexCol.b;
     windIn.vcTrunk        = vertexCol.a;
 
     windIn.vertexWorld    = positionWS;
     windIn.pivotWorld     = pivotWS;
-    // 对应源码 _969 = any(notEqual(leafPivotOS * _m26, 0))：
-    // 若网格没有编码叶片枢轴（uv3 为零），令 leafPivotWorld = 顶点自身，
-    // 使 FW_Compute 内 length(leafPivotWorld - vertexWorld) == 0 → 自动跳过叶片颤动层。
-    windIn.leafPivotWorld = any(leafPivotOS != 0.0)
+    // uv3 仅 xz 时不能用 any(pivotOS!=0) 判定（会得到 (0,y,0) 假阳性）
+    const bool hasPivotXZ = dot(pivotXZ_OS, pivotXZ_OS) > 1e-10;
+    float3 leafPivotOS    = FoliageTree_DecodePivotOS(pivotXZ_OS, positionOS);
+    windIn.leafPivotWorld = hasPivotXZ
                           ? TransformObjectToWorld(leafPivotOS)
                           : positionWS;
 
-    windIn.windDir        = normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y));
+    float3 windDirWS = float3(_WindDirWS.x, _WindDirY, _WindDirWS.y);
+    windIn.windDir    = (dot(windDirWS, windDirWS) > 1e-8) ? normalize(windDirWS) : float3(1.0, 0.0, 0.0);
     windIn.windStrength   = _WindPower;
     windIn.windTimeOffset = _Time.y * _WindTimeSpeed;
     windIn.windTimeSpeed  = _WindTimeSpeed;
@@ -264,12 +273,10 @@ float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
 
     // 树木固定值
     windIn.isGroundPlant    = false;
-    // uvPivotBlend = 1.0：枝干噪声统一在树根 pivotWorld 位置采样，
-    // 使同一棵树所有枝干共享相同 windNoiseXY → 整体同相摇摆，而不是逐顶点乱序颤动。
-    // （源码 _m50=0 是因为其 uvScale 极小，相邻顶点差异可忽略；
-    //  我们的实现 uvScale 默认 0.08 下顶点间相位差不可忽视，必须锚定到树根。）
+    // uvPivotBlend = 1.0：主干/树根级风噪声锚在树根（整树相干）。
+    // leafPivotBlend = 1.0：叶颤噪声锚在叶簇枢轴（同 pivot 的顶点同相，避免叶内拉伸）。
     windIn.uvPivotBlend     = 1.0;
-    windIn.leafPivotBlend   = 0.0;
+    windIn.leafPivotBlend   = 1.0;
     windIn.branchFreqFactor = 0.0;
     windIn.uvPhaseOffset    = 0.0;
 
@@ -658,8 +665,7 @@ PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input
 		positionWS += pivotPosWS;
 	#elif defined (PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-		float3 leafPivotOS = input.uv3.xyz;
-		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, input.uv3.xy, input.positionOS.xyz, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
@@ -738,8 +744,7 @@ PlantsVaryings PlantsDepthNormalPassVertex(PlantsAttributes input
 		positionWS += pivotPosWS;
 	#elif defined (PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-		float3 leafPivotOS = input.uv3.xyz;
-		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, input.uv3.xy, input.positionOS.xyz, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
@@ -828,8 +833,7 @@ PlantsVaryings PlantsDepthOnlyPassVertex(PlantsAttributes input
 		positionWS += pivotPosWS;
 	#elif defined (PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-		float3 leafPivotOS = input.uv3.xyz;
-		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, input.uv3.xy, input.positionOS.xyz, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;

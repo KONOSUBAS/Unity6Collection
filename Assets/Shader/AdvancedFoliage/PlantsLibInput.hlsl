@@ -45,7 +45,8 @@ CBUFFER_START(UnityPerMaterial)
 	half3 _OcclusionColor;
 	half3 _TintHighlightColor;
 	// ── FoliageWind 参数（与 FoliageWindInput 字段 1:1 对应） ──────────────────
-	half2 _WindDirWS;            // 风向 XZ（x=WorldX, y=WorldZ）
+	half2 _WindDirWS;            // 风向水平分量（x=WorldX, y=WorldZ）
+	half _WindDirY;              // 风向世界 Y（上下）；0 则与旧版纯水平风一致
 	half _WindTimeSpeed;         // windTimeSpeed  风噪声时间推进速度
 	half _WindNoiseUVScale;      // windNoiseUVScale  风噪声 UV 缩放
 	half _TrunkFrequency;        // trunkFrequency  主干摆动频率

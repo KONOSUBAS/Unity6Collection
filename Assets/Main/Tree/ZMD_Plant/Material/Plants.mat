@@ -28,7 +28,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 06dd9b16545e3374da4da4befc835ae8, type: 3}
+        m_Texture: {fileID: 2800000, guid: 4ed7a3e94f7665148a58c264627f476f, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -130,7 +130,7 @@ Material:
     - _BlendModePreserveSpecular: 1
     - _BlendRange: 1
     - _BranchFreqFactor: 0
-    - _BranchMultiplier: 0.03
+    - _BranchMultiplier: -0.2
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
@@ -171,8 +171,8 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _InteractionAmplitude: 0
-    - _LeafAmplitude: 0.34
-    - _LeafFrequency: 1.02
+    - _LeafAmplitude: 0.2
+    - _LeafFrequency: 0.2
     - _LeafMask: 0
     - _LeafPivotBlend: 1
     - _MaskTex_ON: 0
@@ -227,17 +227,19 @@ Material:
     - _TransShadow: 0.5
     - _TransStrength: 1
     - _TransmissionIntensity: 0.2
-    - _TrunkAmplitude: 0
+    - _TrunkAmplitude: 0.5
     - _TrunkFrequency: 1
     - _TrunkMaskThreshold: 0
     - _UVPivotBlend: 0
     - _UseDissolveSlice: 0
     - _UseDitherAlpha: 1
     - _UseVertexNormalColorChannel: 0
-    - _WindNoiseUVScale: 0.1
+    - _WindDirY: 0.1
+    - _WindDirYWS: 0.08
+    - _WindNoiseUVScale: 0.01
     - _WindOptions: 0
-    - _WindPower: 2.8
-    - _WindTimeSpeed: 5
+    - _WindPower: 10.5
+    - _WindTimeSpeed: 1.1
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
@@ -275,7 +277,7 @@ Material:
     - _SubsurfaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _TerrainPos: {r: 0, g: 0, b: 500, a: 500}
     - _TintHighlightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _WindDirWS: {r: -1, g: 0, b: 0, a: 0}
+    - _WindDirWS: {r: 0.87, g: 0.37, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6900875205473540337
