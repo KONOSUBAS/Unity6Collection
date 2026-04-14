@@ -14,15 +14,15 @@ Shader "Environment/Foliage/AdvancedPlants"
 
         //////////// Wind Settings ////////////
         [Main(WindOptions)] _WindOptions("风力设置", Float) = 0.0
-        [Sub(WindOptions)]_GlobalNoise("Global Noise" ,2D) = "white"{}
-        [Sub(WindOptions)]_MotionNoiseTilling("Global Noise Tilling" , float) = 1
-        [Sub(WindOptions)]_WindPower("风力" , Range(0,2)) = 0.6
-        [Sub(WindOptions)]_MotionSpeed("风速" , float) = 1
-        [Sub(WindOptions)]_WindDirWS("风力方向" , vector) = (0,1,0,0)
-        [Sub(WindOptions)]_PivotAOStrength("根部固定范围" , Range(0,1)) = 0.3
-        [Sub(WindOptions)]_InteractionAmplitude("交互强度" , Range(0,1)) = 0.1
-        [Sub(WindOptions)]_BendAmplitude("弯曲幅度" , float) = 0.6
-        [Sub(WindOptions)][HDR]_TintHighlightColor("运动高光颜色(纯白代表无运动高光)" ,color ) = (1 ,1 ,1)
+        [Sub(WindOptions)]_GlobalNoise("Wind Noise Tex" ,2D) = "white"{}
+        [Sub(WindOptions)]_WindDirWS("风向 XZ" , vector) = (1,0,0,0)
+        [Sub(WindOptions)]_WindPower("风力强度" , Range(0,10)) = 1.0
+        [Sub(WindOptions)]_WindTimeSpeed("风速（时间缩放）" , float) = 1.0
+        [Sub(WindOptions)]_WindNoiseUVScale("风噪声UV缩放" , float) = 0.05
+        [Sub(WindOptions)]_GrassOscAmplitude("振荡幅度（动态摇摆）" , float) = 1.0
+        [Sub(WindOptions)]_GrassBiasAmplitude("偏置幅度（静止风压）" , float) = 1.0
+        [Sub(WindOptions)]_PivotAOStrength("根部AO范围" , Range(0,1)) = 0.3
+        [Sub(WindOptions)][HDR]_TintHighlightColor("运动高光颜色" ,color ) = (1 ,1 ,1)
 
         //////////// Transluency Settings //////////
         [Main(TranslucencyOptions , _PLANT_TRANSLUCENCY , on)] _PlantTranslucencyOptions("植被透射", Float) = 0.0
@@ -30,6 +30,7 @@ Shader "Environment/Foliage/AdvancedPlants"
         [Sub(TranslucencyOptions)]_SubsurfaceColor("次表面散射颜色" , color) = (0.9,0.7,0.2)
         [Sub(TranslucencyOptions)]_TransmissionIntensity("透射强度" , Range(0,1) )=0.2
         [Sub(TranslucencyOptions)]_SubsurfaceIntensity("次表面散射强度" , Range(0,1) )=0.2
+        [Sub(TranslucencyOptions)]_SubsurfaceNormalBlend("次表面法线平滑" , Range(0, 1)) = 0.5
 
         //////////// PlantColor Settings ////////////
         [Main(PlantColorOptions)] _PlantColorOptions ("植被基础颜色", Float) = 0.0
@@ -111,19 +112,11 @@ Shader "Environment/Foliage/AdvancedPlants"
                 half3 normalWS = TransformObjectToWorldNormal(v.normalOS);
 
                 half4 noise = NoiseSample(positionWS);
-                float3 pivotPosOS = _PivotPositionOffset;
-                float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
-                float3 perPivotPos = float3(1-v.uv3.x*2, 0, v.uv3.y*2-1) * scale;
-
-                float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
-                half3 relativePos = positionWS - pivotPosWS;
+                float3 pivotPosWS = TransformObjectToWorld(_PivotPositionOffset);
                 #ifdef NORMAL_TEX
                     half3 tangentWS = TransformObjectToWorldDir(v.tangentOS.xyz);
-                    positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentWS);
-                #else
-                    positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, normalWS);
                 #endif
-                positionWS += pivotPosWS;
+                positionWS = ApplyFoliageGrassWind(positionWS, pivotPosWS, v.vertexCol);
                 o.tintHighlight = CalculateTintHighLight(positionWS, noise.a, ao);
 
                 #ifdef NORMAL_TEX
@@ -189,6 +182,7 @@ Shader "Environment/Foliage/AdvancedPlants"
 
                 normalWS = normalize(lerp(normalWS, WorldViewDirection, 0.2));
                 normalWS = facing > 0 ? normalWS : -normalWS;
+                half3 srcNormal = normalWS;
                 #ifdef NORMAL_TEX
                     half3 normalT = UnpackNormalScale(SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, IN.uv), _NormalScale);
                     half3x3 TBN = half3x3(IN.tangentWS.xyz, IN.bitangentWS.xyz, normalWS);
@@ -203,16 +197,17 @@ Shader "Environment/Foliage/AdvancedPlants"
                 half2 maskUV = TRANSFORM_TEX(IN.uv.xy, _MaskMap);
                 half4 packedData = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, maskUV);
                 half4 specGloss = CalculateRMO(packedData, _Roughness, 0.5, _OcclusionStrength);
+                specGloss.r = ao;
                 half3 baseColor = SetBaseColor(mainCol.xyz, ao, IN.tintHighlight);
 
                 half3 color;
                 #ifdef LEAF_MASK
                     if (packedData.r > 0.5)
-                        color = PlantsBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                        color = PlantsBRDF(inputData, mainLight, baseColor, specGloss, srcNormal);
                     else
-                        color = BranchBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                        color = BranchBRDF(inputData, mainLight, baseColor, specGloss);
                 #else
-                    color = PlantsBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                    color = PlantsBRDF(inputData, mainLight, baseColor, specGloss, srcNormal);
                 #endif
 
                 color += baseColor * _EmissionColor * specGloss.a;

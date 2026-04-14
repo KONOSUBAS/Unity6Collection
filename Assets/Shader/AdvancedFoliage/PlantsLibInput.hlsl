@@ -37,8 +37,9 @@ CBUFFER_START(UnityPerMaterial)
 	half3 _SubsurfaceColor;
 	half _SubsurfaceIntensity;
 	half _TransmissionIntensity;
+	half _SubsurfaceNormalBlend;
 
-	// ── FoliageWind 参数（树木 shader 使用） ─────────────────────────────
+	// ── FoliageWind 风场参数 ─────────────────────────────────────────────
 	half2 _WindDirWS;
 	half _WindPower;
 	half _WindTimeSpeed;
@@ -50,13 +51,12 @@ CBUFFER_START(UnityPerMaterial)
 	half _LeafAmplitude;
 	half _LeafFrequency;
 
-	// ── 草地专用 ─────────────────────────────────────────────────────────
+	// ── 草地风场参数 ─────────────────────────────────────────────────────
+	half _GrassOscAmplitude;
+	half _GrassBiasAmplitude;
+
+	// ── 根部 AO ─────────────────────────────────────────────────────────
 	half _PivotAOStrength;
-	half _BendAmplitude;
-	half _InteractionAmplitude;
-	half _MotionNoiseTilling;
-	half _MotionSpeed;
-	half _FlutterAmplitude;
 
 	// ── 法线 ─────────────────────────────────────────────────────────────
 	half _NormalUpDirWeight;

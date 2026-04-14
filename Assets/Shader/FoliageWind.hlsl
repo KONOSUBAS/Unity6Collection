@@ -273,7 +273,102 @@ float3 FW_LeafFlutter(
 }
 
 // =============================================================================
-// Section 5  统一入口
+// Section 5  草地弯曲 Grass Wind (替代树的 3 层旋转架构)
+// =============================================================================
+//
+// 逆向自 grass_vs.txt（SPIR-V 反编译草顶点着色器，第 849 行核心运算）
+//
+// 草地使用沿风向的线性位移而非 Rodrigues 旋转，更轻量也更符合草叶特征。
+// 两层叠加：
+//   1. 全局风噪声弯曲：噪声通道风力混合 × 风向 × 振荡/偏置幅度 × branchWeight²
+//   2. 正弦颤动：per-blade 相位的 sin 波 × 风向 × 振荡幅度 × branchWeight
+// 最后做球面约束保持到 pivot 的距离不变（草叶不伸缩）。
+//
+// 与树的区别：
+//   - 线性位移 vs Rodrigues 旋转（更轻量）
+//   - 两参数幅度系统（oscAmplitude + biasAmplitude）vs 单一 amplitude
+//   - 噪声通道风力混合（弱风用 X 通道，强风渐变到 Y 通道）
+//
+// vertexWorld      顶点世界坐标
+// pivotWorld       草叶根部 pivot 世界坐标（弯曲中心）
+// windDir          归一化风向（世界 XZ 平面）
+// windStrength     风力强度
+// time             全局时间（含 windTimeSpeed 缩放）
+// uvScale          噪声贴图 UV 缩放
+// oscAmplitude     振荡幅度（动态摇摆强度，对应 grass_vs 中的 _37._m16）
+// biasAmplitude    偏置幅度（静止风压强度，对应 grass_vs 中的 _37._m17）
+// branchWeight     弯曲遮罩（0=根部不动, 1=叶尖最大弯曲）
+// 返回: 世界空间顶点位置偏移量
+float3 FW_GrassWind(
+    Texture2D windNoiseTex, SamplerState linearRepeat,
+    float3 vertexWorld,
+    float3 pivotWorld,
+    float3 windDir,
+    float windStrength,
+    float time,
+    float uvScale,
+    float oscAmplitude,
+    float biasAmplitude,
+    float branchWeight)
+{
+    float distFromPivot = length(vertexWorld - pivotWorld);
+    if (distFromPivot < 0.001 || windStrength <= 0.01)
+        return float3(0.0, 0.0, 0.0);
+
+    // 非线性风力响应（与 FW_WindResponse 相同曲线）
+    // 对应 grass_vs: _312 = windStr*0.2, swayBase = _312², swayShape = 1-(1-_312)³
+    float s    = saturate(windStrength * 0.2);
+    float invS = 1.0 - s;
+    float swayBase  = s * s;
+    float swayShape = 1.0 - invS * invS * invS;
+
+    // ── 噪声采样（在 pivot 位置，UV 沿风向滚动）─────────────────────────
+    // 对应 grass_vs: _311 = _209.xz * 0.05, UV = _311 + scrollDir * time
+    float2 sampleXZ = pivotWorld.xz;
+    float2 noiseUV  = sampleXZ * uvScale + windDir.xz * time * 0.03;
+    float2 noiseSample = windNoiseTex.SampleLevel(linearRepeat, noiseUV, 0).xy;
+
+    // 噪声通道风力混合：弱风用 X 通道，强风渐变到 Y 通道
+    // 对应 grass_vs: mix(noise.x, noise.y, clamp(windStr*0.5 - 0.5, 0, 1))
+    // windStr < 1 → 纯 X 通道（柔和摇摆）
+    // windStr > 3 → 纯 Y 通道（剧烈运动）
+    float noiseBlend = lerp(noiseSample.x, noiseSample.y,
+                            saturate(windStrength * 0.5 - 0.5));
+
+    // ── 第一层：噪声驱动弯曲 ─────────────────────────────────────────────
+    // 沿风向线性位移，幅度由噪声振荡 + 静止偏置两部分组成
+    // 对应 grass_vs:
+    //   windDir * windStr * ((noiseBlend-0.5) * oscAmp * swayShape * 0.7
+    //                        + biasAmp * swayBase * 0.07) * branchWeight²
+    float bw2 = branchWeight * branchWeight;
+    float3 displacement = windDir * windStrength * (
+        (noiseBlend - 0.5) * oscAmplitude * swayShape * 0.7
+        + biasAmplitude * swayBase * 0.07
+    ) * bw2;
+
+    // ── 第二层：正弦颤动（per-blade 相位差异）────────────────────────────
+    // 对应 grass_vs:
+    //   sin(time*12 + (0.2*noise.y + dot(-windDir.xz, sampleUV)) * 25.1327)
+    //   * oscAmp * swayShape * 0.1 * windStr * branchWeight
+    float bladePhase = dot(pivotWorld, float3(0.08, -0.03, 0.08)) * 6.28318;
+    float flutter = sin(
+        time * 12.0 + bladePhase
+        + (0.2 * noiseSample.y + dot(float2(-windDir.x, -windDir.z),
+                                      sampleXZ * uvScale)) * 25.1327
+    );
+    displacement += windDir * flutter * oscAmplitude * swayShape * 0.1
+                    * windStrength * branchWeight;
+
+    // ── 球面约束：保持草叶到根部的距离不变 ────────────────────────────────
+    // 对应 grass_vs: newPos = pivot + normalize(displaced - pivot) * origDist
+    float3 newDir = (vertexWorld + displacement) - pivotWorld;
+    float3 newPos = pivotWorld + normalize(newDir) * distFromPivot;
+
+    return newPos - vertexWorld;
+}
+
+// =============================================================================
+// Section 6  统一入口 (树木)
 // =============================================================================
 
 // 全部风场参数打包结构体
@@ -314,7 +409,6 @@ struct FoliageWindInput
 
     // ── 枝干参数 ─────────────────────────────────────────────────────────────────
     float  branchMultiplier;     // 枝干摆动幅度乘子                                (_34._m48)
-    float  branchFreqFactor;     // 已废弃（原低频偏置，新实现不使用）保留字段以保持结构兼容
 
     // ── 树叶参数 ─────────────────────────────────────────────────────────────────
     float  leafAmplitude;        // 树叶颤动幅度                                    (_34._m45)

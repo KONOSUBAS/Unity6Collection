@@ -15,15 +15,15 @@ Shader "Environment/Foliage/AdvancedGrass"
 
         //////////// Wind Settings ////////////
         [Main(WindOptions)] _WindOptions("风力设置", Float) = 0.0
-        [Sub(WindOptions)]_GlobalNoise("Global Noise" ,2D) = "white"{}
-        [Sub(WindOptions)]_MotionNoiseTilling("Global Noise Tilling" , float) = 1
-        [Sub(WindOptions)]_WindPower("风力" , Range(0,2)) = 0.6
-        [Sub(WindOptions)]_MotionSpeed("风速" , float) = 1
-        [Sub(WindOptions)]_WindDirWS("风力方向" , vector) = (0,1,0,0)
-        [Sub(WindOptions)]_PivotAOStrength("根部固定范围" , Range(0,1)) = 0.3
-        [Sub(WindOptions)]_InteractionAmplitude("交互强度" , Range(0,1)) = 0.1
-        [Sub(WindOptions)]_BendAmplitude("弯曲幅度" , float) = 0.6
-        [Sub(WindOptions)][HDR]_TintHighlightColor("运动高光颜色(纯白代表无运动高光)" ,color ) = (1 ,1 ,1)
+        [Sub(WindOptions)]_GlobalNoise("Wind Noise Tex" ,2D) = "white"{}
+        [Sub(WindOptions)]_WindDirWS("风向 XZ" , vector) = (1,0,0,0)
+        [Sub(WindOptions)]_WindPower("风力强度" , Range(0,10)) = 1.0
+        [Sub(WindOptions)]_WindTimeSpeed("风速（时间缩放）" , float) = 1.0
+        [Sub(WindOptions)]_WindNoiseUVScale("风噪声UV缩放" , float) = 0.05
+        [Sub(WindOptions)]_GrassOscAmplitude("振荡幅度（动态摇摆）" , float) = 1.0
+        [Sub(WindOptions)]_GrassBiasAmplitude("偏置幅度（静止风压）" , float) = 1.0
+        [Sub(WindOptions)]_PivotAOStrength("根部AO范围" , Range(0,1)) = 0.3
+        [Sub(WindOptions)][HDR]_TintHighlightColor("运动高光颜色" ,color ) = (1 ,1 ,1)
 
         //////////// Transluency Settings //////////
         [Main(TranslucencyOptions , _PLANT_TRANSLUCENCY , on)] _PlantTranslucencyOptions("植被透射", Float) = 0.0
@@ -115,14 +115,10 @@ Shader "Environment/Foliage/AdvancedGrass"
                 float3 perPivotPos = float3(1-v.uv3.x*2, 0, v.uv3.y*2-1);
                 float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
                 float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
-                half3 relativePos = positionWS - pivotPosWS;
                 #ifdef NORMAL_TEX
                     half3 tangentWS = mul((float3x3)UNITY_MATRIX_M, v.tangentOS.xyz);
-                    positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentWS);
-                #else
-                    positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, normalWS);
                 #endif
-                positionWS += pivotPosWS;
+                positionWS = ApplyFoliageGrassWind(positionWS, pivotPosWS, v.vertexCol);
                 o.tintHighlight = CalculateTintHighLight(positionWS, noise.a, ao);
 
                 #ifdef NORMAL_TEX
@@ -202,11 +198,12 @@ Shader "Environment/Foliage/AdvancedGrass"
                 half ao = RangeRemap(_AOMin, _AOMax, IN.color.a);
                 half2 maskUV = TRANSFORM_TEX(IN.uv.xy, _MaskMap);
                 half4 packedData = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, maskUV);
-                half4 specGloss = CalculateRMO(packedData, _Roughness, _Metallic, _OcclusionStrength);
-                specGloss.g *= ao;
+                half4 specGloss = CalculateRMO(packedData, _Roughness, 0.5, _OcclusionStrength);
+                specGloss.r = ao;
+
                 half3 baseColor = SetBaseColor(mainCol.xyz, ao, IN.tintHighlight);
 
-                half3 color = GrassBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                half3 color = GrassBRDF(inputData, mainLight, baseColor, specGloss);
 
                 color += baseColor * _EmissionColor * ao * packedData.a;
 

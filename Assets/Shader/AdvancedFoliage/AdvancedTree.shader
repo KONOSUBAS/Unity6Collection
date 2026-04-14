@@ -20,6 +20,7 @@ Shader "Environment/Foliage/AdvancedTree"
         [Sub(TranslucencyOptions)]_SubsurfaceColor("散射颜色" , color) = (0.9,0.7,0.2)
         [Sub(TranslucencyOptions)]_TransmissionIntensity("透射强度" , Range( 0, 1 ) )=0.6
         [Sub(TranslucencyOptions)]_SubsurfaceIntensity("次表面散射强度" , float )=0.2
+        [Sub(TranslucencyOptions)]_SubsurfaceNormalBlend("次表面法线平滑" , Range(0, 1)) = 0.5
 
         //////////// Wind Settings ////////////
         [Main(WindOptions)] _WindOptions ("风力设置", Float) = 0.0
@@ -35,8 +36,6 @@ Shader "Environment/Foliage/AdvancedTree"
         [Sub(WindOptions)]_LeafAmplitude("叶片颤动幅度 leafAmplitude" , float) = 0.4
         [Sub(WindOptions)]_LeafFrequency("叶片颤动频率 leafFrequency" , float) = 2.0
         [Sub(WindOptions)][HDR]_TintHighlightColor("运动高光颜色" ,color ) = (1 ,1 ,1)
-        [HideInInspector]_MotionNoiseTilling("", float) = 1
-        [HideInInspector]_MotionSpeed("", float) = 1
 
         //////////// PlantColor Settings ////////////
         [Main(PlantColorOptions)] _PlantColorOptions ("植被基础颜色", Float) = 0.0
@@ -224,24 +223,35 @@ Shader "Environment/Foliage/AdvancedTree"
                 Light mainLight = GetMainLight(inputData.shadowCoord);
 
                 half ao = RangeRemap(_AOMin, _AOMax, IN.color.a);
-                half3 baseColor = SetBaseColor(mainCol.xyz, ao, IN.tintHighlight);
-                #ifdef USE_3DNOISE_COLOR
-                    baseColor *= SampleNoise(WorldPosition);
-                #endif
-
                 half2 maskUV = TRANSFORM_TEX(IN.uv.xy, _MaskMap);
                 half4 packedData = SAMPLE_TEXTURE2D(_MaskMap, sampler_MaskMap, maskUV);
                 half4 specGloss = CalculateRMO(packedData, _Roughness, 0.5, _OcclusionStrength);
 
-                specGloss.r = ao * saturate(1.0 - pow(dot(inputData.normalWS, mainLight.direction) * 0.5 + 0.5, 1.25) * 0.45);
+                half3 baseColor;
                 half3 color;
                 #ifdef LEAF_MASK
                     if (packedData.r > 0.5)
-                        color = PlantsBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                    {
+                        baseColor = SetBaseColor(mainCol.xyz, ao, IN.tintHighlight);
+                        #ifdef USE_3DNOISE_COLOR
+                            baseColor *= SampleNoise(WorldPosition);
+                        #endif
+                        specGloss.r = ao * saturate(1.0 - pow(dot(inputData.normalWS, mainLight.direction) * 0.5 + 0.5, 1.25) * 0.45);
+                        color = PlantsBRDF(inputData, mainLight, baseColor, specGloss, srcNormal);
+                    }
                     else
-                        color = BranchBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                    {
+                        baseColor = lerp(mainCol.xyz, _Color, _ColorBlend);
+                        specGloss.r = ao;
+                        color = BranchBRDF(inputData, mainLight, baseColor, specGloss);
+                    }
                 #else
-                    color = PlantsBRDF(inputData, mainLight, baseColor, ao, specGloss);
+                    baseColor = SetBaseColor(mainCol.xyz, ao, IN.tintHighlight);
+                    #ifdef USE_3DNOISE_COLOR
+                        baseColor *= SampleNoise(WorldPosition);
+                    #endif
+                    specGloss.r = ao * saturate(1.0 - pow(dot(inputData.normalWS, mainLight.direction) * 0.5 + 0.5, 1.25) * 0.45);
+                    color = PlantsBRDF(inputData, mainLight, baseColor, specGloss, srcNormal);
                 #endif
 
                 color += baseColor * specGloss.a * _EmissionColor;

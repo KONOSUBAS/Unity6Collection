@@ -118,48 +118,11 @@ float4 GetShadowCoord(float3 positionWS, float4 positionCS)
 /////   Wind / Motion        //////
 ///////////////////////////////////
 
-float3 ComputeRotationXZ(float3 vertexPos, float3 rotateAngle)
-{
-    float3 pos = vertexPos;
-    float xAngle = rotateAngle.z;
-    float3 xAxis = float3(pos.x,0,0);
-    float3 otherXAxis = float3(0,pos.y, pos.z);
-    float3 sideXAxis = cross(float3(1,0,0), otherXAxis);
-    pos = xAxis + otherXAxis * cos(xAngle) + sideXAxis * sin(xAngle);
-
-    float zAngle = rotateAngle.x;
-    float3 zAxis = float3(0,0,pos.z);
-    float3 otherZAxis = float3(pos.x,pos.y, 0);
-    float3 sideZAxis = cross(float3(0,0,1), otherZAxis);
-    pos = zAxis + otherZAxis * cos(zAngle) + sideZAxis * sin(zAngle);
-    return pos;
-}
-
-half3 ComputeRotationNormalXZ(half3 dir, float3 rotateAngle)
-{
-	float xAngle = rotateAngle.z;
-	float3x3 rotationMatrixX = float3x3(
-		1, 0, 0,
-		0, cos(xAngle), sin(xAngle),
-		0,-sin(xAngle),  cos(xAngle)
-	);
-	dir = mul(rotationMatrixX, dir);
-
-	float zAngle = rotateAngle.x;
-	float3x3 rotationMatrixZ = float3x3(
-	cos(zAngle), sin(zAngle), 0,
-	-sin(zAngle), cos(zAngle), 0,
-	0, 0, 1);
-	dir = mul(rotationMatrixZ, dir);
-
-	return dir;
-}
-
 half4 NoiseSample(float3 positionWS)
 {
-	half time = (_GlobalTime * _MotionSpeed);
-    float2 uv1 = positionWS.xz * _MotionNoiseTilling * 0.08 - frac(time*0.03) * _WindDirWS.xy;
-    float2 uv2 = positionWS.xz * _MotionNoiseTilling * 0.08 - frac((time +0.5) * 0.03) * _WindDirWS.xy;
+	half time = (_GlobalTime * _WindTimeSpeed);
+    float2 uv1 = positionWS.xz * _WindNoiseUVScale - frac(time*0.03) * _WindDirWS.xy;
+    float2 uv2 = positionWS.xz * _WindNoiseUVScale - frac((time +0.5) * 0.03) * _WindDirWS.xy;
     float4 noise = _GlobalNoise.SampleLevel(sampler_GlobalNoise, uv1, 0);
     float4 noiseDetail = _GlobalNoise.SampleLevel(sampler_GlobalNoise, uv2, 0);
     float noiseBlendFactor = abs(frac(time * 0.03) - 0.5) * 2;
@@ -173,30 +136,6 @@ half CalculateTintHighLight(float3 positionWS, half noise, half occlusion)
     half cameraDistance = length(_WorldSpaceCameraPos - positionWS);
     float motionFade = (cameraDistance - _FadeEnd) / (_FadeStart - _FadeEnd);
     return noise * motionFade * _WindPower * occlusion;
-}
-
-float3 CalculateOffsetPos(float3 pivotPositionWS, float3 relativePos, half2 noiseDir01, half occlusion, inout half3 normalWS, inout half3 tangentWS)
-{
-    float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21), length(UNITY_MATRIX_M._m02_m12_m22));
-    float3 windDirWS = normalize(float3(_WindDirWS.x, 0, _WindDirWS.y));
-
-	float2 interactUV = GetEnvironmentInteractionUv0(pivotPositionWS);
-	float4 interactAddition = SAMPLE_TEXTURE2D_LOD(_EnvironmentInteractionTexture0, sampler_LinearClamp, interactUV, 0);
-	float2 interactionDirWS = interactAddition.xy;
-
-    half3 noiseDirWS = half3(noiseDir01.x*2-1, 0, noiseDir01.y*2-1);
-    float2 windDir = lerp(noiseDirWS.xz, windDirWS.xz, _WindPower*0.6) * scale.xz;
-    float mask = occlusion;
-    float2 bending = windDir * mask * _BendAmplitude * _WindPower * _WindPower;
-
-	float3 angle = float3(bending.x, 0, bending.y);
-	float2 interaction = interactionDirWS * mask * _InteractionAmplitude * scale.xz;
-	relativePos += float3(interaction.x, 0, interaction.y);
-
-	float3 offsetPos = ComputeRotationXZ(relativePos, angle);
-	normalWS = ComputeRotationNormalXZ(normalWS, angle);
-	tangentWS = ComputeRotationNormalXZ(tangentWS, angle);
-    return offsetPos;
 }
 
 float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
@@ -232,10 +171,24 @@ float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
     windIn.isGroundPlant    = false;
     windIn.uvPivotBlend     = 1.0;
     windIn.leafPivotBlend   = 0.0;
-    windIn.branchFreqFactor = 0.0;
     windIn.uvPhaseOffset    = 0.0;
 
     return positionWS + FW_Compute(windIn);
+}
+
+float3 ApplyFoliageGrassWind(float3 positionWS, float3 pivotWS, float4 vertexCol)
+{
+    return positionWS + FW_GrassWind(
+        _GlobalNoise, sampler_GlobalNoise,
+        positionWS, pivotWS,
+        normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y)),
+        _WindPower,
+        _Time.y * _WindTimeSpeed,
+        _WindNoiseUVScale,
+        _GrassOscAmplitude,
+        _GrassBiasAmplitude,
+        vertexCol.a
+    );
 }
 
 ///////////////////////////////////
@@ -321,7 +274,7 @@ void InitializeInputData(inout InputData inputData, VertexOutput IN, float3 posi
 /////   BRDF Functions       //////
 ///////////////////////////////////
 
-half3 GrassBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, half4 specGloss)
+half3 GrassBRDF(InputData inputData, Light mainLight, half3 baseColor,half4 specGloss)
 {
 	float smoothness = specGloss.g;
 	float perceptualRoughness = PerceptualSmoothnessToPerceptualRoughness(smoothness);
@@ -345,7 +298,7 @@ half3 GrassBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, 
 
 	NoL = saturate((NoL + 0.25 + 0.25 * NoV) / (1.0 + 0.25 + 0.25 * NoV));
 
-	ao *= specGloss.b;
+	half ao = specGloss.r * specGloss.b;
 
 	half3 albedo = baseColor;
 	half3 diffuse = albedo;
@@ -410,7 +363,7 @@ half3 GrassBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, 
 	return finalBRDF;
 }
 
-half3 BranchBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, half4 specGloss)
+half3 BranchBRDF(InputData inputData, Light mainLight, half3 baseColor, half4 specGloss)
 {
 	float smoothness = specGloss.g;
 	float perceptualRoughness = PerceptualSmoothnessToPerceptualRoughness(smoothness);
@@ -431,7 +384,7 @@ half3 BranchBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 	float LoH = saturate(dot(L, H));
 	float VoH = saturate(dot(V, H));
 
-	ao *= specGloss.b;
+	half ao = specGloss.b;
 
 	half3 diffuse = baseColor;
 	const float3 F0 = 0.08;
@@ -485,7 +438,7 @@ half3 BranchBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 	return finalBRDF;
 }
 
-half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, half4 specGloss)
+half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half4 specGloss, half3 vertexNormalWS)
 {
 	float smoothness = specGloss.g;
 	float perceptualRoughness = PerceptualSmoothnessToPerceptualRoughness(smoothness);
@@ -509,7 +462,7 @@ half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 
 	NoL = saturate((NoL + 0.25 + 0.25 * NoV) / (1.0 + 0.25 + 0.25 * NoV));
 
-	ao *= specGloss.b;
+	half ao = specGloss.r * specGloss.b;
 
 	half3 albedo = baseColor;
 	half3 diffuse = albedo;
@@ -542,10 +495,12 @@ half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 	half3 indirectSpec = irradiance * specularEnergy * specularAO * horizon * reflectionValidity;
 
 	half3 tintedSubsurface = _SubsurfaceColor * albedo;
-	float WrapNoL = saturate((-NoL_raw + 0.5) / 2.25);
+	half3 smoothN = normalize(lerp(N, vertexNormalWS, _SubsurfaceNormalBlend));
+	float smoothNoL_raw = dot(smoothN, L);
+	float WrapNoL = saturate((-smoothNoL_raw + 0.5) / 2.25);
 	half fSubsurface = D_GGX_Plants(saturate(-dot(L, V)), 0.6);
 	half3 directSubsurface = tintedSubsurface * mainLight.color * (fSubsurface * shadow * WrapNoL) * ao * _TransmissionIntensity;
-	half3 backLit = SampleSH(-inputData.normalWS);
+	half3 backLit = SampleSH(-smoothN);
 	half3 indirectSubsurface = backLit * tintedSubsurface * _SubsurfaceIntensity;
 	half3 transmission = directSubsurface + indirectSubsurface;
 
@@ -621,15 +576,11 @@ PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input)
     ao = RangeRemap(_PivotAOStrength, 1, ao);
 
 	#ifdef GRASS_SHADOW
-		half4 noise = NoiseSample(positionWS);
 		float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
 		float3 perPivotPos = float3(1-input.uv3.x*2, 0, input.uv3.y*2-1);
 		float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
 		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
-		half3 relativePos = positionWS - pivotPosWS;
-		half3 tangentDummy = normalWS;
-		positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentDummy);
-		positionWS += pivotPosWS;
+		positionWS = ApplyFoliageGrassWind(positionWS, pivotPosWS, input.vertexCol);
 	#elif defined(PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
 		float3 leafPivotOS = input.uv3.xyz;
@@ -682,15 +633,11 @@ PlantsVaryings PlantsDepthNormalPassVertex(PlantsAttributes input)
     ao = RangeRemap(_PivotAOStrength, 1, ao);
 
 	#ifdef GRASS_SHADOW
-		half4 noise = NoiseSample(positionWS);
 		float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
 		float3 perPivotPos = float3(1-input.uv3.x*2, 0, input.uv3.y*2-1);
 		float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
 		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
-		half3 relativePos = positionWS - pivotPosWS;
-		half3 tangentDummy = normalWS;
-		positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentDummy);
-		positionWS += pivotPosWS;
+		positionWS = ApplyFoliageGrassWind(positionWS, pivotPosWS, input.vertexCol);
 	#elif defined(PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
 		float3 leafPivotOS = input.uv3.xyz;
@@ -736,15 +683,11 @@ PlantsVaryings PlantsDepthOnlyPassVertex(PlantsAttributes input)
     ao = RangeRemap(_PivotAOStrength, 1, ao);
 
 	#ifdef GRASS_SHADOW
-		half4 noise = NoiseSample(positionWS);
 		float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
 		float3 perPivotPos = float3(1-input.uv3.x*2, 0, input.uv3.y*2-1);
 		float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
 		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
-		half3 relativePos = positionWS - pivotPosWS;
-		half3 tangentDummy = normalWS;
-		positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentDummy);
-		positionWS += pivotPosWS;
+		positionWS = ApplyFoliageGrassWind(positionWS, pivotPosWS, input.vertexCol);
 	#elif defined(PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
 		float3 leafPivotOS = input.uv3.xyz;
