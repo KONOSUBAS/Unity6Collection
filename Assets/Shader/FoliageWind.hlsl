@@ -96,14 +96,14 @@ float3x3 FW_RotationMatrix(float3 axis, float angle)
 // Section 2  主干摆动 Trunk Sway
 // =============================================================================
 //
-// 以 pivot 为旋转中心，绕「与风向及世界 up 都正交」的轴旋转（3D 风向时不再锁在水平轴）
+// 以 pivot 为旋转中心，绕风向的 XZ 垂直轴旋转整棵树
 // 摆动角度由 sin(time*freq+phase) 驱动，经非线性映射后受风力强度和顶点遮罩调制
 //
 // 对应 shader 段：_933（摆动角度）→ _967（世界空间偏移量）
 //
 // vertexWorld   顶点世界坐标
 // pivotWorld    树木根部 pivot 世界坐标（旋转中心）
-// windDir       归一化风向（世界空间，可含 Y；由调用方处理 interaction 后传入）
+// windDir       归一化风向（世界 XZ 平面，由调用方处理 interaction 后传入）
 // windStrength  风力强度（interaction 叠加后的值）
 // timeOffset    风时间偏移（含 interaction 叠加，对应 _875 = _22._m47.y + interactionAcc）
 // treePhase     FW_TreePhase 的输出
@@ -128,14 +128,9 @@ float3 FW_TrunkSway(
         * windStrength * amplitude) * trunkMask
     );
 
-    // 旋转轴：up × windDir（树在垂直于风向的平面内弯曲）；风近似竖直时退回水平轴
-    float3 up = float3(0.0, 1.0, 0.0);
-    float3 rotAxis = cross(up, windDir);
-    float  la = length(rotAxis);
-    if (la > 1e-5)
-        rotAxis /= la;
-    else
-        rotAxis = normalize(float3(windDir.z, 0.0, -windDir.x));
+    // 旋转轴：风向在 XZ 平面内的垂直方向（树向风压方向弯曲）
+    // 对应 shader: _937 = normalize(vec3(_871.z, 0, -_871.x))
+    float3 rotAxis = normalize(float3(windDir.z, 0.0, -windDir.x));
 
     float3 offset  = vertexWorld - pivotWorld;
     float3 rotated = mul(offset, FW_RotationMatrix(rotAxis, angle));
@@ -146,94 +141,48 @@ float3 FW_TrunkSway(
 // Section 3  枝干摇摆 Branch Sway
 // =============================================================================
 //
-// 1) 有枢轴时：风噪声仅在「枝干枢轴」世界 XZ 上采样一次，同一簇顶点共享同一噪声，
-//    再绕枢轴刚体旋转 + 弯矩，避免同枝上逐顶点噪声不一致造成的拉伸。
-// 2) 无枢轴：绕树根球面摆动（与旧版一致）。
+// 以树根为旋转中心，用双轴噪声（风向 + 侧向）驱动枝干水平全向弯曲。
+// 球面约束（保持顶点到树根距离不变）取代纯平移，避免拉伸，产生草状平滑弯曲弧线。
 //
-// branchPivotWorld  枝干关节/叶簇附着点世界坐标（与 FoliageWindInput.leafPivotWorld 同源）
-// hasBranchPivot    枢轴与顶点是否分离（由 FW_Compute 传入）
+// vertexWorld      当前顶点世界坐标
+// pivotWorld       树根世界坐标（旋转/弯曲中心）
+// windDir          归一化风向（世界空间 XZ 平面）
+// windNoiseXY      FW_SampleWindNoise 的输出（[-0.5, 0.5]）
+// windStrength     风力强度
+// branchWeight     顶点色枝干权重（0-1）
+// branchMultiplier 枝干摆动幅度乘子
+// trunkPhaseMask   (0.5*vcA + 0.5)，使枝干摆动幅度随主干距离线性递增
+// 返回: 世界空间顶点位置偏移量
 float3 FW_BranchSway(
     float3 vertexWorld,
     float3 pivotWorld,
-    float3 branchPivotWorld,
-    bool hasBranchPivot,
     float3 windDir,
     float2 windNoiseXY,
     float windStrength,
-    float windTimeOffset,
-    float treePhase,
-    float trunkFrequency,
-    Texture2D windNoiseTex, SamplerState windNoiseSampler,
-    float windTimeSpeed, float windNoiseUVScale,
     float branchWeight, float branchMultiplier,
     float trunkPhaseMask)
 {
-    float swayBase, swayShape;
-    FW_WindResponse(windStrength, swayBase, swayShape);
-
-    float windTimeSample = windStrength * 0.25;
-    float branchW2       = branchWeight * branchWeight;
-    if (branchW2 < 1e-6 || trunkPhaseMask < 1e-6)
-        return float3(0.0, 0.0, 0.0);
-
-    float3 perpDir = normalize(cross(float3(0.0, 1.0, 0.0), windDir));
-
-    // ── 有 UV 枢轴：枢轴锚定噪声 + 绕枢轴旋转（弹簧感）──────────────────────
-    if (hasBranchPivot)
-    {
-        float3 anchor = branchPivotWorld;
-        float3 arm    = vertexWorld - anchor;
-        float  armLen = length(arm);
-        if (armLen < 0.0001)
-            return float3(0.0, 0.0, 0.0);
-
-        float3 armN = arm / armLen;
-        // 弯折轴：同时受风向与臂向量约束，避免与臂共线
-        float3 bendAxis = normalize(cross(windDir, armN));
-        if (dot(bendAxis, bendAxis) < 1e-8)
-            bendAxis = perpDir;
-
-        // 仅枢轴 XZ 采样：同一枝干簇内所有顶点共用 branchNoise，刚体式摆动不拉伸
-        float2 branchNoise = FW_SampleWindNoise(
-            windNoiseTex, windNoiseSampler,
-            anchor.xz,
-            windTimeOffset, windTimeSpeed, windNoiseUVScale);
-
-        float branchPhase = FW_TreePhase(anchor, 0.0);
-        // 枝干略快于主干、并带二次谐波 → 弹簧/次级振动感
-        float f0 = trunkFrequency * 1.75;
-        float f1 = trunkFrequency * 3.55;
-        float osc = sin(windTimeOffset * f0 + branchPhase) * 0.62
-                  + sin(windTimeOffset * f1 + branchPhase * 1.37 + branchNoise.y * 6.28318) * 0.28;
-
-        float noiseTwist = (branchNoise.x * 3.0) * swayShape + (branchNoise.y * 2.2) * (0.35 + swayBase);
-
-        float angleRad = radians(
-            branchMultiplier * (9.0 + windTimeSample * 14.0) * branchW2 * trunkPhaseMask
-            * ((osc * swayShape * 0.85 + noiseTwist * 0.45) + swayBase * 0.35));
-
-        float3 rotatedArm = mul(arm, FW_RotationMatrix(bendAxis, angleRad));
-        float3 posA       = anchor + rotatedArm;
-
-        // 弯矩与上面同源噪声，仍锚在枢轴（不用树根 windNoiseXY，避免与簇内采样不一致）
-        float3 noiseVec = windDir * (branchNoise.x * 2.2) + perpDir * (branchNoise.y * 2.2);
-        float  bendMag = branchW2 * branchMultiplier * (0.22 + windTimeSample * 0.35) * trunkPhaseMask;
-        float3 posB      = posA + noiseVec * bendMag;
-        float3 newDir   = normalize(posB - anchor);
-        return anchor + newDir * armLen - vertexWorld;
-    }
-
-    // ── 无枢轴：原绕树根球面摆动 ─────────────────────────────────────────────
     float3 vertexFromPivot = vertexWorld - pivotWorld;
     float  distFromPivot   = length(vertexFromPivot);
     if (distFromPivot < 0.001) return float3(0.0, 0.0, 0.0);
 
+    float windTimeSample = windStrength * 0.25;
+    float branchW2       = branchWeight * branchWeight;
+
+    // 垂直于风向的水平轴，用于产生侧向摆动（全向而非单向）
+    float3 perpDir = normalize(cross(float3(0.0, 1.0, 0.0), windDir));
+
+    // 双轴噪声驱动：noise.x → 顺风方向，noise.y → 侧向
+    // 两路独立噪声使不同方向的枝干产生各自的摆动感
     float3 noiseVec = windDir * (windNoiseXY.x * 3.0)
                     + perpDir * (windNoiseXY.y * 3.0);
 
+    // 幅度 = 枝干权重² × 振幅 × 风能因子 × 主干距离遮罩
     float amplitude = branchW2 * branchMultiplier
                     * (0.5 + windTimeSample) * trunkPhaseMask;
 
+    // 施加位移后做球面约束：normalize 方向 × 原始距离
+    // 顶点沿弧线运动（绕树根旋转），不再是纯平移，不会拉伸网格
     float3 displaced = vertexWorld + noiseVec * amplitude;
     float3 newPos    = pivotWorld + normalize(displaced - pivotWorld) * distFromPivot;
 
@@ -244,10 +193,7 @@ float3 FW_BranchSway(
 // Section 4  树叶颤动 Leaf Flutter
 // =============================================================================
 //
-// 使用四倍频正弦驱动振幅标量；位移方向：
-//   - 地面草：沿风向（旧版）
-//   - 树叶：参考 Zoro VegetationShadingModel — spherical_noise33 式「任意世界向」噪声为主，
-//     风向为小偏置叠加，而不是把整段颤动只锁在 windDir 上
+// 使用四倍频正弦叠加产生叶片微颤方向，叶片绕枝端 pivot 偏转
 // 保持叶片到枝端的距离不变（球面约束），避免叶片拉伸/压缩
 //
 // 频率构成（四倍频叠加）:
@@ -290,7 +236,7 @@ float3 FW_LeafFlutter(
         ? (float2(sampleWorldY, sampleWorldY) + sampleWorldXZ) * 0.02
         :  sampleWorldXZ * 2.0;
 
-    // 仅使用 Y 通道驱动相位（与旧版一致）
+    // 仅使用 Y 通道（X 通道留给主干/枝干层级）
     float windSampleY = windNoiseTex.SampleLevel(linearRepeat, noiseUV, 0).y;
 
     // 基础相位 = 风噪声 * 展开系数 + 时间推进
@@ -312,33 +258,8 @@ float3 FW_LeafFlutter(
     // 对应 shader: _214 ? _6.z : (_6.z * _6.z)
     float lw = isGroundPlant ? leafWeight : leafWeight * leafWeight;
 
-    float amp = totalFlutter * lw * leafAmplitude;
-    float3 flutterDisp;
-
-    if (isGroundPlant)
-    {
-        // 草：仍以风向为主（与旧版一致）
-        flutterDisp = windDir * amp;
-    }
-    else
-    {
-        // 树/叶：模拟 Zoro「spherical_noise33」— 三轴用不同 2D 投影 + 时间偏移采样，得到非共线 float3
-        // （Zoro 源码：result.x=simplex12(xy), y=simplex12(yz), z=simplex12(zx)）
-        float3 pws = float3(sampleWorldXZ.x, sampleWorldY, sampleWorldXZ.y);
-        float tu = timeOffset * leafFrequency;
-        float2 u0 = pws.xy * 0.11 + tu * float2(1.6, 0.2);
-        float2 u1 = pws.yz * 0.11 + tu * float2(0.2, 1.6);
-        float2 u2 = pws.zx * 0.11 + tu * float2(1.1, 1.1);
-        float3 sn = float3(
-            windNoiseTex.SampleLevel(linearRepeat, u0, 0).x,
-            windNoiseTex.SampleLevel(linearRepeat, u1, 0).y,
-            windNoiseTex.SampleLevel(linearRepeat, u2, 0).x) - 0.5;
-
-        float3 isoPart = sn * amp * (0.88 * swayShape + 0.32 * swayBase);
-        // 风向：弱偏置（对应 Zoro 里 windDirection * ... 叠在噪声之后）
-        float3 windPart = windDir * amp * (0.26 + 0.2 * swayShape);
-        flutterDisp = isoPart + windPart;
-    }
+    // 沿风向产生颤动位移
+    float3 flutterDisp = windDir * (totalFlutter * lw * leafAmplitude);
 
     // 球面约束：叶片新方向 = (顶点 + 颤动位移) - leafPivot，归一化后乘以原始距离
     // 对应 shader:
@@ -384,7 +305,7 @@ struct FoliageWindInput
 
     // ── 采样位置插值控制 ─────────────────────────────────────────────────────────
     float  uvPivotBlend;     // 主干/枝干噪声 UV 采样：lerp(vertex,pivot,x).xz    (_34._m50)
-    float  leafPivotBlend;   // 树叶颤动噪声：lerp(vertex,leafPivot,x)；树木建议 1=枢轴锚定同叶同相
+    float  leafPivotBlend;   // 树叶颤动噪声 UV 采样：lerp(vertex,leafPivot,x).xz (_34._m47)
 
     // ── 主干参数 ─────────────────────────────────────────────────────────────────
     float  trunkFrequency;       // 摆动频率                                        (_34._m42)
@@ -452,17 +373,11 @@ float3 FW_Compute(FoliageWindInput i)
         trunkMask
     );
 
-    bool hasBranchPivot = (length(i.leafPivotWorld - i.vertexWorld) > 0.001);
-
     // ── 枝干摇摆 ────────────────────────────────────────────────────────────────
     float3 branchOffset = FW_BranchSway(
         i.vertexWorld, i.pivotWorld,
-        i.leafPivotWorld, hasBranchPivot,
         i.windDir, windNoiseXY,
         i.windStrength,
-        i.windTimeOffset, treePhase, i.trunkFrequency,
-        i.windNoiseTex, i.windNoiseSampler,
-        i.windTimeSpeed, i.windNoiseUVScale,
         i.vcBranch, i.branchMultiplier,
         trunkPhaseMask
     );
@@ -472,7 +387,7 @@ float3 FW_Compute(FoliageWindInput i)
     [branch]
     if (length(i.leafPivotWorld - i.vertexWorld) > 0.001)
     {
-        // 树叶噪声采样：leafPivotBlend=1 时锚在叶簇枢轴，整张叶片同相（见 ApplyFoliageTreeWind）
+        // 树叶噪声采样位置：在顶点与叶片枢轴之间插值
         float2 leafSampleXZ = lerp(i.vertexWorld.xz, i.leafPivotWorld.xz, i.leafPivotBlend);
         float  leafSampleY  = lerp(i.vertexWorld.y,  i.leafPivotWorld.y,  i.leafPivotBlend);
 

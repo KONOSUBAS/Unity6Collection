@@ -5,8 +5,10 @@
 #include "../FoliageWind.hlsl"
 #include "PlantsLibCommon.hlsl"
 
+#define _GlobalTime _Time.y
+
 ///////////////////////////////////
-/////  GBFR Noise Functions  //////
+/////  3D Noise (GBFR Style) //////
 ///////////////////////////////////
 
 inline float3 func(float3 input)
@@ -76,35 +78,9 @@ half3 SampleNoise(float3 position)
     return noiseCol;
 }
 
-#ifdef UNITY_DOTS_INSTANCING_ENABLED
-UNITY_DOTS_INSTANCING_START(MaterialPropertyMetadata)
-	UNITY_DOTS_INSTANCED_PROP(float4, _Empty)
-UNITY_DOTS_INSTANCING_END(MaterialPropertyMetadata)
-#endif
-//GLOBAL TIME
-#define _GlobalTime _Time.y
-
-// Set up Per ObjectMatrix
-void SetupMatrix(uint ID)
-{
-	#ifndef DOTS_INSTANCING_ON
-
-	UNITY_MATRIX_M._m00_m10_m20 = _PivotMatrixBuffer[ID]._m00_m10_m20;
-	UNITY_MATRIX_M._m01_m11_m21 = _PivotMatrixBuffer[ID]._m01_m11_m21;
-	UNITY_MATRIX_M._m02_m12_m22 = _PivotMatrixBuffer[ID]._m02_m12_m22;
-	UNITY_MATRIX_M._m03_m13_m23 = _PivotMatrixBuffer[ID]._m03_m13_m23;
-
-	// UNITY_MATRIX_M = _PivotPosMatrixBuffer[ID].pivotMatrix;
-
-	//Far Object Scale And Clip
-	#ifdef FAR_CULL_ON_PROCEDURAL_INSTANCING
-		#define transformPosition mul(UNITY_MATRIX_M, float4(0,0,0,1)).xyz
-		#define distanceToCamera length(transformPosition - _WorldSpaceCameraPos.xyz)
-		float cull = 1.0 - saturate((distanceToCamera - _CullFarStart) / _CullFarDistance);
-		UNITY_MATRIX_M = mul(UNITY_MATRIX_M, float4x4(cull, 0, 0, 0, 0, cull, 0, 0, 0, 0, cull, 0, 0, 0, 0, 1));
-	#endif
-	#endif
-}
+///////////////////////////////////
+/////   Utility Functions    //////
+///////////////////////////////////
 
 inline float Dither8x8Bayer( int x, int y )
 {
@@ -118,7 +94,7 @@ inline float Dither8x8Bayer( int x, int y )
 	   11, 59,  7, 55, 10, 58,  6, 54,
 	   43, 27, 39, 23, 42, 26, 38, 22};
 	int r = y * 8 + x;
-	return dither[r] / 64; // same # of instructions as pre-dividing due to compiler magic
+	return dither[r] / 64;
 }
 
 float4 TransformHClipToViewPortPos(float4 positionCS)
@@ -129,31 +105,39 @@ float4 TransformHClipToViewPortPos(float4 positionCS)
 	return o / o.w;
 }
 
-// Mesh Deform Angle
-float3 ComputeRotationXZ(float3 vertexPos , float3 rotateAngle)
+float4 GetShadowCoord(float3 positionWS, float4 positionCS)
 {
-    // Rotate with AxisX
+	#if defined(_MAIN_LIGHT_SHADOWS_SCREEN) && !defined(_SURFACE_TYPE_TRANSPARENT)
+	return ComputeScreenPos(positionCS);
+	#else
+	return TransformWorldToShadowCoord(positionWS);
+	#endif
+}
+
+///////////////////////////////////
+/////   Wind / Motion        //////
+///////////////////////////////////
+
+float3 ComputeRotationXZ(float3 vertexPos, float3 rotateAngle)
+{
     float3 pos = vertexPos;
     float xAngle = rotateAngle.z;
     float3 xAxis = float3(pos.x,0,0);
     float3 otherXAxis = float3(0,pos.y, pos.z);
-    float3 sideXAxis = cross(float3(1,0,0) , otherXAxis);
+    float3 sideXAxis = cross(float3(1,0,0), otherXAxis);
     pos = xAxis + otherXAxis * cos(xAngle) + sideXAxis * sin(xAngle);
-    //Rotate with AxisZ
+
     float zAngle = rotateAngle.x;
     float3 zAxis = float3(0,0,pos.z);
     float3 otherZAxis = float3(pos.x,pos.y, 0);
-    float3 sideZAxis = cross(float3(0,0,1) , otherZAxis);
+    float3 sideZAxis = cross(float3(0,0,1), otherZAxis);
     pos = zAxis + otherZAxis * cos(zAngle) + sideZAxis * sin(zAngle);
     return pos;
 }
 
-// Mesh Deform Angle
 half3 ComputeRotationNormalXZ(half3 dir, float3 rotateAngle)
 {
-	// Rotate with AxisX
 	float xAngle = rotateAngle.z;
-
 	float3x3 rotationMatrixX = float3x3(
 		1, 0, 0,
 		0, cos(xAngle), sin(xAngle),
@@ -161,7 +145,6 @@ half3 ComputeRotationNormalXZ(half3 dir, float3 rotateAngle)
 	);
 	dir = mul(rotationMatrixX, dir);
 
-	//Rotate with AxisZ
 	float zAngle = rotateAngle.x;
 	float3x3 rotationMatrixZ = float3x3(
 	cos(zAngle), sin(zAngle), 0,
@@ -172,20 +155,17 @@ half3 ComputeRotationNormalXZ(half3 dir, float3 rotateAngle)
 	return dir;
 }
 
-// id(per plant has pivot Noise) .....not use
-half4 NoiseSample(float3 positionWS /*, uint id */ )
+half4 NoiseSample(float3 positionWS)
 {
-	half time = ( _GlobalTime* _MotionSpeed ) ;
+	half time = (_GlobalTime * _MotionSpeed);
     float2 uv1 = positionWS.xz * _MotionNoiseTilling * 0.08 - frac(time*0.03) * _WindDirWS.xy;
-    float2 uv2 = positionWS.xz * _MotionNoiseTilling * 0.08 - frac( (time +0.5) * 0.03 ) * _WindDirWS.xy;
+    float2 uv2 = positionWS.xz * _MotionNoiseTilling * 0.08 - frac((time +0.5) * 0.03) * _WindDirWS.xy;
     float4 noise = _GlobalNoise.SampleLevel(sampler_GlobalNoise, uv1, 0);
-    float4 noiseDetail = _GlobalNoise.SampleLevel(sampler_GlobalNoise , uv2, 0);
-    float noiseBlendFactor = abs(frac(time * 0.03 ) - 0.5 ) * 2;
-    return lerp(noise , noiseDetail, noiseBlendFactor);
+    float4 noiseDetail = _GlobalNoise.SampleLevel(sampler_GlobalNoise, uv2, 0);
+    float noiseBlendFactor = abs(frac(time * 0.03) - 0.5) * 2;
+    return lerp(noise, noiseDetail, noiseBlendFactor);
 }
 
-
-//out tintHighlightNoise
 half CalculateTintHighLight(float3 positionWS, half noise, half occlusion)
 {
     half _FadeEnd = 100;
@@ -195,68 +175,46 @@ half CalculateTintHighLight(float3 positionWS, half noise, half occlusion)
     return noise * motionFade * _WindPower * occlusion;
 }
 
-// Grass Offset (tangentWS 随法线一起旋转，雪层/法线贴图与晃动几何一致)
-float3 CalculateOffsetPos(float3 pivotPositionWS ,float3 relativePos, half2 noiseDir01, half occlusion, inout half3 normalWS, inout half3 tangentWS )
+float3 CalculateOffsetPos(float3 pivotPositionWS, float3 relativePos, half2 noiseDir01, half occlusion, inout half3 normalWS, inout half3 tangentWS)
 {
-    float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21), length(UNITY_MATRIX_M._m02_m12_m22) );
-
-    float3 windDirWS = normalize(float3(_WindDirWS.x , 0 , _WindDirWS.y));
-
-	//TODO Interaction Deform
+    float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), length(UNITY_MATRIX_M._m01_m11_m21), length(UNITY_MATRIX_M._m02_m12_m22));
+    float3 windDirWS = normalize(float3(_WindDirWS.x, 0, _WindDirWS.y));
 
 	float2 interactUV = GetEnvironmentInteractionUv0(pivotPositionWS);
-	float4 interactAddition = SAMPLE_TEXTURE2D_LOD(_EnvironmentInteractionTexture0, sampler_LinearClamp, interactUV ,0);
+	float4 interactAddition = SAMPLE_TEXTURE2D_LOD(_EnvironmentInteractionTexture0, sampler_LinearClamp, interactUV, 0);
 	float2 interactionDirWS = interactAddition.xy;
-	//Noise Turb dir
-    half3 noiseDirWS = half3(noiseDir01.x*2-1 , 0 ,noiseDir01.y*2-1);
 
-    float2 windDir = lerp(noiseDirWS.xz , windDirWS.xz , _WindPower*0.6) * scale.xz ;
+    half3 noiseDirWS = half3(noiseDir01.x*2-1, 0, noiseDir01.y*2-1);
+    float2 windDir = lerp(noiseDirWS.xz, windDirWS.xz, _WindPower*0.6) * scale.xz;
     float mask = occlusion;
     float2 bending = windDir * mask * _BendAmplitude * _WindPower * _WindPower;
 
-	float3 angle = float3(bending.x , 0 ,bending.y);
-	float2 interaction = interactionDirWS * mask * _InteractionAmplitude * scale.xz ;
-	relativePos += float3(interaction.x , 0 , interaction.y);
-    //default is origin.
-	float3 offsetPos = ComputeRotationXZ( relativePos , angle );
-	normalWS = ComputeRotationNormalXZ(normalWS , angle);
-	tangentWS = ComputeRotationNormalXZ(tangentWS , angle);
+	float3 angle = float3(bending.x, 0, bending.y);
+	float2 interaction = interactionDirWS * mask * _InteractionAmplitude * scale.xz;
+	relativePos += float3(interaction.x, 0, interaction.y);
+
+	float3 offsetPos = ComputeRotationXZ(relativePos, angle);
+	normalWS = ComputeRotationNormalXZ(normalWS, angle);
+	tangentWS = ComputeRotationNormalXZ(tangentWS, angle);
     return offsetPos;
 }
 
-// uv3.xy：对象空间枢轴在 XZ 平面上的坐标；Y 与顶点 OS 对齐（垂线枢轴，常见 SpeedTree/烘焙习惯）
-float3 FoliageTree_DecodePivotOS(float2 pivotXZ_OS, float3 positionOS)
-{
-    return float3(pivotXZ_OS.x, positionOS.y, pivotXZ_OS.y);
-}
-
-// 应用 FoliageWind（FW_Compute）到树木顶点
-// positionWS   : 当前世界空间顶点坐标
-// pivotWS      : 树根世界空间 pivot（旋转中心）
-// pivotXZ_OS   : uv3.xy，枢轴在对象空间 XZ 上的位置
-// positionOS   : 顶点对象空间位置（用于补全枢轴 Y）
-// vertexCol    : 顶点色（g=枝干、b=树叶、a=主干距离/AO）
 float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
-                            float2 pivotXZ_OS, float3 positionOS, float4 vertexCol)
+                            float3 leafPivotOS, float4 vertexCol)
 {
     FoliageWindInput windIn;
 
-    // 与 FoliageWind.hlsl / AdvancedTree 注释一致：g=枝干、b=树叶、a=主干距离
-    windIn.vcBranch       = vertexCol.g;
-    windIn.vcLeaf         = vertexCol.b;
+    windIn.vcBranch       = vertexCol.b;
+    windIn.vcLeaf         = vertexCol.g;
     windIn.vcTrunk        = vertexCol.a;
 
     windIn.vertexWorld    = positionWS;
     windIn.pivotWorld     = pivotWS;
-    // uv3 仅 xz 时不能用 any(pivotOS!=0) 判定（会得到 (0,y,0) 假阳性）
-    const bool hasPivotXZ = dot(pivotXZ_OS, pivotXZ_OS) > 1e-10;
-    float3 leafPivotOS    = FoliageTree_DecodePivotOS(pivotXZ_OS, positionOS);
-    windIn.leafPivotWorld = hasPivotXZ
+    windIn.leafPivotWorld = any(leafPivotOS != 0.0)
                           ? TransformObjectToWorld(leafPivotOS)
                           : positionWS;
 
-    float3 windDirWS = float3(_WindDirWS.x, _WindDirY, _WindDirWS.y);
-    windIn.windDir    = (dot(windDirWS, windDirWS) > 1e-8) ? normalize(windDirWS) : float3(1.0, 0.0, 0.0);
+    windIn.windDir        = normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y));
     windIn.windStrength   = _WindPower;
     windIn.windTimeOffset = _Time.y * _WindTimeSpeed;
     windIn.windTimeSpeed  = _WindTimeSpeed;
@@ -271,27 +229,45 @@ float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
     windIn.leafAmplitude      = _LeafAmplitude;
     windIn.leafFrequency      = _LeafFrequency;
 
-    // 树木固定值
     windIn.isGroundPlant    = false;
-    // uvPivotBlend = 1.0：主干/树根级风噪声锚在树根（整树相干）。
-    // leafPivotBlend = 1.0：叶颤噪声锚在叶簇枢轴（同 pivot 的顶点同相，避免叶内拉伸）。
     windIn.uvPivotBlend     = 1.0;
-    windIn.leafPivotBlend   = 1.0;
+    windIn.leafPivotBlend   = 0.0;
     windIn.branchFreqFactor = 0.0;
     windIn.uvPhaseOffset    = 0.0;
 
     return positionWS + FW_Compute(windIn);
 }
 
+///////////////////////////////////
+/////   Material Setup       //////
+///////////////////////////////////
+
 half4 CalculateRMO(half4 specGloss, half roughness, half metallic, half occlusion)
 {
-	specGloss.r *= metallic * 2; // m
-	specGloss.g *= roughness * 2; // r
-	specGloss.b = lerp(1, specGloss.b, occlusion); // o
+	specGloss.r *= metallic * 2;
+	specGloss.g *= roughness * 2;
+	specGloss.b = lerp(1, specGloss.b, occlusion);
 	specGloss = saturate(specGloss);
-	specGloss.g = 1 - roughness; // s
+	specGloss.g = 1 - roughness;
 	return specGloss;
 }
+
+half3 SetBaseColor(half3 texColor, half ao, half tintHighlight)
+{
+	half3 mainColor = _Color;
+	#ifdef USE_COLORBUFFER
+	mainColor = _ColorBuffer[IN.instanceID];
+	#endif
+	texColor = lerp(texColor, mainColor, _ColorBlend);
+	half3 srcCol = Overlay(texColor, _OcclusionColor);
+	half3 motionTintHighLight = lerp(1.0, _TintHighlightColor, tintHighlight);
+	half3 baseColor = lerp(srcCol, texColor, ao) * motionTintHighLight;
+	return baseColor;
+}
+
+///////////////////////////////////
+/////   InputData Init       //////
+///////////////////////////////////
 
 void InitializeInputData(inout InputData inputData, VertexOutput IN, float3 positionWS, float3 viewDir, float3 normalWS)
 {
@@ -340,30 +316,19 @@ void InitializeInputData(inout InputData inputData, VertexOutput IN, float3 posi
 #endif
 #endif
 }
-half3 SetBaseColor(half3 texColor, half ao, half tintHighlight)
-{
-	half3 mainColor = _Color;
-	#ifdef USE_COLORBUFFER
-	mainColor = _ColorBuffer[IN.instanceID];
-	#endif
-	texColor = lerp(texColor, mainColor, _ColorBlend);
-	half3 srcCol = Overlay(texColor, _OcclusionColor);
-	half3 motionTintHighLight = lerp(1.0, _TintHighlightColor, tintHighlight);
-	half3 baseColor = lerp(srcCol, texColor, ao) * motionTintHighLight;
-	return baseColor;
-}
 
-half3 GrassBRDF(InputData inputData ,Light mainLight ,half3 baseColor ,half ao ,half4 specGloss )
+///////////////////////////////////
+/////   BRDF Functions       //////
+///////////////////////////////////
+
+half3 GrassBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, half4 specGloss)
 {
-	// Material parameters
 	float smoothness = specGloss.g;
 	float perceptualRoughness = PerceptualSmoothnessToPerceptualRoughness(smoothness);
 	float roughness = max(PerceptualRoughnessToRoughness(perceptualRoughness), 0.08);
 	float roughness2 = roughness * roughness;
 
-	// Lighting setup
 	half shadow = mainLight.shadowAttenuation * mainLight.distanceAttenuation;
-	half shadowAtten = lerp(1.0, shadow, _ShadowStrength);
 
 	float3 L = mainLight.direction;
 	float3 V = inputData.viewDirectionWS;
@@ -371,78 +336,54 @@ half3 GrassBRDF(InputData inputData ,Light mainLight ,half3 baseColor ,half ao ,
 	float3 H = normalize(V + L);
 	float3 R = reflect(-V, N);
 
-	// Dot products
 	float NoL_raw = dot(N, L);
 	float NoL = saturate(dot(N, L));
 	float NoV = saturate(dot(N, V));
 	float NoH = saturate(dot(N, H));
 	float LoH = saturate(dot(L, H));
 	float VoH = saturate(dot(V, H));
-	
-	// Wrapped diffuse for foliage
+
 	NoL = saturate((NoL + 0.25 + 0.25 * NoV) / (1.0 + 0.25 + 0.25 * NoV));
 
 	ao *= specGloss.b;
 
-	// Material properties
 	half3 albedo = baseColor;
 	half3 diffuse = albedo;
 	const float3 F0 = 0.08;
-	
-	half leafMask = 1.0;
-	#ifdef LEAF_MASK
-		leafMask = specGloss.r;
-	#endif
 
-	// Direct lighting
 	half3 ColoredAO = AOMultiBounce(diffuse, lerp(0.8, 1.0, ao));
-	half3 radiance = mainLight.color * NoL * shadowAtten * ColoredAO;
-	
-	// Direct specular (Cook-Torrance)
+	half3 radiance = mainLight.color * NoL * shadow * ColoredAO;
+
 	float alpha = perceptualRoughness * perceptualRoughness;
 	float alpha2 = alpha * alpha;
 	float D = D_GGXtest(NoH, alpha2);
 	float V_vis = V_SmithGGXCorrelated(NoV, NoL, alpha);
 	float3 F = F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0);
-	float3 specular = saturate(D * V_vis) * F * angleFix(dot(N ,V)  ,dot(V, L));
+	float3 specular = saturate(D * V_vis) * F * angleFix(dot(N, V), dot(V, L));
 
-	half3 directBRDF = (diffuse + specular * leafMask * smoothness) * radiance;
+	half3 directBRDF = (diffuse + specular * smoothness) * radiance;
 
 	half3 ambientCol = inputData.bakedGI;
 	half3 indirectDiff = ambientCol * diffuse;
-	
-	// Indirect specular
-	half3 irradiance = GlossyEnvironmentReflection(R, inputData.positionWS, perceptualRoughness, 1.0 ,inputData.normalizedScreenSpaceUV);
+
+	half3 irradiance = GlossyEnvironmentReflection(R, inputData.positionWS, perceptualRoughness, 1.0, inputData.normalizedScreenSpaceUV);
 	float2 envBRDF = EnvBRDFApprox(roughness, NoV);
 	float F90 = 0.5 + 2.0 * roughness * LoH * LoH;
 	half3 specularEnergy = F0 * envBRDF.x + F90 * envBRDF.y;
-	
-	// Specular AO
 	float specularExponent = exp2(-16.0 * roughness - 1.0);
 	half specularAO = saturate(pow(NoV + ao, specularExponent) - 1.0 + ao);
-	
-	// Horizon Occlusion
 	float horizon = saturate(1.0 + dot(R, N));
-	horizon = horizon * horizon;
-	
-	// Reflection validity
+	horizon *= horizon;
 	half reflectionValidity = saturate(dot(R, N) * 0.8 + 0.2);
-	
 	half3 indirectSpec = irradiance * specularEnergy * specularAO * horizon * reflectionValidity;
 
-	// Subsurface scattering
 	half3 tintedSubsurface = _SubsurfaceColor * albedo;
-	
-	// Direct subsurface
 	half fSubsurfaceRough = 0.7 - smoothness * 0.5;
-	half fSubsurface = D_GGX_Plants(clamp(-dot(mainLight.direction.xyz, inputData.viewDirectionWS.xyz), 0, 1), fSubsurfaceRough) * PI;
-	half subsurfaceShadowAtten = lerp(1 , shadow ,_TransShadow);
-	
-	float3 directSubsurface = tintedSubsurface.rgb * mainLight.color.rgb * fSubsurface * subsurfaceShadowAtten *specGloss.b;
+	half fSubsurface = D_GGX_Plants(saturate(-dot(L, V)), fSubsurfaceRough);
+	float3 directSubsurface = tintedSubsurface.rgb * mainLight.color.rgb * fSubsurface * shadow * specGloss.b;
 	float3 indirectSubsurface = tintedSubsurface.rgb * ambientCol * _SubsurfaceIntensity;
-	half3 transmission = (directSubsurface + indirectSubsurface)*leafMask;
-	
-	// Final BRDF
+	half3 transmission = directSubsurface + indirectSubsurface;
+
 	half3 finalBRDF = directBRDF + indirectDiff + indirectSpec + transmission;
 
 	#ifdef _ADDITIONAL_LIGHTS
@@ -451,40 +392,107 @@ half3 GrassBRDF(InputData inputData ,Light mainLight ,half3 baseColor ,half ao ,
 		{
 			Light light = GetAdditionalLight(i, inputData.positionWS);
 			half addShadow = light.shadowAttenuation * light.distanceAttenuation;
-			half addShadowAtten = lerp(0.0, addShadow, _ShadowStrength);
-
 			float3 addL = light.direction;
 			float3 addH = normalize(V + addL);
-
 			float addNoL_raw = dot(N, addL);
 			float addNoL = saturate((addNoL_raw + 0.25 + 0.25 * NoV) / (1.0 + 0.25 + 0.25 * NoV));
 			float addLoH = saturate(dot(addL, addH));
 			float addNoH = saturate(dot(N, addH));
 
-			// Additional light specular
-			half3 addRadiance = light.color * addNoL * addShadowAtten;
+			half3 addRadiance = light.color * addNoL * addShadow;
 			float addD = addNoH * addNoH * (roughness2 - 1.0) + 1.00001;
 			float addLoH2 = addLoH * addLoH;
 			float addSpecularTerm = roughness2 / ((addD * addD) * max(0.1, addLoH2) * (roughness2 * 4.0 + 2.0));
 			half3 addSpecular = addSpecularTerm * F0 * NoV;
-
 			finalBRDF += (diffuse + addSpecular) * addRadiance;
 		}
 	#endif
+	return finalBRDF;
+}
+
+half3 BranchBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, half4 specGloss)
+{
+	float smoothness = specGloss.g;
+	float perceptualRoughness = PerceptualSmoothnessToPerceptualRoughness(smoothness);
+	float roughness = max(PerceptualRoughnessToRoughness(perceptualRoughness), 0.08);
+	float roughness2 = roughness * roughness;
+
+	half shadow = mainLight.shadowAttenuation * mainLight.distanceAttenuation;
+
+	float3 L = mainLight.direction;
+	float3 V = inputData.viewDirectionWS;
+	float3 N = inputData.normalWS;
+	float3 H = normalize(V + L);
+	float3 R = reflect(-V, N);
+
+	float NoL = saturate(dot(N, L));
+	float NoV = saturate(dot(N, V));
+	float NoH = saturate(dot(N, H));
+	float LoH = saturate(dot(L, H));
+	float VoH = saturate(dot(V, H));
+
+	ao *= specGloss.b;
+
+	half3 diffuse = baseColor;
+	const float3 F0 = 0.08;
+
+	half3 radiance = mainLight.color * NoL * shadow;
+
+	float alpha = perceptualRoughness * perceptualRoughness;
+	float alpha2 = alpha * alpha;
+	float D = D_GGXtest(NoH, alpha2);
+	float Vis = V_SmithGGXCorrelated(NoV, NoL, alpha);
+	float3 F = F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0);
+	float3 specular = min(D * Vis, 5.0) * F;
+
+	half3 directBRDF = (diffuse + specular * smoothness) * radiance;
+
+	half3 indirectDiff = inputData.bakedGI * diffuse;
+
+	half3 irradiance = GlossyEnvironmentReflection(R, inputData.positionWS, perceptualRoughness, 1.0, inputData.normalizedScreenSpaceUV);
+	float2 envBRDF = EnvBRDFApprox(roughness, NoV);
+	float F90 = 0.5 + 2.0 * roughness * LoH * LoH;
+	half3 specularEnergy = F0 * envBRDF.x + F90 * envBRDF.y;
+	float specularExponent = exp2(-16.0 * roughness - 1.0);
+	half specularAO = saturate(pow(NoV + ao, specularExponent) - 1.0 + ao);
+	float horizon = saturate(1.0 + dot(R, N));
+	horizon *= horizon;
+	half3 indirectSpec = irradiance * specularEnergy * specularAO * horizon;
+
+	half3 finalBRDF = directBRDF + indirectDiff + indirectSpec;
+
+	#ifdef _ADDITIONAL_LIGHTS
+		uint lightCount = GetAdditionalLightsCount();
+		for (uint i = 0; i < lightCount; ++i)
+		{
+			Light light = GetAdditionalLight(i, inputData.positionWS);
+			half addShadow = light.shadowAttenuation * light.distanceAttenuation;
+			float3 addL = light.direction;
+			float3 addH = normalize(V + addL);
+			float addNoL = saturate(dot(N, addL));
+			float addLoH = saturate(dot(addL, addH));
+			float addNoH = saturate(dot(N, addH));
+
+			half3 addRadiance = light.color * addNoL * addShadow;
+			float addD = addNoH * addNoH * (roughness2 - 1.0) + 1.00001;
+			float addLoH2 = addLoH * addLoH;
+			float addSpecularTerm = roughness2 / ((addD * addD) * max(0.1, addLoH2) * (roughness2 * 4.0 + 2.0));
+			half3 addSpecular = addSpecularTerm * F0 * NoV;
+			finalBRDF += (diffuse + addSpecular) * addRadiance;
+		}
+	#endif
+
 	return finalBRDF;
 }
 
 half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao, half4 specGloss)
 {
-	// Material parameters
 	float smoothness = specGloss.g;
 	float perceptualRoughness = PerceptualSmoothnessToPerceptualRoughness(smoothness);
 	float roughness = max(PerceptualRoughnessToRoughness(perceptualRoughness), 0.08);
 	float roughness2 = roughness * roughness;
 
-	// Lighting setup
 	half shadow = mainLight.shadowAttenuation * mainLight.distanceAttenuation;
-	half shadowAtten = lerp(1.0, shadow, _ShadowStrength);
 
 	float3 L = mainLight.direction;
 	float3 V = inputData.viewDirectionWS;
@@ -492,79 +500,55 @@ half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 	float3 H = normalize(V + L);
 	float3 R = reflect(-V, N);
 
-	// Dot products
 	float NoL_raw = dot(N, L);
 	float NoL = saturate(dot(N, L));
 	float NoV = saturate(dot(N, V));
 	float NoH = saturate(dot(N, H));
 	float LoH = saturate(dot(L, H));
 	float VoH = saturate(dot(V, H));
-	
-	// Wrapped diffuse for foliage
+
 	NoL = saturate((NoL + 0.25 + 0.25 * NoV) / (1.0 + 0.25 + 0.25 * NoV));
 
 	ao *= specGloss.b;
 
-	// Material properties
 	half3 albedo = baseColor;
 	half3 diffuse = albedo;
 	const float3 F0 = 0.08;
-	
-	half leafMask = 1.0;
-	#ifdef LEAF_MASK
-		leafMask = specGloss.r;
-	#endif
 
-	// Direct lighting
 	half3 ColoredAO = AOMultiBounce(diffuse, ao);
-	half3 radiance = mainLight.color * NoL * shadowAtten * ColoredAO;
-	
-	// Direct specular (Cook-Torrance)
+	half3 radiance = mainLight.color * NoL * shadow * ColoredAO;
+
 	float alpha = perceptualRoughness * perceptualRoughness;
 	float alpha2 = alpha * alpha;
 	float D = D_GGXtest(NoH, alpha2);
 	float V_vis = V_SmithGGXCorrelated(NoV, NoL, alpha);
 	float3 F = F0 + (1.0 - F0) * pow(1.0 - VoH, 5.0);
-	float3 specular = min(D * V_vis, 5.0) * F * angleFix(dot(N ,V)  ,dot(V, L));
-	
-	half3 directBRDF = (diffuse + specular * leafMask * smoothness) * radiance;
+	float3 specular = min(D * V_vis, 5.0) * F * angleFix(dot(N, V), dot(V, L));
+
+	half3 directBRDF = (diffuse + specular * smoothness) * radiance;
 
 	half3 ambientCol = inputData.bakedGI;
 	half3 indirectDiff = ambientCol * diffuse;
-	
-	// Indirect specular
-	half3 irradiance = GlossyEnvironmentReflection(R, inputData.positionWS, perceptualRoughness, 1.0 ,inputData.normalizedScreenSpaceUV);
+
+	half3 irradiance = GlossyEnvironmentReflection(R, inputData.positionWS, perceptualRoughness, 1.0, inputData.normalizedScreenSpaceUV);
 	float2 envBRDF = EnvBRDFApprox(roughness, NoV);
 	float F90 = 0.5 + 2.0 * roughness * LoH * LoH;
 	half3 specularEnergy = F0 * envBRDF.x + F90 * envBRDF.y;
-	
-	// Specular AO
 	float specularExponent = exp2(-16.0 * roughness - 1.0);
 	half specularAO = saturate(pow(NoV + ao, specularExponent) - 1.0 + ao);
-	
-	// Horizon Occlusion
 	float horizon = saturate(1.0 + dot(R, N));
-	horizon = horizon * horizon;
-	
-	// Reflection validity
+	horizon *= horizon;
 	half reflectionValidity = saturate(dot(R, N) * 0.8 + 0.2);
-	
 	half3 indirectSpec = irradiance * specularEnergy * specularAO * horizon * reflectionValidity;
 
-	// Subsurface scattering
 	half3 tintedSubsurface = _SubsurfaceColor * albedo;
-	
-	// Direct subsurface
 	float WrapNoL = saturate((-NoL_raw + 0.5) / 2.25);
-	half fSubsurface = D_GGX_Plants(saturate(-dot(L, V)), 0.36);
-	half subsurfaceShadow = lerp(1.0, shadow, _TransShadow);
-	half3 directSubsurface = tintedSubsurface * mainLight.color * (fSubsurface * subsurfaceShadow * WrapNoL) * ao * _TransmissionIntensity;
-	// Indirect subsurface
+	half fSubsurface = D_GGX_Plants(saturate(-dot(L, V)), 0.6);
+	half3 directSubsurface = tintedSubsurface * mainLight.color * (fSubsurface * shadow * WrapNoL) * ao * _TransmissionIntensity;
 	half3 backLit = SampleSH(-inputData.normalWS);
-	half3 indirectSubsurface = backLit * tintedSubsurface* _SubsurfaceIntensity;
-	half3 transmission = (directSubsurface + indirectSubsurface) * leafMask;
-	
-	// Final BRDF
+	half3 indirectSubsurface = backLit * tintedSubsurface * _SubsurfaceIntensity;
+	half3 transmission = directSubsurface + indirectSubsurface;
+
 	half3 finalBRDF = directBRDF + indirectDiff + indirectSpec + transmission;
 
 	#ifdef _ADDITIONAL_LIGHTS
@@ -573,23 +557,18 @@ half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 		{
 			Light light = GetAdditionalLight(i, inputData.positionWS);
 			half addShadow = light.shadowAttenuation * light.distanceAttenuation;
-			half addShadowAtten = lerp(0.0, addShadow, _ShadowStrength);
-
 			float3 addL = light.direction;
 			float3 addH = normalize(V + addL);
-
 			float addNoL_raw = dot(N, addL);
 			float addNoL = saturate((addNoL_raw + 0.25 + 0.25 * NoV) / (1.0 + 0.25 + 0.25 * NoV));
 			float addLoH = saturate(dot(addL, addH));
 			float addNoH = saturate(dot(N, addH));
 
-			// Additional light specular
-			half3 addRadiance = light.color * addNoL * addShadowAtten;
+			half3 addRadiance = light.color * addNoL * addShadow;
 			float addD = addNoH * addNoH * (roughness2 - 1.0) + 1.00001;
 			float addLoH2 = addLoH * addLoH;
 			float addSpecularTerm = roughness2 / ((addD * addD) * max(0.1, addLoH2) * (roughness2 * 4.0 + 2.0));
 			half3 addSpecular = addSpecularTerm * F0 * NoV;
-
 			finalBRDF += (diffuse + addSpecular) * addRadiance;
 		}
 	#endif
@@ -597,75 +576,64 @@ half3 PlantsBRDF(InputData inputData, Light mainLight, half3 baseColor, half ao,
 	return finalBRDF;
 }
 
+///////////////////////////////////
+/////   Alpha Test           //////
+///////////////////////////////////
 
-///////////////////////////////////
-/////    ALPHA Test       /////////
-///////////////////////////////////
-void AlphaCutOff(half alpha , float4 ClipPos )
+// 通过屏幕空间偏导数计算三角面的真实几何法线（不受烘焙球形法线影响），
+// 再根据 cardNoV（面法线 vs 视线夹角）用 dither 渐隐侧视插片。
+half ApplyCardNormalFade(half alpha, float3 positionWS, float3 viewDirWS, float4 positionCS)
+{
+	half3 cardNormalWS = normalize(cross(ddx(positionWS), ddy(positionWS)));
+	half cardNoV = abs(dot(cardNormalWS, viewDirWS));
+	float2 screenPixPos = GetNormalizedScreenSpaceUV(positionCS).xy * _ScreenParams.xy;
+	float dither = Dither8x8Bayer(fmod(screenPixPos.x, 8), fmod(screenPixPos.y, 8));
+	return lerp(alpha, alpha * lerp(1.0, dither, _ClipFadeIntensity), pow(1.0 - cardNoV, 4));
+}
+
+void AlphaCutOff(half alpha, float4 ClipPos)
 {
 #ifdef ALPHA_DITHER
 	float2 screenPixPos = GetNormalizedScreenSpaceUV(ClipPos).xy * _ScreenParams.xy;
 	float dither = Dither8x8Bayer( fmod(screenPixPos.x, 8), fmod(screenPixPos.y, 8) );
 	dither = step(dither, alpha);
-	alpha = lerp(alpha ,dither ,_Dither );
+	alpha = lerp(alpha, dither, _Dither);
 #endif
-	half cutoff = _Cutoff;
-	clip(alpha - cutoff);
+	clip(alpha - _Cutoff);
 }
 
+///////////////////////////////////
+/////   Shadow / Depth Pass  //////
+///////////////////////////////////
 
-void AlphaNearCutOff(half alpha , float4 ClipPos , float distToCam)
-{
-	half cutoff = _Cutoff;
-
-	clip(alpha - cutoff);
-}
-
-////////////////////////
-/// GRASS SHADOW CASTER ///
-/// ///////////////////////
-PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input
-#ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
-	, uint instanceID: SV_InstanceID
-#endif
-	)
+PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input)
 {
 	PlantsVaryings output;
-#ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
 	UNITY_SETUP_INSTANCE_ID(input);
 	UNITY_TRANSFER_INSTANCE_ID(input, output);
-#endif
 	output.uv = input.texcoord;
 
 	half3 positionOS = input.positionOS.xyz;
-#ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
-	SetupMatrix(instanceID);
-#endif
-
 	float3 positionWS = TransformObjectToWorld(positionOS);
-	float3 normalWS = TransformObjectToWorldNormal( input.normalOS.xyz );
+	float3 normalWS = TransformObjectToWorldNormal(input.normalOS.xyz);
 
-	//统一a通道ao
 	half ao = input.vertexCol.a;
-    ao = RangeRemap(_PivotAOStrength,1,ao);
+    ao = RangeRemap(_PivotAOStrength, 1, ao);
 
 	#ifdef GRASS_SHADOW
 		half4 noise = NoiseSample(positionWS);
-		float3 scale = float3(
-							length(UNITY_MATRIX_M._m00_m10_m20),
-							0,
-							length(UNITY_MATRIX_M._m02_m12_m22)
-						);
-		float3 perPivotPos = float3(1-input.uv3.x*2 ,0, input.uv3.y*2-1) ;
+		float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
+		float3 perPivotPos = float3(1-input.uv3.x*2, 0, input.uv3.y*2-1);
 		float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
-		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS) ;
+		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
 		half3 relativePos = positionWS - pivotPosWS;
 		half3 tangentDummy = normalWS;
-		positionWS = CalculateOffsetPos(pivotPosWS ,relativePos, noise.xy, ao , normalWS, tangentDummy);
+		positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentDummy);
 		positionWS += pivotPosWS;
-	#elif defined (PLANTS_SHADOW)
+	#elif defined(PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, input.uv3.xy, input.positionOS.xyz, input.vertexCol);
+		float3 leafPivotOS = input.uv3.xyz;
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
@@ -677,7 +645,6 @@ PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input
 	#endif
 
 	float4 positionCS = TransformWorldToHClip(ApplyShadowBias(positionWS, normalWS, lightDirectionWS));
-
 	#if UNITY_REVERSED_Z
 	positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
 	#else
@@ -689,219 +656,132 @@ PlantsVaryings PlantsShadowPassVertex(PlantsAttributes input
 
 half4 PlantsShadowPassFragment(PlantsVaryings input) : SV_TARGET
 {
-#ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
 	UNITY_SETUP_INSTANCE_ID(input);
-#endif
 	#if defined(_ALPHATEST_ON)
 		float Alpha = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv.xy).a;
-	    AlphaCutOff(Alpha,input.positionCS);
+	    AlphaCutOff(Alpha, input.positionCS);
 	#endif
-
 	#if defined(LOD_FADE_CROSSFADE)
 		LODFadeCrossFade(input.positionCS);
 	#endif
-
 	return 0;
 }
-PlantsVaryings PlantsDepthNormalPassVertex(PlantsAttributes input
-#ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
-	, uint instanceID: SV_InstanceID
-#endif
-	)
+
+PlantsVaryings PlantsDepthNormalPassVertex(PlantsAttributes input)
 {
 	PlantsVaryings output;
-	#ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
 	UNITY_SETUP_INSTANCE_ID(input);
 	UNITY_TRANSFER_INSTANCE_ID(input, output);
-	#endif
 	output.uv = input.texcoord;
 
 	half3 positionOS = input.positionOS.xyz;
-	#ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
-	SetupMatrix(instanceID);
-	#endif
-
 	float3 positionWS = TransformObjectToWorld(positionOS);
-	float3 normalWS = TransformObjectToWorldNormal( input.normalOS.xyz );
+	float3 normalWS = TransformObjectToWorldNormal(input.normalOS.xyz);
 
-	//统一a通道ao
 	half ao = input.vertexCol.a;
-    ao = RangeRemap(_PivotAOStrength,1,ao);
+    ao = RangeRemap(_PivotAOStrength, 1, ao);
 
 	#ifdef GRASS_SHADOW
 		half4 noise = NoiseSample(positionWS);
-		float3 scale = float3(
-							length(UNITY_MATRIX_M._m00_m10_m20),
-							0,
-							length(UNITY_MATRIX_M._m02_m12_m22)
-						);
-		float3 perPivotPos = float3(1-input.uv3.x*2 ,0, input.uv3.y*2-1) ;
+		float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
+		float3 perPivotPos = float3(1-input.uv3.x*2, 0, input.uv3.y*2-1);
 		float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
-		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS) ;
+		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
 		half3 relativePos = positionWS - pivotPosWS;
 		half3 tangentDummy = normalWS;
-		positionWS = CalculateOffsetPos(pivotPosWS ,relativePos, noise.xy, ao , normalWS, tangentDummy);
+		positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentDummy);
 		positionWS += pivotPosWS;
-	#elif defined (PLANTS_SHADOW)
+	#elif defined(PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, input.uv3.xy, input.positionOS.xyz, input.vertexCol);
+		float3 leafPivotOS = input.uv3.xyz;
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
 	float4 positionCS = TransformWorldToHClip(positionWS);
-
 	#if UNITY_REVERSED_Z
 	positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
 	#else
 	positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
 	#endif
 	output.positionCS = positionCS;
-
-    #if DISSOLVE_OBJECT_SLICE
-        APPLY_DISSOLVE_SLICE_VERTEX(output, positionWS);
-    #endif
-
 	return output;
 }
 
 half4 PlantsDepthNormalPassFragment(PlantsVaryings input) : SV_TARGET
 {
-	#ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
-	    UNITY_SETUP_INSTANCE_ID(input);
-	#endif
-
-    P10_APPLY_NEARFADE_CROSSFADE(input.positionCS);
-
-    #if DISSOLVE_OBJECT
-        APPLY_DISSOLVE_CLIP(input.uv);
-    #endif
-
-    #if DISSOLVE_OBJECT_SLICE
-        APPLY_DISSOLVE_SLICE_CLIP(input.slicePos, input.uv);
-    #endif
-
+	UNITY_SETUP_INSTANCE_ID(input);
 	#if defined(_ALPHATEST_ON)
-	    float Alpha = SAMPLE_TEXTURE2D(_BaseMap , sampler_BaseMap , input.uv.xy).a;
-	    AlphaCutOff(Alpha,input.positionCS);
+	    float Alpha = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv.xy).a;
+	    AlphaCutOff(Alpha, input.positionCS);
 	#endif
-
 	#if defined(LOD_FADE_CROSSFADE)
 	    LODFadeCrossFade(input.positionCS);
 	#endif
-
 	return 0;
 }
 
-PlantsVaryings PlantsDepthOnlyPassVertex(PlantsAttributes input
-#ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
-	, uint instanceID: SV_InstanceID
-#endif
-	)
+PlantsVaryings PlantsDepthOnlyPassVertex(PlantsAttributes input)
 {
 	PlantsVaryings output;
-	#ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
 	UNITY_SETUP_INSTANCE_ID(input);
 	UNITY_TRANSFER_INSTANCE_ID(input, output);
-	#endif
 	output.uv = input.texcoord;
 
 	half3 positionOS = input.positionOS.xyz;
-	#ifdef SIM_PROCEDURAL_INSTANCING_ENABLED
-	SetupMatrix(instanceID);
-	#endif
-
 	float3 positionWS = TransformObjectToWorld(positionOS);
-	float3 normalWS = TransformObjectToWorldNormal( input.normalOS.xyz );
+	float3 normalWS = TransformObjectToWorldNormal(input.normalOS.xyz);
 
-	//统一a通道ao
 	half ao = input.vertexCol.a;
-    ao = RangeRemap(_PivotAOStrength,1,ao);
+    ao = RangeRemap(_PivotAOStrength, 1, ao);
 
 	#ifdef GRASS_SHADOW
 		half4 noise = NoiseSample(positionWS);
-		float3 scale = float3(
-							length(UNITY_MATRIX_M._m00_m10_m20),
-							0,
-							length(UNITY_MATRIX_M._m02_m12_m22)
-						);
-		float3 perPivotPos = float3(1-input.uv3.x*2 ,0, input.uv3.y*2-1) ;
+		float3 scale = float3(length(UNITY_MATRIX_M._m00_m10_m20), 0, length(UNITY_MATRIX_M._m02_m12_m22));
+		float3 perPivotPos = float3(1-input.uv3.x*2, 0, input.uv3.y*2-1);
 		float3 pivotPosOS = _PivotPositionOffset + perPivotPos*scale;
-		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS) ;
+		float3 pivotPosWS = TransformObjectToWorld(pivotPosOS);
 		half3 relativePos = positionWS - pivotPosWS;
 		half3 tangentDummy = normalWS;
-		positionWS = CalculateOffsetPos(pivotPosWS ,relativePos, noise.xy, ao , normalWS, tangentDummy);
+		positionWS = CalculateOffsetPos(pivotPosWS, relativePos, noise.xy, ao, normalWS, tangentDummy);
 		positionWS += pivotPosWS;
-	#elif defined (PLANTS_SHADOW)
+	#elif defined(PLANTS_SHADOW)
 		float3 pivotPosWS = TransformObjectToWorld(float3(0, 0, 0));
-		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, input.uv3.xy, input.positionOS.xyz, input.vertexCol);
+		float3 leafPivotOS = input.uv3.xyz;
+		positionWS = ApplyFoliageTreeWind(positionWS, pivotPosWS, leafPivotOS, input.vertexCol);
 	#endif
 
 	output.positionWS = positionWS;
 	float4 positionCS = TransformWorldToHClip(positionWS);
-
 	#if UNITY_REVERSED_Z
 	positionCS.z = min(positionCS.z, UNITY_NEAR_CLIP_VALUE);
 	#else
 	positionCS.z = max(positionCS.z, UNITY_NEAR_CLIP_VALUE);
 	#endif
 	output.positionCS = positionCS;
-
-    #if DISSOLVE_OBJECT_SLICE
-        APPLY_DISSOLVE_SLICE_VERTEX(output, positionWS);
-    #endif
-
 	return output;
 }
 
 half4 PlantsDepthOnlyPassFragment(PlantsVaryings input) : SV_TARGET
 {
-	#ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
-	    UNITY_SETUP_INSTANCE_ID(input);
-	#endif
-
-    P10_APPLY_NEARFADE_CROSSFADE(input.positionCS);
-
-    #if DISSOLVE_OBJECT
-        APPLY_DISSOLVE_CLIP(input.uv);
-    #endif
-
-    #if DISSOLVE_OBJECT_SLICE
-        APPLY_DISSOLVE_SLICE_CLIP(input.slicePos, input.uv);
-    #endif
-
+	UNITY_SETUP_INSTANCE_ID(input);
 	#if defined(_ALPHATEST_ON)
-	    float Alpha = SAMPLE_TEXTURE2D(_BaseMap , sampler_BaseMap , input.uv.xy).a;
-	    AlphaCutOff(Alpha,input.positionCS);
+	    float Alpha = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, input.uv.xy).a;
+	    AlphaCutOff(Alpha, input.positionCS);
 	#endif
-
 	#if defined(LOD_FADE_CROSSFADE)
 	    LODFadeCrossFade(input.positionCS);
 	#endif
-
 	return input.positionCS.z;
 }
 
 uint PlantsAoMaskPassFragment(PlantsVaryings input) : SV_TARGET
 {
-    #ifndef SIM_PROCEDURAL_INSTANCING_ENABLED
-	    UNITY_SETUP_INSTANCE_ID(input);
-	#endif
-
-    // 深度图已经包含了各种计算, 只需要直接按深度图写入即可
+	UNITY_SETUP_INSTANCE_ID(input);
 	float cameraDepth = LOAD_TEXTURE2D_X(_CameraDepthTexture, input.positionCS.xy).r;
 	clip(cameraDepth - input.positionCS.z);
 	clip(input.positionCS.z - cameraDepth);
-
 	return 1;
-}
-
-float4 GetShadowCoord(float3 positionWS, float4 positionCS)
-{
-	#if defined(_MAIN_LIGHT_SHADOWS_SCREEN) && !defined(_SURFACE_TYPE_TRANSPARENT)
-	return ComputeScreenPos(positionCS);
-	#else
-	return TransformWorldToShadowCoord(positionWS);
-	#endif
 }
 
 #endif // PLANTS_LIB_INCLUDED
