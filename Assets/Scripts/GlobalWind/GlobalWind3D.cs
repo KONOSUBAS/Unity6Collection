@@ -14,6 +14,7 @@ namespace GlobalWindSystem
     /// 管线：Inheritance → Injection → Diffusion → Advection → Export
     /// 最终输出 _GlobalWindVolume3D 全局纹理供植被 Shader 采样
     /// </summary>
+    [DefaultExecutionOrder(-50)]
     [ExecuteAlways]
     public class GlobalWind3D : MonoBehaviour
     {
