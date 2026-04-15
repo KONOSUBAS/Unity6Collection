@@ -12,11 +12,12 @@ Material:
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords:
+  - CLIP_NORMAL
+  - GLOBAL_WIND_3D
   - MAIN_LIGHT_CALCULATE_SHADOWS
   - _ALPHATEST_ON
   m_InvalidKeywords:
   - ALPHA_DITHER
-  - CLIP_NORMAL
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -28,7 +29,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _BaseMap:
-        m_Texture: {fileID: 2800000, guid: 06dd9b16545e3374da4da4befc835ae8, type: 3}
+        m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _BumpMap:
@@ -124,18 +125,20 @@ Material:
     - _AddLightIntensity: 1
     - _AlphaClip: 1
     - _AlphaToMask: 0
+    - _AmbientColorInfluence: 0
+    - _AmbientMinRatio: 0.3
     - _AmbientStrength: 1
     - _BendAmplitude: 1.36
     - _Blend: 0
     - _BlendModePreserveSpecular: 1
     - _BlendRange: 1
     - _BranchFreqFactor: 0
-    - _BranchMultiplier: 0.15
+    - _BranchMultiplier: 0.05
     - _BumpScale: 1
     - _ClearCoatMask: 0
     - _ClearCoatSmoothness: 0
     - _ClipFadeIntensity: 0.8
-    - _ClipNormal: 0
+    - _ClipNormal: 1
     - _ColorBlend: 0
     - _CrossClipFade: 0
     - _Cull: 0
@@ -171,8 +174,8 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _InteractionAmplitude: 0
-    - _LeafAmplitude: 0
-    - _LeafFrequency: 1.02
+    - _LeafAmplitude: 0.25
+    - _LeafFrequency: 4
     - _LeafMask: 0
     - _LeafPivotBlend: 1
     - _MaskTex_ON: 0
@@ -215,6 +218,7 @@ Material:
     - _SrcBlendAlpha: 1
     - _SubsurfaceAngle: 8
     - _SubsurfaceIntensity: 1
+    - _SubsurfaceNormalBlend: 0.5
     - _Surface: 0
     - _SurfaceOptions: 0
     - _TerrainBlend: 0
@@ -227,17 +231,18 @@ Material:
     - _TransShadow: 0.5
     - _TransStrength: 1
     - _TransmissionIntensity: 0.2
-    - _TrunkAmplitude: 0
+    - _TrunkAmplitude: 1
     - _TrunkFrequency: 1
     - _TrunkMaskThreshold: 0
     - _UVPivotBlend: 0
     - _UseDissolveSlice: 0
     - _UseDitherAlpha: 1
+    - _UseGlobalWind3D: 1
     - _UseVertexNormalColorChannel: 0
-    - _WindNoiseUVScale: 0.1
+    - _WindNoiseUVScale: 0.05
     - _WindOptions: 0
-    - _WindPower: 2.8
-    - _WindTimeSpeed: 1.46
+    - _WindPower: 16.6
+    - _WindTimeSpeed: 1
     - _WorkflowMode: 1
     - _ZWrite: 1
     m_Colors:
@@ -275,7 +280,7 @@ Material:
     - _SubsurfaceColor: {r: 1, g: 1, b: 1, a: 1}
     - _TerrainPos: {r: 0, g: 0, b: 500, a: 500}
     - _TintHighlightColor: {r: 1, g: 1, b: 1, a: 1}
-    - _WindDirWS: {r: -1.12, g: 0, b: 0, a: 0}
+    - _WindDirWS: {r: -0.5, g: 0.5, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1
 --- !u!114 &6900875205473540337

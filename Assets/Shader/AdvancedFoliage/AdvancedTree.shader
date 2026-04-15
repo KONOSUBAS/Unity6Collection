@@ -24,6 +24,7 @@ Shader "Environment/Foliage/AdvancedTree"
 
         //////////// Wind Settings ////////////
         [Main(WindOptions)] _WindOptions ("风力设置", Float) = 0.0
+        [SubToggle(WindOptions, GLOBAL_WIND_3D)]_UseGlobalWind3D("使用3D全局风场", Float) = 0
         [Sub(WindOptions)]_GlobalNoise("Wind Noise Tex" ,2D) = "white"{}
         [Sub(WindOptions)]_WindDirWS("风向 XZ (x=WorldX, y=WorldZ)" , vector) = (1,0,0,0)
         [Sub(WindOptions)]_WindPower("风力强度 windStrength" , Range(0,100)) = 1.0
@@ -108,6 +109,7 @@ Shader "Environment/Foliage/AdvancedTree"
             #pragma shader_feature FOG_ON
             #pragma shader_feature USE_3DNOISE_COLOR
             #pragma shader_feature LEAF_MASK
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #define ALPHA_DITHER
             #define PLANTS_FLUTTER
@@ -183,6 +185,7 @@ Shader "Environment/Foliage/AdvancedTree"
                 #ifdef LOD_FADE_CROSSFADE
                     LODDitheringTransition(uint2(IN.positionCS.xy), unity_LODFade.x);
                 #endif
+                return float4(IN.color.aaa, 1);
 
                 half3 normalWS = IN.normalWS.xyz;
                 half3 srcNormal = IN.normalWS.xyz;
@@ -279,6 +282,7 @@ Shader "Environment/Foliage/AdvancedTree"
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #pragma multi_compile_instancing
 
+            #pragma shader_feature GLOBAL_WIND_3D
             #define PLANTS_SHADOW
             #define SHADERPASS SHADERPASS_SHADOWCASTER
             #define ALPHA_DITHER
@@ -302,6 +306,7 @@ Shader "Environment/Foliage/AdvancedTree"
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_instancing
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #define PLANTS_SHADOW
             #define ALPHA_DITHER
@@ -325,6 +330,7 @@ Shader "Environment/Foliage/AdvancedTree"
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_instancing
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #define PLANTS_SHADOW
             #define ALPHA_DITHER

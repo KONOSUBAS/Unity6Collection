@@ -5,6 +5,9 @@
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Lighting.hlsl"
 #include "../EnvironmentInteraction/EnvironmentInteractionCommon.hlsl"
+#if defined(GLOBAL_WIND_3D)
+#include "../GlobalWind/SampleGlobalWind3D.hlsl"
+#endif
 #if defined(LOD_FADE_CROSSFADE)
 #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/LODCrossFade.hlsl"
 #endif

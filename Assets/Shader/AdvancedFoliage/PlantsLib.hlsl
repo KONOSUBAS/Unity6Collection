@@ -138,9 +138,26 @@ half CalculateTintHighLight(float3 positionWS, half noise, half occlusion)
     return noise * motionFade * _WindPower * occlusion;
 }
 
+void ResolveWindDirAndStrength(float3 positionWS, out float3 windDir, out float windStrength)
+{
+    #ifdef GLOBAL_WIND_3D
+        float4 volumeWind = SampleWindVolume(positionWS);
+        float3 rawDir = volumeWind.xyz;
+        windDir = normalize(float3(rawDir.x, 0.0, rawDir.z));
+        windStrength = volumeWind.w;
+    #else
+        windDir = normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y));
+        windStrength = _WindPower;
+    #endif
+}
+
 float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
                             float3 leafPivotOS, float4 vertexCol)
 {
+    float3 windDir;
+    float  windStrength;
+    ResolveWindDirAndStrength(pivotWS, windDir, windStrength);
+
     FoliageWindInput windIn;
 
     windIn.vcBranch       = vertexCol.b;
@@ -153,10 +170,10 @@ float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
                           ? TransformObjectToWorld(leafPivotOS)
                           : positionWS;
 
-    windIn.windDir        = normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y));
-    windIn.windStrength   = _WindPower;
-    windIn.windTimeOffset = _Time.y * _WindTimeSpeed;
-    windIn.windTimeSpeed  = _WindTimeSpeed;
+    windIn.windDir          = windDir;
+    windIn.windStrength     = windStrength;
+    windIn.windTimeOffset   = _Time.y * _WindTimeSpeed;
+    windIn.windTimeSpeed    = _WindTimeSpeed;
     windIn.windNoiseUVScale = _WindNoiseUVScale;
     windIn.windNoiseTex     = _GlobalNoise;
     windIn.windNoiseSampler = sampler_GlobalNoise;
@@ -178,11 +195,15 @@ float3 ApplyFoliageTreeWind(float3 positionWS, float3 pivotWS,
 
 float3 ApplyFoliageGrassWind(float3 positionWS, float3 pivotWS, float4 vertexCol)
 {
+    float3 windDir;
+    float  windStrength;
+    ResolveWindDirAndStrength(pivotWS, windDir, windStrength);
+
     return positionWS + FW_GrassWind(
         _GlobalNoise, sampler_GlobalNoise,
         positionWS, pivotWS,
-        normalize(float3(_WindDirWS.x, 0.0, _WindDirWS.y)),
-        _WindPower,
+        windDir,
+        windStrength,
         _Time.y * _WindTimeSpeed,
         _WindNoiseUVScale,
         _GrassOscAmplitude,

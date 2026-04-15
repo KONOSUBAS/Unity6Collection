@@ -15,6 +15,7 @@ Shader "Environment/Foliage/AdvancedGrass"
 
         //////////// Wind Settings ////////////
         [Main(WindOptions)] _WindOptions("风力设置", Float) = 0.0
+        [SubToggle(WindOptions, GLOBAL_WIND_3D)]_UseGlobalWind3D("使用3D全局风场", Float) = 0
         [Sub(WindOptions)]_GlobalNoise("Wind Noise Tex" ,2D) = "white"{}
         [Sub(WindOptions)]_WindDirWS("风向 XZ" , vector) = (1,0,0,0)
         [Sub(WindOptions)]_WindPower("风力强度" , Range(0,10)) = 1.0
@@ -94,6 +95,7 @@ Shader "Environment/Foliage/AdvancedGrass"
             #pragma shader_feature NORMAL_TEX
             #pragma shader_feature FOG_ON
             #pragma shader_feature ALPHA_DITHER
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #include "PlantsLib.hlsl"
 
@@ -230,6 +232,7 @@ Shader "Environment/Foliage/AdvancedGrass"
             #pragma multi_compile_vertex _ _CASTING_PUNCTUAL_LIGHT_SHADOW
             #pragma multi_compile_instancing
 
+            #pragma shader_feature GLOBAL_WIND_3D
             #define SHADERPASS SHADERPASS_SHADOWCASTER
             #define GRASS_SHADOW
             #include "PlantsLib.hlsl"
@@ -251,6 +254,7 @@ Shader "Environment/Foliage/AdvancedGrass"
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_instancing
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #define GRASS_SHADOW
             #include "PlantsLib.hlsl"
@@ -273,6 +277,7 @@ Shader "Environment/Foliage/AdvancedGrass"
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_fragment _ LOD_FADE_CROSSFADE
             #pragma multi_compile_instancing
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #define GRASS_SHADOW
             #include "PlantsLib.hlsl"
@@ -296,6 +301,7 @@ Shader "Environment/Foliage/AdvancedGrass"
             #pragma shader_feature_local _NORMALMAP
             #pragma shader_feature_local_fragment _ALPHATEST_ON
             #pragma multi_compile_instancing
+            #pragma shader_feature GLOBAL_WIND_3D
 
             #define GRASS_SHADOW
             #include "PlantsLib.hlsl"
