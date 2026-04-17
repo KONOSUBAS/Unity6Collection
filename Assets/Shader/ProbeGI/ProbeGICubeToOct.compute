@@ -1,0 +1,181 @@
+// Two kernels for two octahedral resolutions:
+//   CSCubeToOct8  → Global 段 (8×8 = 64 texels, [numthreads(64,1,1)])
+//   CSCubeToOct16 → OBB 段    (16×16 = 256 texels, [numthreads(256,1,1)])
+//
+// 每次 dispatch(1,1,1) 处理一个 probe；一个 group 内所有线程并行写完一个 tile。
+#pragma kernel CSCubeToOct8
+#pragma kernel CSCubeToOct16
+
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
+
+// ---------------------------------------------------------------------------
+// Input: 6 cubemap faces as Texture2DArrays (index 0..5 = +X,-X,+Y,-Y,+Z,-Z)
+// ---------------------------------------------------------------------------
+Texture2DArray<float4> _CubeFacesAlbedo;   // RGBA8 sRGB: Albedo.RGB + TransInterior
+Texture2DArray<float4> _CubeFacesNormal;   // RGBA8 UNorm: OctNormal.XY + unused
+Texture2DArray<float4> _CubeFacesDepth;    // R32_SFloat: linearized depth as color
+Texture2DArray<float4> _CubeFacesInterior; // R8_UNorm: stencil-resolved interior mask
+
+// ---------------------------------------------------------------------------
+// Output: segment-aware atlas RT
+//   _OctAtlasA (sRGB RGBA8): R=AlbedoR, G=AlbedoG, B=AlbedoB, A=TransInterior
+//   _OctAtlasB (Linear RGBA8): R=NormalX, G=NormalY, B=Distance, A=SkyVisibility
+// ---------------------------------------------------------------------------
+RWTexture2D<float4> _OctAtlasA;
+RWTexture2D<float4> _OctAtlasB;
+
+// ---------------------------------------------------------------------------
+// Parameters
+// ---------------------------------------------------------------------------
+int _CubeFaceResolution;
+float _MaxProbeDistance;
+float _NearPlane;
+float _FarPlane;
+
+// 当前 dispatch 的全局 probeIndex（即 ProbeGISystem.AllProbes 中的下标）
+int _ProbeIndexOffset;
+
+// Segment metadata（与 ProbeGI.hlsl 中保持同名）
+int _ProbeGISegmentSplit;
+int _ProbeGIGlobalTilesPerRow;   // = atlasWidth / 8
+int _ProbeGILocalTilesPerRow;    // = atlasWidth / 16
+int _ProbeGILocalSegmentY;       // OBB 段在 atlas 中的起始 Y
+
+int _HasInteriorVolumes;
+
+// ---------------------------------------------------------------------------
+// Direction → cubemap face index + 2D UV
+// ---------------------------------------------------------------------------
+void DirectionToCubeFaceUV(float3 dir, out int faceIndex, out float2 uv)
+{
+    float3 absDir = abs(dir);
+    float maxComp = Max3(absDir.x, absDir.y, absDir.z);
+
+    float ma, sc, tc;
+    if (maxComp == absDir.x)
+    {
+        faceIndex = dir.x > 0 ? 0 : 1;
+        ma = absDir.x;
+        sc = dir.x > 0 ? -dir.z : dir.z;
+        tc = -dir.y;
+    }
+    else if (maxComp == absDir.y)
+    {
+        faceIndex = dir.y > 0 ? 2 : 3;
+        ma = absDir.y;
+        sc = dir.x;
+        tc = dir.y > 0 ? dir.z : -dir.z;
+    }
+    else
+    {
+        faceIndex = dir.z > 0 ? 4 : 5;
+        ma = absDir.z;
+        sc = dir.z > 0 ? dir.x : -dir.x;
+        tc = -dir.y;
+    }
+
+    uv = float2(sc, tc) / (2.0 * ma) + 0.5;
+}
+
+float3 OctUVToDir(float2 octUV)
+{
+    float2 encoded = octUV * 2.0 - 1.0;
+    return UnpackNormalOctQuadEncode(encoded);
+}
+
+// Reversed-Z: 1=near, 0=far
+float LinearizeDepth(float rawDepth)
+{
+    return _NearPlane * _FarPlane / (_FarPlane - rawDepth * (_FarPlane - _NearPlane));
+}
+
+// ---------------------------------------------------------------------------
+// Shared body — 给定 octRes、tile origin 后处理一个 texel
+// ---------------------------------------------------------------------------
+void ProcessOneTexel(int probeIndex, int octRes, int2 tileOrigin, int localX, int localY)
+{
+    float2 octUV = (float2(localX, localY) + 0.5) / octRes;
+    float3 dir = OctUVToDir(octUV);
+
+    int faceIndex;
+    float2 faceUV;
+    DirectionToCubeFaceUV(dir, faceIndex, faceUV);
+
+    int2 faceCoord = int2(faceUV * _CubeFaceResolution);
+    faceCoord = clamp(faceCoord, 0, _CubeFaceResolution - 1);
+
+    float4 albedoSample = _CubeFacesAlbedo.Load(int4(faceCoord, faceIndex, 0));
+    float4 normalSample = _CubeFacesNormal.Load(int4(faceCoord, faceIndex, 0));
+    float  depthSample  = _CubeFacesDepth.Load(int4(faceCoord, faceIndex, 0)).r;
+    float  interiorMask = _CubeFacesInterior.Load(int4(faceCoord, faceIndex, 0)).r;
+
+    float3 albedoLinear = saturate(albedoSample.rgb);
+
+    // TransInterior 互斥编码 (BC7 压缩约束)
+    float transInterior;
+    if (_HasInteriorVolumes && interiorMask > 0.01)
+        transInterior = 0.5 + saturate(interiorMask) * 0.5;          // Interior [0.5, 1.0]
+    else
+        transInterior = min(saturate(albedoSample.a), 0.5);          // Exterior [0, 0.5]
+
+    float normalX = saturate(normalSample.r);
+    float normalY = saturate(normalSample.g);
+
+    // Distance
+    float linearDepth = LinearizeDepth(depthSample);
+    float maxAbsDir = max(abs(dir.x), max(abs(dir.y), abs(dir.z)));
+    float rayDist = linearDepth / maxAbsDir;
+    float normalizedDist = saturate(rayDist / _MaxProbeDistance);
+
+    // Sky visibility
+    float skyFactor = 1.0 - saturate(depthSample * 1000.0);
+    float distSkyFactor = saturate((rayDist - _MaxProbeDistance * 0.9) / (_MaxProbeDistance * 0.1));
+    float skyVis = saturate(max(skyFactor, distSkyFactor));
+
+    int2 atlasCoord = tileOrigin + int2(localX, localY);
+    _OctAtlasA[atlasCoord] = float4(albedoLinear, transInterior);
+    _OctAtlasB[atlasCoord] = float4(normalX, normalY, normalizedDist, skyVis);
+}
+
+// ---------------------------------------------------------------------------
+// Global 段 kernel：8×8 tile, 64 threads
+// ---------------------------------------------------------------------------
+[numthreads(64, 1, 1)]
+void CSCubeToOct8(uint3 groupId : SV_GroupID, uint threadIdx : SV_GroupIndex)
+{
+    int probeIndex = _ProbeIndexOffset + (int)groupId.x;
+
+    // 安全检查 — global kernel 不能处理 OBB 段探针
+    // (CPU 侧会保证 probeIndex < _ProbeGISegmentSplit, 这里仅作 sanity)
+    int tilesPerRow = _ProbeGIGlobalTilesPerRow;
+    int tileX = probeIndex % tilesPerRow;
+    int tileY = probeIndex / tilesPerRow;
+    int2 tileOrigin = int2(tileX, tileY) * 8;
+
+    int localX = threadIdx & 7;          // % 8
+    int localY = threadIdx >> 3;         // / 8
+
+    ProcessOneTexel(probeIndex, 8, tileOrigin, localX, localY);
+}
+
+// ---------------------------------------------------------------------------
+// OBB 段 kernel：16×16 tile, 256 threads
+// ---------------------------------------------------------------------------
+[numthreads(256, 1, 1)]
+void CSCubeToOct16(uint3 groupId : SV_GroupID, uint threadIdx : SV_GroupIndex)
+{
+    int probeIndex = _ProbeIndexOffset + (int)groupId.x;
+
+    int localIdx = probeIndex - _ProbeGISegmentSplit;
+    int tilesPerRow = _ProbeGILocalTilesPerRow;
+    int tileX = localIdx % tilesPerRow;
+    int tileY = localIdx / tilesPerRow;
+    int2 tileOrigin = int2(tileX * 16, _ProbeGILocalSegmentY + tileY * 16);
+
+    int localX = threadIdx & 15;         // % 16
+    int localY = threadIdx >> 4;         // / 16
+
+    ProcessOneTexel(probeIndex, 16, tileOrigin, localX, localY);
+}

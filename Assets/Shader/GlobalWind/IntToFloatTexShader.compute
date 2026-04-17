@@ -157,7 +157,7 @@ void CSMain (uint3 id : SV_DispatchThreadID)
     // DynamicWind = WindContributor 注入 + 3D 噪声
     // StaticWind (Ambient) 不写入体积，在采样端叠加
     float3 dynamicWind = float3(_WindTextureSourceX[id], _WindTextureSourceY[id], _WindTextureSourceZ[id]) / FXDPT_SIZE;
-
+    
     const float3 positionWS = _WindVolumeCenterPosition + (float3(id) - float3(15, 7, 15)) * _WindVolumeVoxelSize;
     dynamicWind += NoiseWind(positionWS);
 

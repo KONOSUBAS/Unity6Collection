@@ -1,0 +1,290 @@
+// Two kernels for two octahedral resolutions:
+//   CSRelighting8  → Global 段 (8×8 = 64 texels, [numthreads(64,1,1)])
+//   CSRelighting16 → OBB 段    (16×16 = 256 texels, [numthreads(256,1,1)])
+//
+// 每次 dispatch(N,1,1) 处理 N 个连续 probe；CPU 侧通过 _ProbeIndexOffset 区分两段。
+// Shadow fallback 时 neighbor 搜索严格限制在同段内（避免跨段 atlas 寻址出错）。
+#pragma kernel CSRelighting8
+#pragma kernel CSRelighting16
+
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Color.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Input.hlsl"
+#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
+
+// ---------------------------------------------------------------------------
+// Input atlases / per-probe data
+// ---------------------------------------------------------------------------
+Texture2D<float4> _ProbeGIAtlasA;
+Texture2D<float4> _ProbeGIAtlasB;
+StructuredBuffer<float4> _ProbeGIProbePositions;
+
+RWTexture2D<float4> _ProbeGIIrradianceAtlas;
+
+// ---------------------------------------------------------------------------
+// Parameters (segment metadata 与 ProbeGI.hlsl 同名)
+// ---------------------------------------------------------------------------
+int _ProbeGIProbeCount;
+int _ProbeGISegmentSplit;
+int _ProbeGIGlobalTilesPerRow;
+int _ProbeGILocalTilesPerRow;
+int _ProbeGILocalSegmentY;
+
+int _ProbeGIProbeIndexOffset;     // CPU 通过它把当前 dispatch 的 group.x 偏移到全局 probeIndex
+
+float _ProbeGIMaxDistance;
+float4 _ProbeGIAmbientColor;
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+float3 OctUVToDir(float2 octUV)
+{
+    float2 encoded = octUV * 2.0 - 1.0;
+    return UnpackNormalOctQuadEncode(encoded);
+}
+
+float2 DirToOctUV(float3 dir)
+{
+    float2 encoded = PackNormalOctQuadEncode(normalize(dir));
+    return encoded * 0.5 + 0.5;
+}
+
+struct TexelData
+{
+    float3 albedo;
+    float  translucency;
+    float  interiorMask;
+    float3 normal;
+    float  distanceNorm;
+    float  skyVisibility;
+};
+
+TexelData UnpackTexel(float4 atlasA, float4 atlasB)
+{
+    TexelData d;
+    d.albedo = atlasA.rgb;
+
+    float ti = atlasA.a;
+    d.translucency = saturate(1.0 - ti * 2.0);
+    d.interiorMask = saturate(ti * 2.0 - 1.0);
+
+    float2 octEncoded = atlasB.rg * 2.0 - 1.0;
+    d.normal = UnpackNormalOctQuadEncode(octEncoded);
+    d.distanceNorm = atlasB.b;
+    d.skyVisibility = atlasB.a;
+    return d;
+}
+
+float ExtractSkyVisibility(int2 atlasCoord)
+{
+    return _ProbeGIAtlasB.Load(int3(atlasCoord, 0)).a;
+}
+
+// 给定全局 probeIndex，返回它的 atlas tile origin（与 ProbeGI.hlsl::GetProbeAtlasInfo 同款，但不依赖该 include）
+void GetTileInfo(int probeIndex, out int2 origin, out int octRes)
+{
+    if (probeIndex < _ProbeGISegmentSplit)
+    {
+        uint tilesPerRow = (uint)_ProbeGIGlobalTilesPerRow;
+        uint uIdx = (uint)probeIndex;
+        uint tileX = uIdx % tilesPerRow; // uint 取模避免 IDIV 符号修正
+        uint tileY = uIdx / tilesPerRow;
+        origin = int2(tileX, tileY) * 8;
+        octRes = 8;
+    }
+    else
+    {
+        uint localIdx = (uint)(probeIndex - _ProbeGISegmentSplit);
+        uint tilesPerRow = (uint)_ProbeGILocalTilesPerRow;
+        uint tileX = localIdx % tilesPerRow;
+        uint tileY = localIdx / tilesPerRow;
+        origin = int2((int)tileX * 16, _ProbeGILocalSegmentY + (int)tileY * 16);
+        octRes = 16;
+    }
+}
+
+// ---------------------------------------------------------------------------
+// Shadow fallback —— neighbor 搜索限制在 [segLo, segHi) 内防止跨段错位寻址
+// ---------------------------------------------------------------------------
+float EvaluateMainLightShadow(float3 worldPos, float3 mainLightDir,
+    int probeIndex, int2 tileOrigin, int octRes,
+    int segLo, int segHi)
+{
+    float4 shadowCoord = TransformWorldToShadowCoord(worldPos);
+    bool inCascade = shadowCoord.x >= 0 && shadowCoord.x <= shadowCoord.w
+                  && shadowCoord.y >= 0 && shadowCoord.y <= shadowCoord.w
+                  && shadowCoord.z >= 0;
+
+    if (inCascade)
+        return MainLightRealtimeShadow(shadowCoord);
+
+    // Sky Visibility as shadow proxy
+    float2 sunOctUV = DirToOctUV(mainLightDir);
+    int2 sunLocalCoord = clamp(int2(sunOctUV * octRes), 0, octRes - 1);
+    int2 sunAtlasCoord = tileOrigin + sunLocalCoord;
+    float currentProbeSunVis = ExtractSkyVisibility(sunAtlasCoord);
+
+    float totalWeight = 1.0;
+    float weightedSunVis = currentProbeSunVis;
+    float3 probePos = _ProbeGIProbePositions[probeIndex].xyz;
+
+    int searchRadius = 3;
+    int searchStart = max(segLo, probeIndex - searchRadius);
+    int searchEnd   = min(segHi - 1, probeIndex + searchRadius);
+
+    for (int i = searchStart; i <= searchEnd; i++)
+    {
+        if (i == probeIndex) continue;
+
+        float3 neighborPos = _ProbeGIProbePositions[i].xyz;
+        float dist = length(neighborPos - probePos);
+
+        float maxNeighborDist = _ProbeGIMaxDistance * 0.5;
+        if (dist > maxNeighborDist) continue;
+
+        float w = 1.0 / max(dist, 0.01);
+
+        int2 nbOrigin;
+        int nbOct;
+        GetTileInfo(i, nbOrigin, nbOct);
+        // 同段内 octRes 一致，sunLocalCoord 直接复用即可（global 段 8×8, local 段 16×16）
+        int2 neighborSunCoord = nbOrigin + sunLocalCoord;
+
+        weightedSunVis += ExtractSkyVisibility(neighborSunCoord) * w;
+        totalWeight += w;
+    }
+
+    return weightedSunVis / totalWeight;
+}
+
+// ---------------------------------------------------------------------------
+// Shared body
+// ---------------------------------------------------------------------------
+void RelightOneTexel(int probeIndex, int2 tileOrigin, int octRes,
+    int localX, int localY, int segLo, int segHi)
+{
+    int2 atlasCoord = tileOrigin + int2(localX, localY);
+
+    float4 atlasA = _ProbeGIAtlasA.Load(int3(atlasCoord, 0));
+    float4 atlasB = _ProbeGIAtlasB.Load(int3(atlasCoord, 0));
+    TexelData texel = UnpackTexel(atlasA, atlasB);
+
+    float invOct = 1.0 / octRes;
+    float2 octUV = (float2(localX, localY) + 0.5) * invOct;
+    float3 dir = OctUVToDir(octUV);
+    float3 probePos = _ProbeGIProbePositions[probeIndex].xyz;
+    float3 worldPos = probePos + dir * texel.distanceNorm * _ProbeGIMaxDistance;
+
+    // Main directional light
+    float3 mainLightDir = normalize(_MainLightPosition.xyz);
+    float3 mainLightColor = _MainLightColor.rgb;
+    float NdotL_main = saturate(dot(texel.normal, mainLightDir));
+
+    float shadowAtten = EvaluateMainLightShadow(worldPos, mainLightDir,
+        probeIndex, tileOrigin, octRes, segLo, segHi);
+
+    float3 mainLighting = texel.albedo * mainLightColor * NdotL_main * shadowAtten;
+
+    // Sky / ambient
+    float3 skyContribution = texel.skyVisibility * _ProbeGIAmbientColor.rgb * texel.albedo;
+
+    // Additional lights
+    float3 additionalLighting = 0;
+    #if !defined(USE_CLUSTER_LIGHT_LOOP)
+    int lightCount = min(int(_AdditionalLightsCount.x), 8);
+    for (int li = 0; li < lightCount; li++)
+    {
+        #if USE_STRUCTURED_BUFFER_FOR_LIGHT_DATA
+            float4 lightPos = _AdditionalLightsBuffer[li].position;
+            float4 lightColor = _AdditionalLightsBuffer[li].color;
+            float4 lightAtten = _AdditionalLightsBuffer[li].attenuation;
+            float4 lightSpotDir = _AdditionalLightsBuffer[li].spotDirection;
+        #else
+            float4 lightPos = _AdditionalLightsPosition[li];
+            float4 lightColor = _AdditionalLightsColor[li];
+            float4 lightAtten = _AdditionalLightsAttenuation[li];
+            float4 lightSpotDir = _AdditionalLightsSpotDir[li];
+        #endif
+
+        float3 lightVector = lightPos.xyz - worldPos * lightPos.w;
+        float distSq = max(dot(lightVector, lightVector), HALF_MIN);
+        float3 lightDir = lightVector * rsqrt(distSq);
+
+        float distAtten = rcp(distSq);
+        float factor = distSq * lightAtten.x;
+        float smoothFactor = saturate(1.0 - factor * factor);
+        smoothFactor *= smoothFactor;
+        distAtten *= smoothFactor;
+
+        float SdotL = dot(lightSpotDir.xyz, lightDir);
+        float spotAtten = saturate(SdotL * lightAtten.z + lightAtten.w);
+        spotAtten *= spotAtten;
+
+        float totalAtten = distAtten * spotAtten;
+        float NdotL = saturate(dot(texel.normal, lightDir));
+
+        additionalLighting += texel.albedo * lightColor.rgb * totalAtten * NdotL;
+    }
+    #endif
+
+    // Translucency
+    float3 transContribution = 0;
+    if (texel.translucency > 0.001)
+    {
+        float backNdotL = saturate(dot(-texel.normal, mainLightDir));
+        transContribution = texel.albedo * mainLightColor * backNdotL
+            * shadowAtten * texel.translucency * 0.5;
+    }
+
+    float3 irradiance = mainLighting + skyContribution + additionalLighting + transContribution;
+    irradiance *= (1.0 - texel.interiorMask * 0.9);
+
+    _ProbeGIIrradianceAtlas[atlasCoord] = float4(irradiance, 1.0);
+}
+
+// ---------------------------------------------------------------------------
+// Global 段 kernel: 8×8
+// ---------------------------------------------------------------------------
+[numthreads(64, 1, 1)]
+void CSRelighting8(uint3 groupId : SV_GroupID, uint threadIdx : SV_GroupIndex)
+{
+    int probeIndex = _ProbeGIProbeIndexOffset + (int)groupId.x;
+    if (probeIndex >= _ProbeGISegmentSplit) return; // 防越界写入 OBB 段
+
+    uint uProbeIndex = (uint)probeIndex;
+    uint tilesPerRow = (uint)_ProbeGIGlobalTilesPerRow;
+    uint tileX = uProbeIndex % tilesPerRow;
+    uint tileY = uProbeIndex / tilesPerRow;
+    int2 tileOrigin = int2(tileX, tileY) * 8;
+
+    int localX = (int)(threadIdx & 7);
+    int localY = (int)(threadIdx >> 3);
+
+    RelightOneTexel(probeIndex, tileOrigin, 8, localX, localY,
+        /*segLo*/ 0, /*segHi*/ _ProbeGISegmentSplit);
+}
+
+// ---------------------------------------------------------------------------
+// OBB 段 kernel: 16×16
+// ---------------------------------------------------------------------------
+[numthreads(256, 1, 1)]
+void CSRelighting16(uint3 groupId : SV_GroupID, uint threadIdx : SV_GroupIndex)
+{
+    int probeIndex = _ProbeGIProbeIndexOffset + (int)groupId.x;
+    if (probeIndex >= _ProbeGIProbeCount) return;
+    if (probeIndex < _ProbeGISegmentSplit) return; // 防越界回到 global 段
+
+    uint localIdx = (uint)(probeIndex - _ProbeGISegmentSplit);
+    uint tilesPerRow = (uint)_ProbeGILocalTilesPerRow;
+    uint tileX = localIdx % tilesPerRow; // uint 取模/整除，触发 UDIV 以避免警告
+    uint tileY = localIdx / tilesPerRow;
+    int2 tileOrigin = int2((int)tileX * 16, _ProbeGILocalSegmentY + (int)tileY * 16);
+
+    int localX = (int)(threadIdx & 15);
+    int localY = (int)(threadIdx >> 4);
+
+    RelightOneTexel(probeIndex, tileOrigin, 16, localX, localY,
+        /*segLo*/ _ProbeGISegmentSplit, /*segHi*/ _ProbeGIProbeCount);
+}

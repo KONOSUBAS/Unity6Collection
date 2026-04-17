@@ -1,0 +1,182 @@
+// Two kernels for two octahedral resolutions:
+//   CSMain8  → Global 段 (8×8 = 64 texels, [numthreads(64,1,1)],  groupshared[64])
+//   CSMain16 → OBB 段    (16×16 = 256 texels, [numthreads(256,1,1)], groupshared[256])
+//
+// SH 输出共用同一个 _ProbeGISHResult buffer，按全局 probeIndex 索引（[0..total)）。
+// CPU 通过 _ProbeGISolidAngleWeights 绑定不同的预计算权重 buffer（64 或 256 floats）。
+#pragma kernel CSMain8
+#pragma kernel CSMain16
+
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
+#include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
+
+Texture2D<float4> _ProbeGIIrradianceAtlas;
+StructuredBuffer<float> _ProbeGISolidAngleWeights;
+
+struct ProbeGISHL1
+{
+    float4 shAr;
+    float4 shAg;
+    float4 shAb;
+};
+
+RWStructuredBuffer<ProbeGISHL1> _ProbeGISHResult;
+
+// Segment metadata
+int _ProbeGIProbeCount;
+int _ProbeGISegmentSplit;
+int _ProbeGIGlobalTilesPerRow;
+int _ProbeGILocalTilesPerRow;
+int _ProbeGILocalSegmentY;
+
+int _ProbeGIProbeIndexOffset;     // CPU 通过它把 group.x 偏移到全局 probeIndex
+
+float3 OctUVToDir(float2 octUV)
+{
+    float2 encoded = octUV * 2.0 - 1.0;
+    return UnpackNormalOctQuadEncode(encoded);
+}
+
+// SH L1 basis (real, matching Unity convention)
+static const float SH_C0 = 0.28209479177387814; // 1 / (2 sqrt(pi))
+static const float SH_C1 = 0.48860251190291992; // sqrt(3) / (2 sqrt(pi))
+
+float4 SHBasis(float3 dir)
+{
+    return float4(SH_C0, SH_C1 * dir.y, SH_C1 * dir.z, SH_C1 * dir.x);
+}
+
+// =============================================================================
+// Global 段 kernel: 8×8 = 64 texels, groupshared[64]
+// =============================================================================
+groupshared float4 gs8_shR[64];
+groupshared float4 gs8_shG[64];
+groupshared float4 gs8_shB[64];
+
+[numthreads(64, 1, 1)]
+void CSMain8(uint3 groupId : SV_GroupID, uint threadIdx : SV_GroupIndex)
+{
+    int probeIndex = _ProbeGIProbeIndexOffset + (int)groupId.x;
+
+    // 安全检查：global kernel 不应越界到 OBB 段
+    if (probeIndex >= _ProbeGISegmentSplit || probeIndex >= _ProbeGIProbeCount)
+    {
+        gs8_shR[threadIdx] = 0;
+        gs8_shG[threadIdx] = 0;
+        gs8_shB[threadIdx] = 0;
+        GroupMemoryBarrierWithGroupSync();
+        return;
+    }
+
+    uint tilesPerRow = (uint)_ProbeGIGlobalTilesPerRow;
+    uint uProbeIndex = (uint)probeIndex;
+    uint tileX = uProbeIndex % tilesPerRow; // uint 取模/整除避免 IDIV 符号修正
+    uint tileY = uProbeIndex / tilesPerRow;
+    int2 tileOrigin = int2(tileX, tileY) * 8;
+
+    int localX = (int)(threadIdx & 7);          // % 8
+    int localY = (int)(threadIdx >> 3);         // / 8
+    int2 atlasCoord = tileOrigin + int2(localX, localY);
+
+    float2 octUV = (float2(localX, localY) + 0.5) / 8.0;
+    float3 dir = OctUVToDir(octUV);
+
+    float solidAngle = _ProbeGISolidAngleWeights[threadIdx];
+    float3 radiance = _ProbeGIIrradianceAtlas.Load(int3(atlasCoord, 0)).rgb;
+
+    float4 basis = SHBasis(dir);
+    gs8_shR[threadIdx] = basis * (radiance.r * solidAngle);
+    gs8_shG[threadIdx] = basis * (radiance.g * solidAngle);
+    gs8_shB[threadIdx] = basis * (radiance.b * solidAngle);
+
+    GroupMemoryBarrierWithGroupSync();
+
+    // Parallel reduction 64 → 1
+    [unroll]
+    for (uint stride = 32; stride > 0; stride >>= 1)
+    {
+        if (threadIdx < stride)
+        {
+            gs8_shR[threadIdx] += gs8_shR[threadIdx + stride];
+            gs8_shG[threadIdx] += gs8_shG[threadIdx + stride];
+            gs8_shB[threadIdx] += gs8_shB[threadIdx + stride];
+        }
+        GroupMemoryBarrierWithGroupSync();
+    }
+
+    if (threadIdx == 0)
+    {
+        ProbeGISHL1 result;
+        result.shAr = gs8_shR[0];
+        result.shAg = gs8_shG[0];
+        result.shAb = gs8_shB[0];
+        _ProbeGISHResult[probeIndex] = result;
+    }
+}
+
+// =============================================================================
+// OBB 段 kernel: 16×16 = 256 texels, groupshared[256]
+// =============================================================================
+groupshared float4 gs16_shR[256];
+groupshared float4 gs16_shG[256];
+groupshared float4 gs16_shB[256];
+
+[numthreads(256, 1, 1)]
+void CSMain16(uint3 groupId : SV_GroupID, uint threadIdx : SV_GroupIndex)
+{
+    int probeIndex = _ProbeGIProbeIndexOffset + (int)groupId.x;
+
+    if (probeIndex < _ProbeGISegmentSplit || probeIndex >= _ProbeGIProbeCount)
+    {
+        gs16_shR[threadIdx] = 0;
+        gs16_shG[threadIdx] = 0;
+        gs16_shB[threadIdx] = 0;
+        GroupMemoryBarrierWithGroupSync();
+        return;
+    }
+
+    uint localIdx = (uint)(probeIndex - _ProbeGISegmentSplit);
+    uint tilesPerRow = (uint)_ProbeGILocalTilesPerRow;
+    uint tileX = localIdx % tilesPerRow; // uint 取模/整除避免 IDIV 符号修正
+    uint tileY = localIdx / tilesPerRow;
+    int2 tileOrigin = int2((int)tileX * 16, _ProbeGILocalSegmentY + (int)tileY * 16);
+
+    int localX = (int)(threadIdx & 15);         // % 16
+    int localY = (int)(threadIdx >> 4);         // / 16
+    int2 atlasCoord = tileOrigin + int2(localX, localY);
+
+    float2 octUV = (float2(localX, localY) + 0.5) / 16.0;
+    float3 dir = OctUVToDir(octUV);
+
+    float solidAngle = _ProbeGISolidAngleWeights[threadIdx];
+    float3 radiance = _ProbeGIIrradianceAtlas.Load(int3(atlasCoord, 0)).rgb;
+
+    float4 basis = SHBasis(dir);
+    gs16_shR[threadIdx] = basis * (radiance.r * solidAngle);
+    gs16_shG[threadIdx] = basis * (radiance.g * solidAngle);
+    gs16_shB[threadIdx] = basis * (radiance.b * solidAngle);
+
+    GroupMemoryBarrierWithGroupSync();
+
+    // Parallel reduction 256 → 1
+    [unroll]
+    for (uint stride = 128; stride > 0; stride >>= 1)
+    {
+        if (threadIdx < stride)
+        {
+            gs16_shR[threadIdx] += gs16_shR[threadIdx + stride];
+            gs16_shG[threadIdx] += gs16_shG[threadIdx + stride];
+            gs16_shB[threadIdx] += gs16_shB[threadIdx + stride];
+        }
+        GroupMemoryBarrierWithGroupSync();
+    }
+
+    if (threadIdx == 0)
+    {
+        ProbeGISHL1 result;
+        result.shAr = gs16_shR[0];
+        result.shAg = gs16_shG[0];
+        result.shAb = gs16_shB[0];
+        _ProbeGISHResult[probeIndex] = result;
+    }
+}

@@ -1,0 +1,7082 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b492215f3afb9846a891d62b3d7c646, type: 3}
+  m_Name: ProbeGIBakingSet
+  m_EditorClassIdentifier: Assembly-CSharp::ProbeGI.ProbeGIBakingSet
+  m_SceneBounds:
+    m_Center: {x: -32, y: 0, z: -32}
+    m_Extent: {x: 80.0005, y: 16.0005, z: 80.0005}
+  m_GlobalOctRes: 8
+  m_LocalOctRes: 16
+  m_MaxSubdivisionLevel: 3
+  m_MinBrickSize: 1
+  m_Cells:
+  - bounds:
+      m_Center: {x: -32, y: 0, z: -32}
+      m_Extent: {x: 80.0005, y: 16.0005, z: 80.0005}
+    cellIndex: 0
+    brickStartIndex: 0
+    brickCount: 423
+    totalProbeCount: 1257
+  m_Bricks:
+  - position: {x: -7, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 0
+    probeCount: 1
+  - position: {x: -7, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 1
+    probeCount: 1
+  - position: {x: -7, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 2
+    probeCount: 1
+  - position: {x: -7, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 3
+    probeCount: 1
+  - position: {x: -7, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 4
+    probeCount: 1
+  - position: {x: -7, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 5
+    probeCount: 1
+  - position: {x: -7, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 6
+    probeCount: 1
+  - position: {x: -7, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 7
+    probeCount: 1
+  - position: {x: -7, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 8
+    probeCount: 1
+  - position: {x: -7, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 9
+    probeCount: 1
+  - position: {x: -7, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 10
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 11
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 12
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 13
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 14
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 15
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 16
+    probeCount: 1
+  - position: {x: -7, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 17
+    probeCount: 1
+  - position: {x: -7, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 18
+    probeCount: 1
+  - position: {x: -7, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 19
+    probeCount: 1
+  - position: {x: -7, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 20
+    probeCount: 1
+  - position: {x: -7, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 21
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 22
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 23
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 24
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 25
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 26
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 27
+    probeCount: 1
+  - position: {x: -7, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 28
+    probeCount: 1
+  - position: {x: -7, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 29
+    probeCount: 1
+  - position: {x: -7, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 30
+    probeCount: 1
+  - position: {x: -7, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 31
+    probeCount: 1
+  - position: {x: -7, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 32
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 33
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 34
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 35
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 36
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 37
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 38
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 39
+    probeCount: 1
+  - position: {x: -6, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 40
+    probeCount: 1
+  - position: {x: -6, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 41
+    probeCount: 1
+  - position: {x: -6, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 42
+    probeCount: 1
+  - position: {x: -6, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 43
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 44
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 45
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 46
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 47
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 48
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 49
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 50
+    probeCount: 1
+  - position: {x: -6, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 51
+    probeCount: 1
+  - position: {x: -6, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 52
+    probeCount: 1
+  - position: {x: -6, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 53
+    probeCount: 1
+  - position: {x: -6, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 54
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 55
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 56
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 57
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 58
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 59
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 60
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 61
+    probeCount: 1
+  - position: {x: -6, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 62
+    probeCount: 1
+  - position: {x: -6, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 63
+    probeCount: 1
+  - position: {x: -6, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 64
+    probeCount: 1
+  - position: {x: -6, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 65
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 66
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 67
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 68
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 69
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 70
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 71
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 72
+    probeCount: 1
+  - position: {x: -5, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 73
+    probeCount: 1
+  - position: {x: -5, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 74
+    probeCount: 1
+  - position: {x: -5, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 75
+    probeCount: 1
+  - position: {x: -5, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 76
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 77
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 78
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 79
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 80
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 81
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 82
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 83
+    probeCount: 1
+  - position: {x: -5, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 84
+    probeCount: 1
+  - position: {x: -5, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 85
+    probeCount: 1
+  - position: {x: -5, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 86
+    probeCount: 1
+  - position: {x: -5, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 87
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 88
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 89
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 90
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 91
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 92
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 93
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 94
+    probeCount: 1
+  - position: {x: -5, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 95
+    probeCount: 1
+  - position: {x: -5, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 96
+    probeCount: 1
+  - position: {x: -5, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 97
+    probeCount: 1
+  - position: {x: -5, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 98
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 99
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 100
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 101
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 102
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 103
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 104
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 105
+    probeCount: 1
+  - position: {x: -4, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 106
+    probeCount: 1
+  - position: {x: -4, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 107
+    probeCount: 1
+  - position: {x: -4, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 108
+    probeCount: 1
+  - position: {x: -4, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 109
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 110
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 111
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 112
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 113
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 114
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 115
+    probeCount: 1
+  - position: {x: -4, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 116
+    probeCount: 1
+  - position: {x: -4, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 117
+    probeCount: 1
+  - position: {x: -4, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 118
+    probeCount: 1
+  - position: {x: -4, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 119
+    probeCount: 1
+  - position: {x: -4, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 120
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 121
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 122
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 123
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 124
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 125
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 126
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 127
+    probeCount: 1
+  - position: {x: -4, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 128
+    probeCount: 1
+  - position: {x: -4, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 129
+    probeCount: 1
+  - position: {x: -4, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 130
+    probeCount: 1
+  - position: {x: -4, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 131
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 132
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 133
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 134
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 135
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 136
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 137
+    probeCount: 1
+  - position: {x: -3, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 138
+    probeCount: 1
+  - position: {x: -3, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 139
+    probeCount: 1
+  - position: {x: -3, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 140
+    probeCount: 1
+  - position: {x: -3, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 141
+    probeCount: 1
+  - position: {x: -3, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 142
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 143
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 144
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 145
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 146
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 147
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 148
+    probeCount: 1
+  - position: {x: -3, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 149
+    probeCount: 1
+  - position: {x: -3, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 150
+    probeCount: 1
+  - position: {x: -3, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 151
+    probeCount: 1
+  - position: {x: -3, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 152
+    probeCount: 1
+  - position: {x: -3, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 153
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 154
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 155
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 156
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 157
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 158
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 159
+    probeCount: 1
+  - position: {x: -3, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 160
+    probeCount: 1
+  - position: {x: -3, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 161
+    probeCount: 1
+  - position: {x: -3, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 162
+    probeCount: 1
+  - position: {x: -3, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 163
+    probeCount: 1
+  - position: {x: -3, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 164
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 165
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 166
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 167
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 168
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 169
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 170
+    probeCount: 1
+  - position: {x: -2, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 171
+    probeCount: 1
+  - position: {x: -2, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 172
+    probeCount: 1
+  - position: {x: -2, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 173
+    probeCount: 1
+  - position: {x: -2, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 174
+    probeCount: 1
+  - position: {x: -2, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 175
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 176
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 177
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 178
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 179
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 180
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 181
+    probeCount: 1
+  - position: {x: -2, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 182
+    probeCount: 1
+  - position: {x: -2, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 183
+    probeCount: 1
+  - position: {x: -2, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 184
+    probeCount: 1
+  - position: {x: -2, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 185
+    probeCount: 1
+  - position: {x: -2, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 186
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 187
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 188
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 189
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 190
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 191
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 192
+    probeCount: 1
+  - position: {x: -2, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 193
+    probeCount: 1
+  - position: {x: -2, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 194
+    probeCount: 1
+  - position: {x: -2, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 195
+    probeCount: 1
+  - position: {x: -2, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 196
+    probeCount: 1
+  - position: {x: -2, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 197
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 198
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 199
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 200
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 201
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 202
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 203
+    probeCount: 1
+  - position: {x: -1, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 204
+    probeCount: 1
+  - position: {x: -1, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 205
+    probeCount: 1
+  - position: {x: -1, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 206
+    probeCount: 1
+  - position: {x: -1, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 207
+    probeCount: 1
+  - position: {x: -1, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 208
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 209
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 210
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 211
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 212
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 213
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 214
+    probeCount: 1
+  - position: {x: -1, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 215
+    probeCount: 1
+  - position: {x: -1, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 216
+    probeCount: 1
+  - position: {x: -1, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 217
+    probeCount: 1
+  - position: {x: -1, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 218
+    probeCount: 1
+  - position: {x: -1, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 219
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 220
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 221
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 222
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 223
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 224
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 225
+    probeCount: 1
+  - position: {x: -1, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 226
+    probeCount: 1
+  - position: {x: -1, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 227
+    probeCount: 1
+  - position: {x: -1, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 228
+    probeCount: 1
+  - position: {x: -1, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 229
+    probeCount: 1
+  - position: {x: -1, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 230
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 231
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 232
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 233
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 234
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 235
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 236
+    probeCount: 1
+  - position: {x: 0, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 237
+    probeCount: 1
+  - position: {x: 0, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 238
+    probeCount: 1
+  - position: {x: 0, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 239
+    probeCount: 1
+  - position: {x: 0, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 240
+    probeCount: 1
+  - position: {x: 0, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 241
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 242
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 243
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 244
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 245
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 246
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 247
+    probeCount: 1
+  - position: {x: 0, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 248
+    probeCount: 1
+  - position: {x: 0, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 249
+    probeCount: 1
+  - position: {x: 0, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 250
+    probeCount: 1
+  - position: {x: 0, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 251
+    probeCount: 1
+  - position: {x: 0, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 252
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 253
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 254
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 255
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 256
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 257
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 258
+    probeCount: 1
+  - position: {x: 0, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 259
+    probeCount: 1
+  - position: {x: 0, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 260
+    probeCount: 1
+  - position: {x: 0, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 261
+    probeCount: 1
+  - position: {x: 0, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 262
+    probeCount: 1
+  - position: {x: 0, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 263
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 264
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 265
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 266
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 267
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 268
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 269
+    probeCount: 1
+  - position: {x: 1, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 270
+    probeCount: 1
+  - position: {x: 1, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 271
+    probeCount: 1
+  - position: {x: 1, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 272
+    probeCount: 1
+  - position: {x: 1, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 273
+    probeCount: 1
+  - position: {x: 1, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 274
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 275
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 276
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 277
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 278
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 279
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 280
+    probeCount: 1
+  - position: {x: 1, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 281
+    probeCount: 1
+  - position: {x: 1, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 282
+    probeCount: 1
+  - position: {x: 1, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 283
+    probeCount: 1
+  - position: {x: 1, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 284
+    probeCount: 1
+  - position: {x: 1, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 285
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 286
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 287
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 288
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 289
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 290
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 291
+    probeCount: 1
+  - position: {x: 1, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 292
+    probeCount: 1
+  - position: {x: 1, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 293
+    probeCount: 1
+  - position: {x: 1, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 294
+    probeCount: 1
+  - position: {x: 1, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 295
+    probeCount: 1
+  - position: {x: 1, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 296
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 297
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 298
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 299
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 300
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 301
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 302
+    probeCount: 1
+  - position: {x: 2, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 303
+    probeCount: 1
+  - position: {x: 2, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 304
+    probeCount: 1
+  - position: {x: 2, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 305
+    probeCount: 1
+  - position: {x: 2, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 306
+    probeCount: 1
+  - position: {x: 2, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 307
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 308
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 309
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 310
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 311
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 312
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 313
+    probeCount: 1
+  - position: {x: 2, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 314
+    probeCount: 1
+  - position: {x: 2, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 315
+    probeCount: 1
+  - position: {x: 2, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 316
+    probeCount: 1
+  - position: {x: 2, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 317
+    probeCount: 1
+  - position: {x: 2, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 318
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 319
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 320
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 321
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 322
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 323
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 324
+    probeCount: 1
+  - position: {x: 2, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 325
+    probeCount: 1
+  - position: {x: 2, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 326
+    probeCount: 1
+  - position: {x: 2, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 327
+    probeCount: 1
+  - position: {x: 2, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 328
+    probeCount: 1
+  - position: {x: 2, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 329
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 330
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 331
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 332
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 333
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 334
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 335
+    probeCount: 1
+  - position: {x: 3, y: -1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 336
+    probeCount: 1
+  - position: {x: 3, y: -1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 337
+    probeCount: 1
+  - position: {x: 3, y: -1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 338
+    probeCount: 1
+  - position: {x: 3, y: -1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 339
+    probeCount: 1
+  - position: {x: 3, y: -1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 340
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 341
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 342
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 343
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 344
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 345
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 346
+    probeCount: 1
+  - position: {x: 3, y: 0, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 347
+    probeCount: 1
+  - position: {x: 3, y: 0, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 348
+    probeCount: 1
+  - position: {x: 3, y: 0, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 349
+    probeCount: 1
+  - position: {x: 3, y: 0, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 350
+    probeCount: 1
+  - position: {x: 3, y: 0, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 351
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -7}
+    subdivisionLevel: 0
+    probeStartIndex: 352
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -6}
+    subdivisionLevel: 0
+    probeStartIndex: 353
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -5}
+    subdivisionLevel: 0
+    probeStartIndex: 354
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -4}
+    subdivisionLevel: 0
+    probeStartIndex: 355
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -3}
+    subdivisionLevel: 0
+    probeStartIndex: 356
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -2}
+    subdivisionLevel: 0
+    probeStartIndex: 357
+    probeCount: 1
+  - position: {x: 3, y: 1, z: -1}
+    subdivisionLevel: 0
+    probeStartIndex: 358
+    probeCount: 1
+  - position: {x: 3, y: 1, z: 0}
+    subdivisionLevel: 0
+    probeStartIndex: 359
+    probeCount: 1
+  - position: {x: 3, y: 1, z: 1}
+    subdivisionLevel: 0
+    probeStartIndex: 360
+    probeCount: 1
+  - position: {x: 3, y: 1, z: 2}
+    subdivisionLevel: 0
+    probeStartIndex: 361
+    probeCount: 1
+  - position: {x: 3, y: 1, z: 3}
+    subdivisionLevel: 0
+    probeStartIndex: 362
+    probeCount: 1
+  - position: {x: -5, y: -2, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 363
+    probeCount: 1
+  - position: {x: -6, y: -2, z: -5}
+    subdivisionLevel: 1
+    probeStartIndex: 364
+    probeCount: 1
+  - position: {x: -5, y: -2, z: -5}
+    subdivisionLevel: 1
+    probeStartIndex: 365
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 366
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 367
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -5}
+    subdivisionLevel: 2
+    probeStartIndex: 368
+    probeCount: 8
+  - position: {x: -5, y: -1, z: -5}
+    subdivisionLevel: 4
+    probeStartIndex: 376
+    probeCount: 74
+  - position: {x: -4, y: -2, z: -5}
+    subdivisionLevel: 1
+    probeStartIndex: 450
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 451
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -5}
+    subdivisionLevel: 4
+    probeStartIndex: 452
+    probeCount: 13
+  - position: {x: -5, y: 0, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 465
+    probeCount: 1
+  - position: {x: -6, y: 0, z: -5}
+    subdivisionLevel: 2
+    probeStartIndex: 466
+    probeCount: 8
+  - position: {x: -5, y: 0, z: -5}
+    subdivisionLevel: 4
+    probeStartIndex: 474
+    probeCount: 210
+  - position: {x: -4, y: 0, z: -5}
+    subdivisionLevel: 4
+    probeStartIndex: 684
+    probeCount: 30
+  - position: {x: -5, y: -2, z: -4}
+    subdivisionLevel: 1
+    probeStartIndex: 714
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -4}
+    subdivisionLevel: 2
+    probeStartIndex: 715
+    probeCount: 8
+  - position: {x: -5, y: -1, z: -4}
+    subdivisionLevel: 4
+    probeStartIndex: 723
+    probeCount: 96
+  - position: {x: -4, y: -1, z: -4}
+    subdivisionLevel: 4
+    probeStartIndex: 819
+    probeCount: 15
+  - position: {x: -6, y: 0, z: -4}
+    subdivisionLevel: 2
+    probeStartIndex: 834
+    probeCount: 7
+  - position: {x: -5, y: 0, z: -4}
+    subdivisionLevel: 4
+    probeStartIndex: 841
+    probeCount: 274
+  - position: {x: -6, y: -2, z: -3}
+    subdivisionLevel: 1
+    probeStartIndex: 1115
+    probeCount: 1
+  - position: {x: -5, y: -2, z: -3}
+    subdivisionLevel: 1
+    probeStartIndex: 1116
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1117
+    probeCount: 4
+  - position: {x: -5, y: -1, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1121
+    probeCount: 4
+  - position: {x: -4, y: -2, z: -3}
+    subdivisionLevel: 1
+    probeStartIndex: 1125
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1126
+    probeCount: 2
+  - position: {x: -6, y: 0, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1128
+    probeCount: 4
+  - position: {x: -5, y: 0, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1132
+    probeCount: 4
+  - position: {x: -4, y: 0, z: -4}
+    subdivisionLevel: 4
+    probeStartIndex: 1136
+    probeCount: 34
+  - position: {x: -4, y: 0, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1170
+    probeCount: 2
+  - position: {x: -5, y: -2, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1172
+    probeCount: 1
+  - position: {x: -6, y: -1, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1173
+    probeCount: 1
+  - position: {x: -5, y: -1, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1174
+    probeCount: 1
+  - position: {x: -4, y: -1, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1175
+    probeCount: 1
+  - position: {x: -5, y: 0, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1176
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 1177
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 1178
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -5}
+    subdivisionLevel: 2
+    probeStartIndex: 1179
+    probeCount: 4
+  - position: {x: -5, y: 1, z: -5}
+    subdivisionLevel: 3
+    probeStartIndex: 1183
+    probeCount: 14
+  - position: {x: -4, y: 1, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 1197
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -5}
+    subdivisionLevel: 3
+    probeStartIndex: 1198
+    probeCount: 5
+  - position: {x: -5, y: 2, z: -6}
+    subdivisionLevel: 1
+    probeStartIndex: 1203
+    probeCount: 1
+  - position: {x: -6, y: 2, z: -5}
+    subdivisionLevel: 1
+    probeStartIndex: 1204
+    probeCount: 1
+  - position: {x: -5, y: 2, z: -5}
+    subdivisionLevel: 2
+    probeStartIndex: 1205
+    probeCount: 4
+  - position: {x: -4, y: 2, z: -5}
+    subdivisionLevel: 2
+    probeStartIndex: 1209
+    probeCount: 2
+  - position: {x: -6, y: 1, z: -4}
+    subdivisionLevel: 2
+    probeStartIndex: 1211
+    probeCount: 4
+  - position: {x: -5, y: 1, z: -4}
+    subdivisionLevel: 3
+    probeStartIndex: 1215
+    probeCount: 16
+  - position: {x: -4, y: 1, z: -4}
+    subdivisionLevel: 3
+    probeStartIndex: 1231
+    probeCount: 5
+  - position: {x: -5, y: 2, z: -4}
+    subdivisionLevel: 2
+    probeStartIndex: 1236
+    probeCount: 4
+  - position: {x: -6, y: 1, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1240
+    probeCount: 2
+  - position: {x: -5, y: 1, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1242
+    probeCount: 4
+  - position: {x: -4, y: 1, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1246
+    probeCount: 2
+  - position: {x: -6, y: 2, z: -3}
+    subdivisionLevel: 1
+    probeStartIndex: 1248
+    probeCount: 1
+  - position: {x: -5, y: 2, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1249
+    probeCount: 2
+  - position: {x: -4, y: 2, z: -4}
+    subdivisionLevel: 2
+    probeStartIndex: 1251
+    probeCount: 1
+  - position: {x: -4, y: 2, z: -3}
+    subdivisionLevel: 2
+    probeStartIndex: 1252
+    probeCount: 1
+  - position: {x: -6, y: 1, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1253
+    probeCount: 1
+  - position: {x: -5, y: 1, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1254
+    probeCount: 1
+  - position: {x: -4, y: 1, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1255
+    probeCount: 1
+  - position: {x: -5, y: 2, z: -2}
+    subdivisionLevel: 1
+    probeStartIndex: 1256
+    probeCount: 1
+  m_Probes:
+  - position: {x: -112, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 0
+    validMask: 1
+  - position: {x: -112, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 1
+    validMask: 1
+  - position: {x: -112, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 2
+    validMask: 1
+  - position: {x: -112, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 3
+    validMask: 1
+  - position: {x: -112, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 4
+    validMask: 1
+  - position: {x: -112, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 5
+    validMask: 1
+  - position: {x: -112, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 6
+    validMask: 1
+  - position: {x: -112, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 7
+    validMask: 1
+  - position: {x: -112, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 8
+    validMask: 1
+  - position: {x: -112, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 9
+    validMask: 0
+  - position: {x: -112, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 10
+    validMask: 0
+  - position: {x: -112, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 11
+    validMask: 1
+  - position: {x: -112, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 12
+    validMask: 1
+  - position: {x: -112, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 13
+    validMask: 1
+  - position: {x: -112, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 14
+    validMask: 1
+  - position: {x: -112, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 15
+    validMask: 1
+  - position: {x: -112, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 16
+    validMask: 1
+  - position: {x: -112, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 17
+    validMask: 1
+  - position: {x: -112, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 18
+    validMask: 1
+  - position: {x: -112, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 19
+    validMask: 1
+  - position: {x: -112, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 20
+    validMask: 1
+  - position: {x: -112, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 21
+    validMask: 0
+  - position: {x: -112, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 22
+    validMask: 1
+  - position: {x: -112, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 23
+    validMask: 1
+  - position: {x: -112, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 24
+    validMask: 1
+  - position: {x: -112, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 25
+    validMask: 1
+  - position: {x: -112, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 26
+    validMask: 1
+  - position: {x: -112, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 27
+    validMask: 1
+  - position: {x: -112, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 28
+    validMask: 1
+  - position: {x: -112, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 29
+    validMask: 1
+  - position: {x: -112, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 30
+    validMask: 1
+  - position: {x: -112, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 31
+    validMask: 0
+  - position: {x: -112, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 32
+    validMask: 0
+  - position: {x: -96, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 33
+    validMask: 1
+  - position: {x: -96, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 34
+    validMask: 1
+  - position: {x: -96, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 35
+    validMask: 1
+  - position: {x: -96, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 36
+    validMask: 1
+  - position: {x: -96, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 37
+    validMask: 1
+  - position: {x: -96, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 38
+    validMask: 1
+  - position: {x: -96, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 39
+    validMask: 1
+  - position: {x: -96, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 40
+    validMask: 1
+  - position: {x: -96, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 41
+    validMask: 1
+  - position: {x: -96, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 42
+    validMask: 1
+  - position: {x: -96, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 43
+    validMask: 0
+  - position: {x: -96, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 44
+    validMask: 1
+  - position: {x: -96, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 45
+    validMask: 1
+  - position: {x: -96, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 46
+    validMask: 1
+  - position: {x: -96, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 47
+    validMask: 1
+  - position: {x: -96, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 48
+    validMask: 1
+  - position: {x: -96, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 49
+    validMask: 1
+  - position: {x: -96, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 50
+    validMask: 1
+  - position: {x: -96, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 51
+    validMask: 1
+  - position: {x: -96, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 52
+    validMask: 1
+  - position: {x: -96, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 53
+    validMask: 1
+  - position: {x: -96, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 54
+    validMask: 0
+  - position: {x: -96, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 55
+    validMask: 1
+  - position: {x: -96, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 56
+    validMask: 1
+  - position: {x: -96, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 57
+    validMask: 1
+  - position: {x: -96, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 58
+    validMask: 1
+  - position: {x: -96, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 59
+    validMask: 1
+  - position: {x: -96, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 60
+    validMask: 1
+  - position: {x: -96, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 61
+    validMask: 1
+  - position: {x: -96, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 62
+    validMask: 1
+  - position: {x: -96, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 63
+    validMask: 1
+  - position: {x: -96, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 64
+    validMask: 1
+  - position: {x: -96, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 65
+    validMask: 0
+  - position: {x: -80, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 66
+    validMask: 1
+  - position: {x: -80, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 67
+    validMask: 1
+  - position: {x: -80, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 68
+    validMask: 1
+  - position: {x: -80, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 69
+    validMask: 1
+  - position: {x: -80, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 70
+    validMask: 1
+  - position: {x: -80, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 71
+    validMask: 1
+  - position: {x: -80, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 72
+    validMask: 1
+  - position: {x: -80, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 73
+    validMask: 1
+  - position: {x: -80, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 74
+    validMask: 1
+  - position: {x: -80, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 75
+    validMask: 1
+  - position: {x: -80, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 76
+    validMask: 0
+  - position: {x: -80, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 77
+    validMask: 1
+  - position: {x: -80, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 78
+    validMask: 1
+  - position: {x: -80, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 79
+    validMask: 1
+  - position: {x: -80, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 80
+    validMask: 1
+  - position: {x: -80, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 81
+    validMask: 1
+  - position: {x: -80, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 82
+    validMask: 1
+  - position: {x: -80, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 83
+    validMask: 1
+  - position: {x: -80, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 84
+    validMask: 1
+  - position: {x: -80, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 85
+    validMask: 1
+  - position: {x: -80, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 86
+    validMask: 1
+  - position: {x: -80, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 87
+    validMask: 0
+  - position: {x: -80, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 88
+    validMask: 1
+  - position: {x: -80, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 89
+    validMask: 1
+  - position: {x: -80, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 90
+    validMask: 1
+  - position: {x: -80, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 91
+    validMask: 1
+  - position: {x: -80, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 92
+    validMask: 1
+  - position: {x: -80, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 93
+    validMask: 1
+  - position: {x: -80, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 94
+    validMask: 1
+  - position: {x: -80, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 95
+    validMask: 1
+  - position: {x: -80, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 96
+    validMask: 1
+  - position: {x: -80, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 97
+    validMask: 1
+  - position: {x: -80, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 98
+    validMask: 0
+  - position: {x: -64, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 99
+    validMask: 1
+  - position: {x: -64, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 100
+    validMask: 1
+  - position: {x: -64, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 101
+    validMask: 1
+  - position: {x: -64, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 102
+    validMask: 1
+  - position: {x: -64, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 103
+    validMask: 1
+  - position: {x: -64, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 104
+    validMask: 1
+  - position: {x: -64, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 105
+    validMask: 1
+  - position: {x: -64, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 106
+    validMask: 1
+  - position: {x: -64, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 107
+    validMask: 1
+  - position: {x: -64, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 108
+    validMask: 1
+  - position: {x: -64, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 109
+    validMask: 0
+  - position: {x: -64, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 110
+    validMask: 1
+  - position: {x: -64, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 111
+    validMask: 1
+  - position: {x: -64, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 112
+    validMask: 1
+  - position: {x: -64, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 113
+    validMask: 1
+  - position: {x: -64, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 114
+    validMask: 1
+  - position: {x: -64, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 115
+    validMask: 1
+  - position: {x: -64, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 116
+    validMask: 1
+  - position: {x: -64, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 117
+    validMask: 1
+  - position: {x: -64, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 118
+    validMask: 1
+  - position: {x: -64, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 119
+    validMask: 1
+  - position: {x: -64, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 120
+    validMask: 0
+  - position: {x: -64, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 121
+    validMask: 1
+  - position: {x: -64, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 122
+    validMask: 1
+  - position: {x: -64, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 123
+    validMask: 1
+  - position: {x: -64, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 124
+    validMask: 1
+  - position: {x: -64, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 125
+    validMask: 1
+  - position: {x: -64, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 126
+    validMask: 1
+  - position: {x: -64, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 127
+    validMask: 1
+  - position: {x: -64, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 128
+    validMask: 1
+  - position: {x: -64, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 129
+    validMask: 1
+  - position: {x: -64, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 130
+    validMask: 1
+  - position: {x: -64, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 131
+    validMask: 0
+  - position: {x: -48, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 132
+    validMask: 1
+  - position: {x: -48, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 133
+    validMask: 1
+  - position: {x: -48, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 134
+    validMask: 1
+  - position: {x: -48, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 135
+    validMask: 1
+  - position: {x: -48, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 136
+    validMask: 1
+  - position: {x: -48, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 137
+    validMask: 1
+  - position: {x: -48, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 138
+    validMask: 1
+  - position: {x: -48, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 139
+    validMask: 1
+  - position: {x: -48, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 140
+    validMask: 1
+  - position: {x: -48, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 141
+    validMask: 1
+  - position: {x: -48, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 142
+    validMask: 0
+  - position: {x: -48, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 143
+    validMask: 1
+  - position: {x: -48, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 144
+    validMask: 1
+  - position: {x: -48, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 145
+    validMask: 1
+  - position: {x: -48, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 146
+    validMask: 1
+  - position: {x: -48, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 147
+    validMask: 1
+  - position: {x: -48, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 148
+    validMask: 1
+  - position: {x: -48, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 149
+    validMask: 1
+  - position: {x: -48, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 150
+    validMask: 1
+  - position: {x: -48, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 151
+    validMask: 1
+  - position: {x: -48, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 152
+    validMask: 1
+  - position: {x: -48, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 153
+    validMask: 0
+  - position: {x: -48, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 154
+    validMask: 1
+  - position: {x: -48, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 155
+    validMask: 1
+  - position: {x: -48, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 156
+    validMask: 1
+  - position: {x: -48, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 157
+    validMask: 1
+  - position: {x: -48, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 158
+    validMask: 1
+  - position: {x: -48, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 159
+    validMask: 1
+  - position: {x: -48, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 160
+    validMask: 1
+  - position: {x: -48, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 161
+    validMask: 1
+  - position: {x: -48, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 162
+    validMask: 1
+  - position: {x: -48, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 163
+    validMask: 1
+  - position: {x: -48, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 164
+    validMask: 0
+  - position: {x: -32, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 165
+    validMask: 1
+  - position: {x: -32, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 166
+    validMask: 1
+  - position: {x: -32, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 167
+    validMask: 1
+  - position: {x: -32, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 168
+    validMask: 1
+  - position: {x: -32, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 169
+    validMask: 1
+  - position: {x: -32, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 170
+    validMask: 1
+  - position: {x: -32, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 171
+    validMask: 1
+  - position: {x: -32, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 172
+    validMask: 1
+  - position: {x: -32, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 173
+    validMask: 1
+  - position: {x: -32, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 174
+    validMask: 1
+  - position: {x: -32, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 175
+    validMask: 0
+  - position: {x: -32, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 176
+    validMask: 1
+  - position: {x: -32, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 177
+    validMask: 1
+  - position: {x: -32, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 178
+    validMask: 1
+  - position: {x: -32, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 179
+    validMask: 1
+  - position: {x: -32, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 180
+    validMask: 1
+  - position: {x: -32, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 181
+    validMask: 1
+  - position: {x: -32, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 182
+    validMask: 1
+  - position: {x: -32, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 183
+    validMask: 1
+  - position: {x: -32, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 184
+    validMask: 1
+  - position: {x: -32, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 185
+    validMask: 1
+  - position: {x: -32, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 186
+    validMask: 0
+  - position: {x: -32, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 187
+    validMask: 1
+  - position: {x: -32, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 188
+    validMask: 1
+  - position: {x: -32, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 189
+    validMask: 1
+  - position: {x: -32, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 190
+    validMask: 1
+  - position: {x: -32, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 191
+    validMask: 1
+  - position: {x: -32, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 192
+    validMask: 1
+  - position: {x: -32, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 193
+    validMask: 1
+  - position: {x: -32, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 194
+    validMask: 1
+  - position: {x: -32, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 195
+    validMask: 1
+  - position: {x: -32, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 196
+    validMask: 1
+  - position: {x: -32, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 197
+    validMask: 0
+  - position: {x: -16, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 198
+    validMask: 1
+  - position: {x: -16, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 199
+    validMask: 1
+  - position: {x: -16, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 200
+    validMask: 1
+  - position: {x: -16, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 201
+    validMask: 1
+  - position: {x: -16, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 202
+    validMask: 1
+  - position: {x: -16, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 203
+    validMask: 1
+  - position: {x: -16, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 204
+    validMask: 1
+  - position: {x: -16, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 205
+    validMask: 1
+  - position: {x: -16, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 206
+    validMask: 1
+  - position: {x: -16, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 207
+    validMask: 1
+  - position: {x: -16, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 208
+    validMask: 0
+  - position: {x: -16, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 209
+    validMask: 1
+  - position: {x: -16, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 210
+    validMask: 1
+  - position: {x: -16, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 211
+    validMask: 1
+  - position: {x: -16, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 212
+    validMask: 1
+  - position: {x: -16, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 213
+    validMask: 1
+  - position: {x: -16, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 214
+    validMask: 1
+  - position: {x: -16, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 215
+    validMask: 1
+  - position: {x: -16, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 216
+    validMask: 1
+  - position: {x: -16, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 217
+    validMask: 1
+  - position: {x: -16, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 218
+    validMask: 1
+  - position: {x: -16, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 219
+    validMask: 0
+  - position: {x: -16, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 220
+    validMask: 1
+  - position: {x: -16, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 221
+    validMask: 1
+  - position: {x: -16, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 222
+    validMask: 1
+  - position: {x: -16, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 223
+    validMask: 1
+  - position: {x: -16, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 224
+    validMask: 1
+  - position: {x: -16, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 225
+    validMask: 1
+  - position: {x: -16, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 226
+    validMask: 1
+  - position: {x: -16, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 227
+    validMask: 1
+  - position: {x: -16, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 228
+    validMask: 1
+  - position: {x: -16, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 229
+    validMask: 1
+  - position: {x: -16, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 230
+    validMask: 0
+  - position: {x: 0, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 231
+    validMask: 1
+  - position: {x: 0, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 232
+    validMask: 1
+  - position: {x: 0, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 233
+    validMask: 1
+  - position: {x: 0, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 234
+    validMask: 1
+  - position: {x: 0, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 235
+    validMask: 1
+  - position: {x: 0, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 236
+    validMask: 1
+  - position: {x: 0, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 237
+    validMask: 1
+  - position: {x: 0, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 238
+    validMask: 1
+  - position: {x: 0, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 239
+    validMask: 1
+  - position: {x: 0, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 240
+    validMask: 1
+  - position: {x: 0, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 241
+    validMask: 0
+  - position: {x: 0, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 242
+    validMask: 1
+  - position: {x: 0, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 243
+    validMask: 1
+  - position: {x: 0, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 244
+    validMask: 1
+  - position: {x: 0, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 245
+    validMask: 1
+  - position: {x: 0, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 246
+    validMask: 1
+  - position: {x: 0, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 247
+    validMask: 1
+  - position: {x: 0, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 248
+    validMask: 1
+  - position: {x: 0, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 249
+    validMask: 1
+  - position: {x: 0, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 250
+    validMask: 1
+  - position: {x: 0, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 251
+    validMask: 1
+  - position: {x: 0, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 252
+    validMask: 0
+  - position: {x: 0, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 253
+    validMask: 1
+  - position: {x: 0, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 254
+    validMask: 1
+  - position: {x: 0, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 255
+    validMask: 1
+  - position: {x: 0, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 256
+    validMask: 1
+  - position: {x: 0, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 257
+    validMask: 1
+  - position: {x: 0, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 258
+    validMask: 1
+  - position: {x: 0, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 259
+    validMask: 1
+  - position: {x: 0, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 260
+    validMask: 1
+  - position: {x: 0, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 261
+    validMask: 1
+  - position: {x: 0, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 262
+    validMask: 1
+  - position: {x: 0, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 263
+    validMask: 0
+  - position: {x: 16, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 264
+    validMask: 1
+  - position: {x: 16, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 265
+    validMask: 1
+  - position: {x: 16, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 266
+    validMask: 1
+  - position: {x: 16, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 267
+    validMask: 1
+  - position: {x: 16, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 268
+    validMask: 1
+  - position: {x: 16, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 269
+    validMask: 1
+  - position: {x: 16, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 270
+    validMask: 1
+  - position: {x: 16, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 271
+    validMask: 1
+  - position: {x: 16, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 272
+    validMask: 1
+  - position: {x: 16, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 273
+    validMask: 1
+  - position: {x: 16, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 274
+    validMask: 0
+  - position: {x: 16, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 275
+    validMask: 1
+  - position: {x: 16, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 276
+    validMask: 1
+  - position: {x: 16, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 277
+    validMask: 1
+  - position: {x: 16, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 278
+    validMask: 1
+  - position: {x: 16, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 279
+    validMask: 1
+  - position: {x: 16, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 280
+    validMask: 1
+  - position: {x: 16, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 281
+    validMask: 1
+  - position: {x: 16, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 282
+    validMask: 1
+  - position: {x: 16, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 283
+    validMask: 1
+  - position: {x: 16, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 284
+    validMask: 1
+  - position: {x: 16, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 285
+    validMask: 0
+  - position: {x: 16, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 286
+    validMask: 1
+  - position: {x: 16, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 287
+    validMask: 1
+  - position: {x: 16, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 288
+    validMask: 1
+  - position: {x: 16, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 289
+    validMask: 1
+  - position: {x: 16, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 290
+    validMask: 1
+  - position: {x: 16, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 291
+    validMask: 1
+  - position: {x: 16, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 292
+    validMask: 1
+  - position: {x: 16, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 293
+    validMask: 1
+  - position: {x: 16, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 294
+    validMask: 1
+  - position: {x: 16, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 295
+    validMask: 1
+  - position: {x: 16, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 296
+    validMask: 0
+  - position: {x: 32, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 297
+    validMask: 1
+  - position: {x: 32, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 298
+    validMask: 1
+  - position: {x: 32, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 299
+    validMask: 1
+  - position: {x: 32, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 300
+    validMask: 1
+  - position: {x: 32, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 301
+    validMask: 1
+  - position: {x: 32, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 302
+    validMask: 1
+  - position: {x: 32, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 303
+    validMask: 1
+  - position: {x: 32, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 304
+    validMask: 1
+  - position: {x: 32, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 305
+    validMask: 1
+  - position: {x: 32, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 306
+    validMask: 1
+  - position: {x: 32, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 307
+    validMask: 0
+  - position: {x: 32, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 308
+    validMask: 1
+  - position: {x: 32, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 309
+    validMask: 1
+  - position: {x: 32, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 310
+    validMask: 1
+  - position: {x: 32, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 311
+    validMask: 1
+  - position: {x: 32, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 312
+    validMask: 1
+  - position: {x: 32, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 313
+    validMask: 1
+  - position: {x: 32, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 314
+    validMask: 1
+  - position: {x: 32, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 315
+    validMask: 1
+  - position: {x: 32, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 316
+    validMask: 1
+  - position: {x: 32, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 317
+    validMask: 1
+  - position: {x: 32, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 318
+    validMask: 0
+  - position: {x: 32, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 319
+    validMask: 1
+  - position: {x: 32, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 320
+    validMask: 1
+  - position: {x: 32, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 321
+    validMask: 1
+  - position: {x: 32, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 322
+    validMask: 1
+  - position: {x: 32, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 323
+    validMask: 1
+  - position: {x: 32, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 324
+    validMask: 1
+  - position: {x: 32, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 325
+    validMask: 1
+  - position: {x: 32, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 326
+    validMask: 1
+  - position: {x: 32, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 327
+    validMask: 1
+  - position: {x: 32, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 328
+    validMask: 1
+  - position: {x: 32, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 329
+    validMask: 0
+  - position: {x: 48, y: -16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 330
+    validMask: 1
+  - position: {x: 48, y: -16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 331
+    validMask: 1
+  - position: {x: 48, y: -16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 332
+    validMask: 1
+  - position: {x: 48, y: -16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 333
+    validMask: 1
+  - position: {x: 48, y: -16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 334
+    validMask: 1
+  - position: {x: 48, y: -16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 335
+    validMask: 1
+  - position: {x: 48, y: -16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 336
+    validMask: 1
+  - position: {x: 48, y: -16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 337
+    validMask: 1
+  - position: {x: 48, y: -16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 338
+    validMask: 1
+  - position: {x: 48, y: -16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 339
+    validMask: 0
+  - position: {x: 48, y: -16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 340
+    validMask: 0
+  - position: {x: 48, y: 0, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 341
+    validMask: 1
+  - position: {x: 48, y: 0, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 342
+    validMask: 1
+  - position: {x: 48, y: 0, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 343
+    validMask: 1
+  - position: {x: 48, y: 0, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 344
+    validMask: 1
+  - position: {x: 48, y: 0, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 345
+    validMask: 1
+  - position: {x: 48, y: 0, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 346
+    validMask: 1
+  - position: {x: 48, y: 0, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 347
+    validMask: 1
+  - position: {x: 48, y: 0, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 348
+    validMask: 1
+  - position: {x: 48, y: 0, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 349
+    validMask: 1
+  - position: {x: 48, y: 0, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 350
+    validMask: 0
+  - position: {x: 48, y: 0, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 351
+    validMask: 0
+  - position: {x: 48, y: 16, z: -112}
+    subdivisionLevel: 0
+    octAtlasOffset: 352
+    validMask: 1
+  - position: {x: 48, y: 16, z: -96}
+    subdivisionLevel: 0
+    octAtlasOffset: 353
+    validMask: 1
+  - position: {x: 48, y: 16, z: -80}
+    subdivisionLevel: 0
+    octAtlasOffset: 354
+    validMask: 1
+  - position: {x: 48, y: 16, z: -64}
+    subdivisionLevel: 0
+    octAtlasOffset: 355
+    validMask: 1
+  - position: {x: 48, y: 16, z: -48}
+    subdivisionLevel: 0
+    octAtlasOffset: 356
+    validMask: 1
+  - position: {x: 48, y: 16, z: -32}
+    subdivisionLevel: 0
+    octAtlasOffset: 357
+    validMask: 1
+  - position: {x: 48, y: 16, z: -16}
+    subdivisionLevel: 0
+    octAtlasOffset: 358
+    validMask: 1
+  - position: {x: 48, y: 16, z: 0}
+    subdivisionLevel: 0
+    octAtlasOffset: 359
+    validMask: 1
+  - position: {x: 48, y: 16, z: 16}
+    subdivisionLevel: 0
+    octAtlasOffset: 360
+    validMask: 1
+  - position: {x: 48, y: 16, z: 32}
+    subdivisionLevel: 0
+    octAtlasOffset: 361
+    validMask: 0
+  - position: {x: 48, y: 16, z: 48}
+    subdivisionLevel: 0
+    octAtlasOffset: 362
+    validMask: 0
+  - position: {x: -40, y: -16, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 363
+    validMask: 1
+  - position: {x: -48, y: -16, z: -40}
+    subdivisionLevel: 1
+    octAtlasOffset: 364
+    validMask: 1
+  - position: {x: -40, y: -16, z: -40}
+    subdivisionLevel: 1
+    octAtlasOffset: 365
+    validMask: 1
+  - position: {x: -48, y: -8, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 366
+    validMask: 1
+  - position: {x: -40, y: -8, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 367
+    validMask: 1
+  - position: {x: -48, y: -8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 368
+    validMask: 1
+  - position: {x: -44, y: -8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 369
+    validMask: 1
+  - position: {x: -48, y: -8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 370
+    validMask: 1
+  - position: {x: -44, y: -8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 371
+    validMask: 1
+  - position: {x: -48, y: -4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 372
+    validMask: 1
+  - position: {x: -44, y: -4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 373
+    validMask: 1
+  - position: {x: -48, y: -4, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 374
+    validMask: 1
+  - position: {x: -44, y: -4, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 375
+    validMask: 1
+  - position: {x: -40, y: -8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 376
+    validMask: 1
+  - position: {x: -40, y: -8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 377
+    validMask: 1
+  - position: {x: -40, y: -4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 378
+    validMask: 1
+  - position: {x: -40, y: -4, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 379
+    validMask: 1
+  - position: {x: -36, y: -8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 380
+    validMask: 1
+  - position: {x: -36, y: -8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 381
+    validMask: 1
+  - position: {x: -36, y: -4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 382
+    validMask: 1
+  - position: {x: -36, y: -4, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 383
+    validMask: 1
+  - position: {x: -38, y: -4, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 384
+    validMask: 1
+  - position: {x: -40, y: -4, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 385
+    validMask: 1
+  - position: {x: -38, y: -4, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 386
+    validMask: 1
+  - position: {x: -40, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 387
+    validMask: 1
+  - position: {x: -38, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 388
+    validMask: 1
+  - position: {x: -40, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 389
+    validMask: 1
+  - position: {x: -38, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 390
+    validMask: 1
+  - position: {x: -36, y: -4, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 391
+    validMask: 1
+  - position: {x: -36, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 392
+    validMask: 1
+  - position: {x: -36, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 393
+    validMask: 1
+  - position: {x: -39, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 394
+    validMask: 1
+  - position: {x: -40, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 395
+    validMask: 1
+  - position: {x: -39, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 396
+    validMask: 1
+  - position: {x: -40, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 397
+    validMask: 1
+  - position: {x: -39, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 398
+    validMask: 1
+  - position: {x: -40, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 399
+    validMask: 1
+  - position: {x: -39, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 400
+    validMask: 1
+  - position: {x: -38, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 401
+    validMask: 1
+  - position: {x: -38, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 402
+    validMask: 1
+  - position: {x: -38, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 403
+    validMask: 1
+  - position: {x: -39, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 404
+    validMask: 1
+  - position: {x: -40, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 405
+    validMask: 1
+  - position: {x: -39, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 406
+    validMask: 1
+  - position: {x: -38, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 407
+    validMask: 1
+  - position: {x: -40, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 408
+    validMask: 1
+  - position: {x: -39, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 409
+    validMask: 1
+  - position: {x: -40, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 410
+    validMask: 1
+  - position: {x: -39, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 411
+    validMask: 1
+  - position: {x: -38, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 412
+    validMask: 1
+  - position: {x: -38, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 413
+    validMask: 1
+  - position: {x: -37, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 414
+    validMask: 1
+  - position: {x: -37, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 415
+    validMask: 1
+  - position: {x: -37, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 416
+    validMask: 1
+  - position: {x: -37, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 417
+    validMask: 1
+  - position: {x: -36, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 418
+    validMask: 1
+  - position: {x: -36, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 419
+    validMask: 1
+  - position: {x: -36, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 420
+    validMask: 1
+  - position: {x: -34, y: -4, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 421
+    validMask: 1
+  - position: {x: -34, y: -4, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 422
+    validMask: 1
+  - position: {x: -34, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 423
+    validMask: 1
+  - position: {x: -34, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 424
+    validMask: 1
+  - position: {x: -35, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 425
+    validMask: 1
+  - position: {x: -36, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 426
+    validMask: 1
+  - position: {x: -35, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 427
+    validMask: 1
+  - position: {x: -36, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 428
+    validMask: 1
+  - position: {x: -35, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 429
+    validMask: 1
+  - position: {x: -36, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 430
+    validMask: 1
+  - position: {x: -35, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 431
+    validMask: 1
+  - position: {x: -34, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 432
+    validMask: 1
+  - position: {x: -34, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 433
+    validMask: 1
+  - position: {x: -34, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 434
+    validMask: 1
+  - position: {x: -35, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 435
+    validMask: 1
+  - position: {x: -35, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 436
+    validMask: 1
+  - position: {x: -34, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 437
+    validMask: 1
+  - position: {x: -33, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 438
+    validMask: 1
+  - position: {x: -33, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 439
+    validMask: 1
+  - position: {x: -33, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 440
+    validMask: 1
+  - position: {x: -33, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 441
+    validMask: 1
+  - position: {x: -33, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 442
+    validMask: 1
+  - position: {x: -33, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 443
+    validMask: 1
+  - position: {x: -35, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 444
+    validMask: 1
+  - position: {x: -35, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 445
+    validMask: 1
+  - position: {x: -34, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 446
+    validMask: 1
+  - position: {x: -34, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 447
+    validMask: 1
+  - position: {x: -33, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 448
+    validMask: 1
+  - position: {x: -33, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 449
+    validMask: 1
+  - position: {x: -32, y: -16, z: -40}
+    subdivisionLevel: 1
+    octAtlasOffset: 450
+    validMask: 1
+  - position: {x: -32, y: -8, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 451
+    validMask: 1
+  - position: {x: -32, y: -8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 452
+    validMask: 1
+  - position: {x: -32, y: -8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 453
+    validMask: 1
+  - position: {x: -32, y: -4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 454
+    validMask: 1
+  - position: {x: -32, y: -4, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 455
+    validMask: 1
+  - position: {x: -32, y: -4, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 456
+    validMask: 1
+  - position: {x: -32, y: -2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 457
+    validMask: 1
+  - position: {x: -32, y: -2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 458
+    validMask: 1
+  - position: {x: -32, y: -2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 459
+    validMask: 1
+  - position: {x: -32, y: -1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 460
+    validMask: 1
+  - position: {x: -32, y: -1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 461
+    validMask: 1
+  - position: {x: -32, y: -1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 462
+    validMask: 1
+  - position: {x: -32, y: -2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 463
+    validMask: 1
+  - position: {x: -32, y: -1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 464
+    validMask: 1
+  - position: {x: -40, y: 0, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 465
+    validMask: 1
+  - position: {x: -48, y: 0, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 466
+    validMask: 1
+  - position: {x: -44, y: 0, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 467
+    validMask: 1
+  - position: {x: -48, y: 0, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 468
+    validMask: 1
+  - position: {x: -44, y: 0, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 469
+    validMask: 1
+  - position: {x: -48, y: 4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 470
+    validMask: 1
+  - position: {x: -44, y: 4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 471
+    validMask: 1
+  - position: {x: -48, y: 4, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 472
+    validMask: 1
+  - position: {x: -44, y: 4, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 473
+    validMask: 1
+  - position: {x: -40, y: 0, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 474
+    validMask: 1
+  - position: {x: -40, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 475
+    validMask: 1
+  - position: {x: -36, y: 0, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 476
+    validMask: 1
+  - position: {x: -36, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 477
+    validMask: 1
+  - position: {x: -39, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 478
+    validMask: 1
+  - position: {x: -40, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 479
+    validMask: 1
+  - position: {x: -39, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 480
+    validMask: 1
+  - position: {x: -38, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 481
+    validMask: 1
+  - position: {x: -38, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 482
+    validMask: 1
+  - position: {x: -40, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 483
+    validMask: 1
+  - position: {x: -39, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 484
+    validMask: 1
+  - position: {x: -38, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 485
+    validMask: 1
+  - position: {x: -36, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 486
+    validMask: 1
+  - position: {x: -40, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 487
+    validMask: 1
+  - position: {x: -39, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 488
+    validMask: 1
+  - position: {x: -38, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 489
+    validMask: 1
+  - position: {x: -37, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 490
+    validMask: 1
+  - position: {x: -37, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 491
+    validMask: 1
+  - position: {x: -36, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 492
+    validMask: 1
+  - position: {x: -35, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 493
+    validMask: 1
+  - position: {x: -36, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 494
+    validMask: 1
+  - position: {x: -35, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 495
+    validMask: 1
+  - position: {x: -34, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 496
+    validMask: 1
+  - position: {x: -34, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 497
+    validMask: 1
+  - position: {x: -35, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 498
+    validMask: 1
+  - position: {x: -34, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 499
+    validMask: 1
+  - position: {x: -33, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 500
+    validMask: 1
+  - position: {x: -33, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 501
+    validMask: 1
+  - position: {x: -33, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 502
+    validMask: 1
+  - position: {x: -35, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 503
+    validMask: 1
+  - position: {x: -34, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 504
+    validMask: 1
+  - position: {x: -33, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 505
+    validMask: 1
+  - position: {x: -40, y: 4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 506
+    validMask: 1
+  - position: {x: -40, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 507
+    validMask: 1
+  - position: {x: -36, y: 4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 508
+    validMask: 1
+  - position: {x: -36, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 509
+    validMask: 1
+  - position: {x: -40, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 510
+    validMask: 1
+  - position: {x: -39, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 511
+    validMask: 1
+  - position: {x: -40, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 512
+    validMask: 1
+  - position: {x: -39, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 513
+    validMask: 1
+  - position: {x: -38, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 514
+    validMask: 1
+  - position: {x: -38, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 515
+    validMask: 1
+  - position: {x: -40, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 516
+    validMask: 1
+  - position: {x: -39, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 517
+    validMask: 1
+  - position: {x: -40, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 518
+    validMask: 1
+  - position: {x: -39, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 519
+    validMask: 1
+  - position: {x: -38, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 520
+    validMask: 1
+  - position: {x: -38, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 521
+    validMask: 1
+  - position: {x: -40, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 522
+    validMask: 1
+  - position: {x: -39, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 523
+    validMask: 1
+  - position: {x: -38, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 524
+    validMask: 1
+  - position: {x: -40, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 525
+    validMask: 1
+  - position: {x: -39, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 526
+    validMask: 1
+  - position: {x: -38, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 527
+    validMask: 1
+  - position: {x: -36, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 528
+    validMask: 1
+  - position: {x: -36, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 529
+    validMask: 1
+  - position: {x: -40, y: 3, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 530
+    validMask: 1
+  - position: {x: -39, y: 3, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 531
+    validMask: 1
+  - position: {x: -40, y: 3, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 532
+    validMask: 1
+  - position: {x: -39, y: 3, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 533
+    validMask: 1
+  - position: {x: -38, y: 3, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 534
+    validMask: 1
+  - position: {x: -38, y: 3, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 535
+    validMask: 1
+  - position: {x: -39, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 536
+    validMask: 1
+  - position: {x: -40, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 537
+    validMask: 1
+  - position: {x: -39, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 538
+    validMask: 1
+  - position: {x: -38, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 539
+    validMask: 1
+  - position: {x: -38, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 540
+    validMask: 1
+  - position: {x: -40, y: 3, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 541
+    validMask: 1
+  - position: {x: -39, y: 3, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 542
+    validMask: 1
+  - position: {x: -38, y: 3, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 543
+    validMask: 1
+  - position: {x: -40, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 544
+    validMask: 1
+  - position: {x: -39, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 545
+    validMask: 1
+  - position: {x: -38, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 546
+    validMask: 1
+  - position: {x: -36, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 547
+    validMask: 1
+  - position: {x: -40, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 548
+    validMask: 1
+  - position: {x: -39, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 549
+    validMask: 1
+  - position: {x: -38, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 550
+    validMask: 1
+  - position: {x: -40, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 551
+    validMask: 1
+  - position: {x: -39, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 552
+    validMask: 1
+  - position: {x: -38, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 553
+    validMask: 1
+  - position: {x: -37, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 554
+    validMask: 1
+  - position: {x: -37, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 555
+    validMask: 1
+  - position: {x: -36, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 556
+    validMask: 1
+  - position: {x: -36, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 557
+    validMask: 1
+  - position: {x: -37, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 558
+    validMask: 1
+  - position: {x: -37, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 559
+    validMask: 1
+  - position: {x: -36, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 560
+    validMask: 1
+  - position: {x: -40, y: 3, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 561
+    validMask: 1
+  - position: {x: -39, y: 3, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 562
+    validMask: 1
+  - position: {x: -38, y: 3, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 563
+    validMask: 1
+  - position: {x: -40, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 564
+    validMask: 1
+  - position: {x: -39, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 565
+    validMask: 1
+  - position: {x: -38, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 566
+    validMask: 1
+  - position: {x: -36, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 567
+    validMask: 1
+  - position: {x: -35, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 568
+    validMask: 1
+  - position: {x: -36, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 569
+    validMask: 1
+  - position: {x: -35, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 570
+    validMask: 1
+  - position: {x: -34, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 571
+    validMask: 1
+  - position: {x: -34, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 572
+    validMask: 1
+  - position: {x: -35, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 573
+    validMask: 1
+  - position: {x: -36, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 574
+    validMask: 1
+  - position: {x: -35, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 575
+    validMask: 1
+  - position: {x: -34, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 576
+    validMask: 1
+  - position: {x: -34, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 577
+    validMask: 1
+  - position: {x: -35, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 578
+    validMask: 1
+  - position: {x: -34, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 579
+    validMask: 1
+  - position: {x: -35, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 580
+    validMask: 1
+  - position: {x: -34, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 581
+    validMask: 1
+  - position: {x: -33, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 582
+    validMask: 1
+  - position: {x: -33, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 583
+    validMask: 1
+  - position: {x: -33, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 584
+    validMask: 1
+  - position: {x: -33, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 585
+    validMask: 1
+  - position: {x: -33, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 586
+    validMask: 1
+  - position: {x: -33, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 587
+    validMask: 1
+  - position: {x: -34, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 588
+    validMask: 1
+  - position: {x: -34, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 589
+    validMask: 1
+  - position: {x: -34, y: 3, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 590
+    validMask: 1
+  - position: {x: -33, y: 3, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 591
+    validMask: 1
+  - position: {x: -34, y: 3, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 592
+    validMask: 1
+  - position: {x: -33, y: 3, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 593
+    validMask: 1
+  - position: {x: -33, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 594
+    validMask: 1
+  - position: {x: -34, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 595
+    validMask: 1
+  - position: {x: -33, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 596
+    validMask: 1
+  - position: {x: -34, y: 3, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 597
+    validMask: 1
+  - position: {x: -33, y: 3, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 598
+    validMask: 1
+  - position: {x: -33, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 599
+    validMask: 1
+  - position: {x: -35, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 600
+    validMask: 1
+  - position: {x: -34, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 601
+    validMask: 1
+  - position: {x: -35, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 602
+    validMask: 1
+  - position: {x: -34, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 603
+    validMask: 1
+  - position: {x: -33, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 604
+    validMask: 1
+  - position: {x: -33, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 605
+    validMask: 1
+  - position: {x: -34, y: 3, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 606
+    validMask: 1
+  - position: {x: -33, y: 3, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 607
+    validMask: 1
+  - position: {x: -34, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 608
+    validMask: 1
+  - position: {x: -33, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 609
+    validMask: 1
+  - position: {x: -40, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 610
+    validMask: 1
+  - position: {x: -39, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 611
+    validMask: 1
+  - position: {x: -40, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 612
+    validMask: 1
+  - position: {x: -39, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 613
+    validMask: 1
+  - position: {x: -38, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 614
+    validMask: 1
+  - position: {x: -38, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 615
+    validMask: 1
+  - position: {x: -40, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 616
+    validMask: 1
+  - position: {x: -39, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 617
+    validMask: 1
+  - position: {x: -40, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 618
+    validMask: 1
+  - position: {x: -39, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 619
+    validMask: 1
+  - position: {x: -38, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 620
+    validMask: 1
+  - position: {x: -38, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 621
+    validMask: 1
+  - position: {x: -40, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 622
+    validMask: 1
+  - position: {x: -39, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 623
+    validMask: 1
+  - position: {x: -38, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 624
+    validMask: 1
+  - position: {x: -40, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 625
+    validMask: 1
+  - position: {x: -39, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 626
+    validMask: 1
+  - position: {x: -38, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 627
+    validMask: 1
+  - position: {x: -37, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 628
+    validMask: 1
+  - position: {x: -37, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 629
+    validMask: 1
+  - position: {x: -37, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 630
+    validMask: 1
+  - position: {x: -37, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 631
+    validMask: 1
+  - position: {x: -36, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 632
+    validMask: 1
+  - position: {x: -36, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 633
+    validMask: 1
+  - position: {x: -36, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 634
+    validMask: 1
+  - position: {x: -37, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 635
+    validMask: 1
+  - position: {x: -37, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 636
+    validMask: 1
+  - position: {x: -36, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 637
+    validMask: 1
+  - position: {x: -36, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 638
+    validMask: 1
+  - position: {x: -37, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 639
+    validMask: 1
+  - position: {x: -37, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 640
+    validMask: 1
+  - position: {x: -36, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 641
+    validMask: 1
+  - position: {x: -37, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 642
+    validMask: 1
+  - position: {x: -36, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 643
+    validMask: 1
+  - position: {x: -40, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 644
+    validMask: 1
+  - position: {x: -39, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 645
+    validMask: 1
+  - position: {x: -38, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 646
+    validMask: 1
+  - position: {x: -40, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 647
+    validMask: 1
+  - position: {x: -39, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 648
+    validMask: 1
+  - position: {x: -38, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 649
+    validMask: 1
+  - position: {x: -37, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 650
+    validMask: 1
+  - position: {x: -37, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 651
+    validMask: 1
+  - position: {x: -36, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 652
+    validMask: 1
+  - position: {x: -36, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 653
+    validMask: 1
+  - position: {x: -37, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 654
+    validMask: 1
+  - position: {x: -36, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 655
+    validMask: 1
+  - position: {x: -35, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 656
+    validMask: 1
+  - position: {x: -35, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 657
+    validMask: 1
+  - position: {x: -35, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 658
+    validMask: 1
+  - position: {x: -35, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 659
+    validMask: 1
+  - position: {x: -34, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 660
+    validMask: 1
+  - position: {x: -34, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 661
+    validMask: 1
+  - position: {x: -35, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 662
+    validMask: 1
+  - position: {x: -35, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 663
+    validMask: 1
+  - position: {x: -34, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 664
+    validMask: 1
+  - position: {x: -34, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 665
+    validMask: 1
+  - position: {x: -35, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 666
+    validMask: 1
+  - position: {x: -35, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 667
+    validMask: 1
+  - position: {x: -34, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 668
+    validMask: 1
+  - position: {x: -35, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 669
+    validMask: 1
+  - position: {x: -34, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 670
+    validMask: 0
+  - position: {x: -33, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 671
+    validMask: 1
+  - position: {x: -33, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 672
+    validMask: 1
+  - position: {x: -33, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 673
+    validMask: 1
+  - position: {x: -33, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 674
+    validMask: 1
+  - position: {x: -33, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 675
+    validMask: 1
+  - position: {x: -33, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 676
+    validMask: 0
+  - position: {x: -35, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 677
+    validMask: 1
+  - position: {x: -35, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 678
+    validMask: 1
+  - position: {x: -34, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 679
+    validMask: 1
+  - position: {x: -35, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 680
+    validMask: 1
+  - position: {x: -34, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 681
+    validMask: 1
+  - position: {x: -33, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 682
+    validMask: 1
+  - position: {x: -33, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 683
+    validMask: 1
+  - position: {x: -32, y: 0, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 684
+    validMask: 1
+  - position: {x: -32, y: 0, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 685
+    validMask: 1
+  - position: {x: -32, y: 0, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 686
+    validMask: 1
+  - position: {x: -32, y: 0, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 687
+    validMask: 1
+  - position: {x: -32, y: 0, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 688
+    validMask: 1
+  - position: {x: -32, y: 4, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 689
+    validMask: 1
+  - position: {x: -32, y: 4, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 690
+    validMask: 1
+  - position: {x: -32, y: 1, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 691
+    validMask: 1
+  - position: {x: -32, y: 1, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 692
+    validMask: 1
+  - position: {x: -32, y: 2, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 693
+    validMask: 1
+  - position: {x: -32, y: 2, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 694
+    validMask: 1
+  - position: {x: -32, y: 1, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 695
+    validMask: 1
+  - position: {x: -32, y: 2, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 696
+    validMask: 1
+  - position: {x: -32, y: 3, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 697
+    validMask: 1
+  - position: {x: -32, y: 3, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 698
+    validMask: 1
+  - position: {x: -32, y: 4, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 699
+    validMask: 1
+  - position: {x: -32, y: 3, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 700
+    validMask: 1
+  - position: {x: -32, y: 4, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 701
+    validMask: 1
+  - position: {x: -32, y: 1, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 702
+    validMask: 1
+  - position: {x: -32, y: 2, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 703
+    validMask: 1
+  - position: {x: -32, y: 3, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 704
+    validMask: 1
+  - position: {x: -32, y: 4, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 705
+    validMask: 1
+  - position: {x: -32, y: 5, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 706
+    validMask: 1
+  - position: {x: -32, y: 5, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 707
+    validMask: 1
+  - position: {x: -32, y: 6, z: -36}
+    subdivisionLevel: 4
+    octAtlasOffset: 708
+    validMask: 1
+  - position: {x: -32, y: 6, z: -35}
+    subdivisionLevel: 4
+    octAtlasOffset: 709
+    validMask: 1
+  - position: {x: -32, y: 5, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 710
+    validMask: 1
+  - position: {x: -32, y: 6, z: -34}
+    subdivisionLevel: 4
+    octAtlasOffset: 711
+    validMask: 1
+  - position: {x: -32, y: 5, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 712
+    validMask: 1
+  - position: {x: -32, y: 6, z: -33}
+    subdivisionLevel: 4
+    octAtlasOffset: 713
+    validMask: 1
+  - position: {x: -40, y: -16, z: -32}
+    subdivisionLevel: 1
+    octAtlasOffset: 714
+    validMask: 1
+  - position: {x: -48, y: -8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 715
+    validMask: 1
+  - position: {x: -44, y: -8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 716
+    validMask: 1
+  - position: {x: -48, y: -4, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 717
+    validMask: 1
+  - position: {x: -44, y: -4, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 718
+    validMask: 1
+  - position: {x: -48, y: -8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 719
+    validMask: 1
+  - position: {x: -44, y: -8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 720
+    validMask: 1
+  - position: {x: -48, y: -4, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 721
+    validMask: 1
+  - position: {x: -44, y: -4, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 722
+    validMask: 1
+  - position: {x: -40, y: -8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 723
+    validMask: 1
+  - position: {x: -40, y: -4, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 724
+    validMask: 1
+  - position: {x: -36, y: -8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 725
+    validMask: 1
+  - position: {x: -36, y: -4, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 726
+    validMask: 1
+  - position: {x: -38, y: -4, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 727
+    validMask: 1
+  - position: {x: -40, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 728
+    validMask: 1
+  - position: {x: -38, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 729
+    validMask: 1
+  - position: {x: -36, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 730
+    validMask: 1
+  - position: {x: -39, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 731
+    validMask: 1
+  - position: {x: -40, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 732
+    validMask: 1
+  - position: {x: -39, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 733
+    validMask: 1
+  - position: {x: -38, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 734
+    validMask: 1
+  - position: {x: -37, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 735
+    validMask: 1
+  - position: {x: -37, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 736
+    validMask: 1
+  - position: {x: -36, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 737
+    validMask: 1
+  - position: {x: -34, y: -4, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 738
+    validMask: 1
+  - position: {x: -34, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 739
+    validMask: 1
+  - position: {x: -35, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 740
+    validMask: 1
+  - position: {x: -35, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 741
+    validMask: 1
+  - position: {x: -34, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 742
+    validMask: 1
+  - position: {x: -33, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 743
+    validMask: 1
+  - position: {x: -33, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 744
+    validMask: 1
+  - position: {x: -40, y: -8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 745
+    validMask: 1
+  - position: {x: -40, y: -4, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 746
+    validMask: 1
+  - position: {x: -36, y: -8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 747
+    validMask: 1
+  - position: {x: -36, y: -4, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 748
+    validMask: 1
+  - position: {x: -40, y: -4, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 749
+    validMask: 1
+  - position: {x: -38, y: -4, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 750
+    validMask: 1
+  - position: {x: -40, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 751
+    validMask: 1
+  - position: {x: -38, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 752
+    validMask: 1
+  - position: {x: -36, y: -4, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 753
+    validMask: 1
+  - position: {x: -36, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 754
+    validMask: 1
+  - position: {x: -40, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 755
+    validMask: 1
+  - position: {x: -39, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 756
+    validMask: 1
+  - position: {x: -40, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 757
+    validMask: 1
+  - position: {x: -39, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 758
+    validMask: 1
+  - position: {x: -38, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 759
+    validMask: 1
+  - position: {x: -38, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 760
+    validMask: 1
+  - position: {x: -39, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 761
+    validMask: 1
+  - position: {x: -40, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 762
+    validMask: 1
+  - position: {x: -39, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 763
+    validMask: 1
+  - position: {x: -38, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 764
+    validMask: 1
+  - position: {x: -37, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 765
+    validMask: 1
+  - position: {x: -37, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 766
+    validMask: 1
+  - position: {x: -36, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 767
+    validMask: 1
+  - position: {x: -36, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 768
+    validMask: 1
+  - position: {x: -37, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 769
+    validMask: 1
+  - position: {x: -37, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 770
+    validMask: 1
+  - position: {x: -36, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 771
+    validMask: 1
+  - position: {x: -38, y: -4, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 772
+    validMask: 1
+  - position: {x: -40, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 773
+    validMask: 1
+  - position: {x: -38, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 774
+    validMask: 1
+  - position: {x: -36, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 775
+    validMask: 1
+  - position: {x: -40, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 776
+    validMask: 1
+  - position: {x: -39, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 777
+    validMask: 1
+  - position: {x: -40, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 778
+    validMask: 1
+  - position: {x: -39, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 779
+    validMask: 1
+  - position: {x: -38, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 780
+    validMask: 1
+  - position: {x: -38, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 781
+    validMask: 1
+  - position: {x: -39, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 782
+    validMask: 1
+  - position: {x: -40, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 783
+    validMask: 1
+  - position: {x: -39, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 784
+    validMask: 1
+  - position: {x: -38, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 785
+    validMask: 1
+  - position: {x: -37, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 786
+    validMask: 1
+  - position: {x: -37, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 787
+    validMask: 1
+  - position: {x: -36, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 788
+    validMask: 1
+  - position: {x: -36, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 789
+    validMask: 1
+  - position: {x: -37, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 790
+    validMask: 1
+  - position: {x: -37, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 791
+    validMask: 1
+  - position: {x: -36, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 792
+    validMask: 1
+  - position: {x: -34, y: -4, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 793
+    validMask: 1
+  - position: {x: -34, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 794
+    validMask: 1
+  - position: {x: -35, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 795
+    validMask: 1
+  - position: {x: -35, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 796
+    validMask: 1
+  - position: {x: -34, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 797
+    validMask: 1
+  - position: {x: -34, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 798
+    validMask: 1
+  - position: {x: -35, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 799
+    validMask: 1
+  - position: {x: -35, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 800
+    validMask: 1
+  - position: {x: -34, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 801
+    validMask: 1
+  - position: {x: -33, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 802
+    validMask: 1
+  - position: {x: -33, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 803
+    validMask: 1
+  - position: {x: -33, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 804
+    validMask: 1
+  - position: {x: -33, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 805
+    validMask: 1
+  - position: {x: -34, y: -4, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 806
+    validMask: 1
+  - position: {x: -34, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 807
+    validMask: 1
+  - position: {x: -35, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 808
+    validMask: 1
+  - position: {x: -35, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 809
+    validMask: 1
+  - position: {x: -34, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 810
+    validMask: 1
+  - position: {x: -34, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 811
+    validMask: 1
+  - position: {x: -35, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 812
+    validMask: 1
+  - position: {x: -35, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 813
+    validMask: 1
+  - position: {x: -34, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 814
+    validMask: 1
+  - position: {x: -33, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 815
+    validMask: 1
+  - position: {x: -33, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 816
+    validMask: 1
+  - position: {x: -33, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 817
+    validMask: 1
+  - position: {x: -33, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 818
+    validMask: 1
+  - position: {x: -32, y: -8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 819
+    validMask: 1
+  - position: {x: -32, y: -4, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 820
+    validMask: 1
+  - position: {x: -32, y: -2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 821
+    validMask: 1
+  - position: {x: -32, y: -1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 822
+    validMask: 1
+  - position: {x: -32, y: -8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 823
+    validMask: 1
+  - position: {x: -32, y: -4, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 824
+    validMask: 1
+  - position: {x: -32, y: -4, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 825
+    validMask: 1
+  - position: {x: -32, y: -2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 826
+    validMask: 1
+  - position: {x: -32, y: -2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 827
+    validMask: 1
+  - position: {x: -32, y: -1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 828
+    validMask: 1
+  - position: {x: -32, y: -1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 829
+    validMask: 1
+  - position: {x: -32, y: -2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 830
+    validMask: 1
+  - position: {x: -32, y: -2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 831
+    validMask: 1
+  - position: {x: -32, y: -1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 832
+    validMask: 1
+  - position: {x: -32, y: -1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 833
+    validMask: 1
+  - position: {x: -44, y: 0, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 834
+    validMask: 1
+  - position: {x: -48, y: 0, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 835
+    validMask: 1
+  - position: {x: -44, y: 0, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 836
+    validMask: 1
+  - position: {x: -48, y: 4, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 837
+    validMask: 1
+  - position: {x: -44, y: 4, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 838
+    validMask: 1
+  - position: {x: -48, y: 4, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 839
+    validMask: 1
+  - position: {x: -44, y: 4, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 840
+    validMask: 1
+  - position: {x: -40, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 841
+    validMask: 1
+  - position: {x: -39, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 842
+    validMask: 1
+  - position: {x: -38, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 843
+    validMask: 1
+  - position: {x: -37, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 844
+    validMask: 1
+  - position: {x: -36, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 845
+    validMask: 1
+  - position: {x: -35, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 846
+    validMask: 1
+  - position: {x: -34, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 847
+    validMask: 1
+  - position: {x: -33, y: 0, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 848
+    validMask: 1
+  - position: {x: -40, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 849
+    validMask: 1
+  - position: {x: -40, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 850
+    validMask: 1
+  - position: {x: -39, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 851
+    validMask: 1
+  - position: {x: -38, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 852
+    validMask: 0
+  - position: {x: -40, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 853
+    validMask: 1
+  - position: {x: -39, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 854
+    validMask: 1
+  - position: {x: -38, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 855
+    validMask: 0
+  - position: {x: -37, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 856
+    validMask: 1
+  - position: {x: -36, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 857
+    validMask: 1
+  - position: {x: -37, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 858
+    validMask: 1
+  - position: {x: -36, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 859
+    validMask: 1
+  - position: {x: -40, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 860
+    validMask: 1
+  - position: {x: -39, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 861
+    validMask: 1
+  - position: {x: -38, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 862
+    validMask: 1
+  - position: {x: -39, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 863
+    validMask: 1
+  - position: {x: -38, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 864
+    validMask: 1
+  - position: {x: -37, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 865
+    validMask: 1
+  - position: {x: -36, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 866
+    validMask: 1
+  - position: {x: -37, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 867
+    validMask: 1
+  - position: {x: -36, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 868
+    validMask: 1
+  - position: {x: -35, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 869
+    validMask: 1
+  - position: {x: -34, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 870
+    validMask: 1
+  - position: {x: -35, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 871
+    validMask: 1
+  - position: {x: -34, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 872
+    validMask: 1
+  - position: {x: -33, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 873
+    validMask: 1
+  - position: {x: -33, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 874
+    validMask: 1
+  - position: {x: -35, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 875
+    validMask: 1
+  - position: {x: -34, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 876
+    validMask: 1
+  - position: {x: -35, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 877
+    validMask: 1
+  - position: {x: -34, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 878
+    validMask: 1
+  - position: {x: -33, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 879
+    validMask: 1
+  - position: {x: -33, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 880
+    validMask: 1
+  - position: {x: -40, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 881
+    validMask: 1
+  - position: {x: -40, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 882
+    validMask: 1
+  - position: {x: -39, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 883
+    validMask: 1
+  - position: {x: -38, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 884
+    validMask: 1
+  - position: {x: -40, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 885
+    validMask: 1
+  - position: {x: -39, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 886
+    validMask: 1
+  - position: {x: -38, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 887
+    validMask: 1
+  - position: {x: -37, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 888
+    validMask: 1
+  - position: {x: -36, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 889
+    validMask: 1
+  - position: {x: -37, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 890
+    validMask: 1
+  - position: {x: -36, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 891
+    validMask: 1
+  - position: {x: -40, y: 3, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 892
+    validMask: 1
+  - position: {x: -39, y: 3, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 893
+    validMask: 1
+  - position: {x: -38, y: 3, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 894
+    validMask: 1
+  - position: {x: -39, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 895
+    validMask: 1
+  - position: {x: -38, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 896
+    validMask: 1
+  - position: {x: -36, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 897
+    validMask: 1
+  - position: {x: -35, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 898
+    validMask: 1
+  - position: {x: -34, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 899
+    validMask: 1
+  - position: {x: -35, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 900
+    validMask: 1
+  - position: {x: -34, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 901
+    validMask: 1
+  - position: {x: -33, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 902
+    validMask: 1
+  - position: {x: -33, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 903
+    validMask: 1
+  - position: {x: -34, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 904
+    validMask: 1
+  - position: {x: -34, y: 3, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 905
+    validMask: 1
+  - position: {x: -33, y: 3, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 906
+    validMask: 1
+  - position: {x: -33, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 907
+    validMask: 1
+  - position: {x: -40, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 908
+    validMask: 1
+  - position: {x: -39, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 909
+    validMask: 1
+  - position: {x: -38, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 910
+    validMask: 1
+  - position: {x: -40, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 911
+    validMask: 1
+  - position: {x: -39, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 912
+    validMask: 1
+  - position: {x: -38, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 913
+    validMask: 1
+  - position: {x: -37, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 914
+    validMask: 1
+  - position: {x: -37, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 915
+    validMask: 1
+  - position: {x: -36, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 916
+    validMask: 1
+  - position: {x: -37, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 917
+    validMask: 1
+  - position: {x: -36, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 918
+    validMask: 1
+  - position: {x: -35, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 919
+    validMask: 1
+  - position: {x: -35, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 920
+    validMask: 1
+  - position: {x: -34, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 921
+    validMask: 1
+  - position: {x: -35, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 922
+    validMask: 1
+  - position: {x: -34, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 923
+    validMask: 1
+  - position: {x: -33, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 924
+    validMask: 1
+  - position: {x: -33, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 925
+    validMask: 1
+  - position: {x: -40, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 926
+    validMask: 1
+  - position: {x: -40, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 927
+    validMask: 1
+  - position: {x: -39, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 928
+    validMask: 1
+  - position: {x: -38, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 929
+    validMask: 1
+  - position: {x: -40, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 930
+    validMask: 1
+  - position: {x: -39, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 931
+    validMask: 1
+  - position: {x: -38, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 932
+    validMask: 1
+  - position: {x: -40, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 933
+    validMask: 1
+  - position: {x: -39, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 934
+    validMask: 1
+  - position: {x: -38, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 935
+    validMask: 0
+  - position: {x: -40, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 936
+    validMask: 1
+  - position: {x: -39, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 937
+    validMask: 1
+  - position: {x: -38, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 938
+    validMask: 0
+  - position: {x: -37, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 939
+    validMask: 1
+  - position: {x: -36, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 940
+    validMask: 1
+  - position: {x: -37, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 941
+    validMask: 1
+  - position: {x: -36, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 942
+    validMask: 1
+  - position: {x: -37, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 943
+    validMask: 1
+  - position: {x: -36, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 944
+    validMask: 1
+  - position: {x: -37, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 945
+    validMask: 1
+  - position: {x: -36, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 946
+    validMask: 1
+  - position: {x: -40, y: 3, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 947
+    validMask: 1
+  - position: {x: -39, y: 3, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 948
+    validMask: 1
+  - position: {x: -38, y: 3, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 949
+    validMask: 1
+  - position: {x: -40, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 950
+    validMask: 1
+  - position: {x: -39, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 951
+    validMask: 1
+  - position: {x: -38, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 952
+    validMask: 1
+  - position: {x: -40, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 953
+    validMask: 1
+  - position: {x: -39, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 954
+    validMask: 1
+  - position: {x: -38, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 955
+    validMask: 0
+  - position: {x: -40, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 956
+    validMask: 1
+  - position: {x: -39, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 957
+    validMask: 1
+  - position: {x: -38, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 958
+    validMask: 1
+  - position: {x: -36, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 959
+    validMask: 1
+  - position: {x: -40, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 960
+    validMask: 1
+  - position: {x: -39, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 961
+    validMask: 1
+  - position: {x: -38, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 962
+    validMask: 1
+  - position: {x: -40, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 963
+    validMask: 1
+  - position: {x: -39, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 964
+    validMask: 1
+  - position: {x: -38, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 965
+    validMask: 1
+  - position: {x: -40, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 966
+    validMask: 1
+  - position: {x: -39, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 967
+    validMask: 1
+  - position: {x: -38, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 968
+    validMask: 1
+  - position: {x: -40, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 969
+    validMask: 1
+  - position: {x: -39, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 970
+    validMask: 1
+  - position: {x: -38, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 971
+    validMask: 1
+  - position: {x: -37, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 972
+    validMask: 1
+  - position: {x: -36, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 973
+    validMask: 1
+  - position: {x: -37, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 974
+    validMask: 1
+  - position: {x: -36, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 975
+    validMask: 1
+  - position: {x: -37, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 976
+    validMask: 1
+  - position: {x: -36, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 977
+    validMask: 1
+  - position: {x: -37, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 978
+    validMask: 1
+  - position: {x: -36, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 979
+    validMask: 1
+  - position: {x: -40, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 980
+    validMask: 1
+  - position: {x: -39, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 981
+    validMask: 1
+  - position: {x: -38, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 982
+    validMask: 1
+  - position: {x: -40, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 983
+    validMask: 1
+  - position: {x: -39, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 984
+    validMask: 1
+  - position: {x: -38, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 985
+    validMask: 1
+  - position: {x: -40, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 986
+    validMask: 1
+  - position: {x: -39, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 987
+    validMask: 1
+  - position: {x: -38, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 988
+    validMask: 1
+  - position: {x: -39, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 989
+    validMask: 1
+  - position: {x: -38, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 990
+    validMask: 1
+  - position: {x: -37, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 991
+    validMask: 1
+  - position: {x: -37, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 992
+    validMask: 1
+  - position: {x: -36, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 993
+    validMask: 1
+  - position: {x: -36, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 994
+    validMask: 1
+  - position: {x: -37, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 995
+    validMask: 1
+  - position: {x: -37, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 996
+    validMask: 1
+  - position: {x: -36, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 997
+    validMask: 1
+  - position: {x: -37, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 998
+    validMask: 1
+  - position: {x: -36, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 999
+    validMask: 1
+  - position: {x: -37, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1000
+    validMask: 1
+  - position: {x: -36, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1001
+    validMask: 1
+  - position: {x: -35, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1002
+    validMask: 1
+  - position: {x: -34, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1003
+    validMask: 1
+  - position: {x: -35, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1004
+    validMask: 1
+  - position: {x: -34, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1005
+    validMask: 1
+  - position: {x: -35, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1006
+    validMask: 1
+  - position: {x: -34, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1007
+    validMask: 1
+  - position: {x: -35, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1008
+    validMask: 1
+  - position: {x: -34, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1009
+    validMask: 1
+  - position: {x: -33, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1010
+    validMask: 1
+  - position: {x: -33, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1011
+    validMask: 1
+  - position: {x: -33, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1012
+    validMask: 1
+  - position: {x: -33, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1013
+    validMask: 1
+  - position: {x: -34, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1014
+    validMask: 1
+  - position: {x: -34, y: 3, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1015
+    validMask: 1
+  - position: {x: -33, y: 3, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1016
+    validMask: 1
+  - position: {x: -34, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1017
+    validMask: 1
+  - position: {x: -33, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1018
+    validMask: 1
+  - position: {x: -34, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1019
+    validMask: 1
+  - position: {x: -33, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1020
+    validMask: 1
+  - position: {x: -33, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1021
+    validMask: 1
+  - position: {x: -35, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1022
+    validMask: 1
+  - position: {x: -34, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1023
+    validMask: 1
+  - position: {x: -35, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1024
+    validMask: 1
+  - position: {x: -34, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1025
+    validMask: 1
+  - position: {x: -35, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1026
+    validMask: 1
+  - position: {x: -34, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1027
+    validMask: 1
+  - position: {x: -35, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1028
+    validMask: 1
+  - position: {x: -34, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1029
+    validMask: 1
+  - position: {x: -33, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1030
+    validMask: 1
+  - position: {x: -33, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1031
+    validMask: 1
+  - position: {x: -33, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1032
+    validMask: 1
+  - position: {x: -33, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1033
+    validMask: 1
+  - position: {x: -35, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1034
+    validMask: 1
+  - position: {x: -35, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1035
+    validMask: 1
+  - position: {x: -34, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1036
+    validMask: 1
+  - position: {x: -35, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1037
+    validMask: 1
+  - position: {x: -35, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1038
+    validMask: 1
+  - position: {x: -34, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1039
+    validMask: 1
+  - position: {x: -35, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1040
+    validMask: 1
+  - position: {x: -34, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1041
+    validMask: 1
+  - position: {x: -35, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1042
+    validMask: 1
+  - position: {x: -34, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1043
+    validMask: 1
+  - position: {x: -33, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1044
+    validMask: 1
+  - position: {x: -33, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1045
+    validMask: 1
+  - position: {x: -33, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1046
+    validMask: 1
+  - position: {x: -33, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1047
+    validMask: 1
+  - position: {x: -40, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1048
+    validMask: 1
+  - position: {x: -39, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1049
+    validMask: 1
+  - position: {x: -38, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1050
+    validMask: 1
+  - position: {x: -40, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1051
+    validMask: 1
+  - position: {x: -39, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1052
+    validMask: 1
+  - position: {x: -38, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1053
+    validMask: 1
+  - position: {x: -40, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1054
+    validMask: 1
+  - position: {x: -39, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1055
+    validMask: 1
+  - position: {x: -38, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1056
+    validMask: 1
+  - position: {x: -40, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1057
+    validMask: 1
+  - position: {x: -39, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1058
+    validMask: 1
+  - position: {x: -38, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1059
+    validMask: 1
+  - position: {x: -37, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1060
+    validMask: 1
+  - position: {x: -37, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1061
+    validMask: 1
+  - position: {x: -36, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1062
+    validMask: 1
+  - position: {x: -36, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1063
+    validMask: 1
+  - position: {x: -37, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1064
+    validMask: 1
+  - position: {x: -36, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1065
+    validMask: 1
+  - position: {x: -37, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1066
+    validMask: 1
+  - position: {x: -36, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1067
+    validMask: 1
+  - position: {x: -37, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1068
+    validMask: 1
+  - position: {x: -36, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1069
+    validMask: 1
+  - position: {x: -40, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1070
+    validMask: 1
+  - position: {x: -39, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1071
+    validMask: 1
+  - position: {x: -38, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1072
+    validMask: 1
+  - position: {x: -40, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1073
+    validMask: 1
+  - position: {x: -39, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1074
+    validMask: 1
+  - position: {x: -38, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1075
+    validMask: 1
+  - position: {x: -40, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1076
+    validMask: 1
+  - position: {x: -39, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1077
+    validMask: 1
+  - position: {x: -38, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1078
+    validMask: 1
+  - position: {x: -40, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1079
+    validMask: 1
+  - position: {x: -39, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1080
+    validMask: 1
+  - position: {x: -38, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1081
+    validMask: 1
+  - position: {x: -37, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1082
+    validMask: 1
+  - position: {x: -36, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1083
+    validMask: 1
+  - position: {x: -37, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1084
+    validMask: 1
+  - position: {x: -36, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1085
+    validMask: 1
+  - position: {x: -37, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1086
+    validMask: 1
+  - position: {x: -36, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1087
+    validMask: 1
+  - position: {x: -37, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1088
+    validMask: 1
+  - position: {x: -36, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1089
+    validMask: 1
+  - position: {x: -35, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1090
+    validMask: 1
+  - position: {x: -35, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1091
+    validMask: 1
+  - position: {x: -34, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1092
+    validMask: 1
+  - position: {x: -35, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1093
+    validMask: 1
+  - position: {x: -34, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1094
+    validMask: 1
+  - position: {x: -35, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1095
+    validMask: 1
+  - position: {x: -34, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1096
+    validMask: 1
+  - position: {x: -35, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1097
+    validMask: 1
+  - position: {x: -34, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1098
+    validMask: 1
+  - position: {x: -33, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1099
+    validMask: 1
+  - position: {x: -33, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1100
+    validMask: 0
+  - position: {x: -33, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1101
+    validMask: 1
+  - position: {x: -33, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1102
+    validMask: 1
+  - position: {x: -35, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1103
+    validMask: 1
+  - position: {x: -34, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1104
+    validMask: 1
+  - position: {x: -35, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1105
+    validMask: 1
+  - position: {x: -34, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1106
+    validMask: 1
+  - position: {x: -35, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1107
+    validMask: 1
+  - position: {x: -34, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1108
+    validMask: 1
+  - position: {x: -35, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1109
+    validMask: 1
+  - position: {x: -34, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1110
+    validMask: 1
+  - position: {x: -33, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1111
+    validMask: 1
+  - position: {x: -33, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1112
+    validMask: 1
+  - position: {x: -33, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1113
+    validMask: 1
+  - position: {x: -33, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1114
+    validMask: 1
+  - position: {x: -48, y: -16, z: -24}
+    subdivisionLevel: 1
+    octAtlasOffset: 1115
+    validMask: 1
+  - position: {x: -40, y: -16, z: -24}
+    subdivisionLevel: 1
+    octAtlasOffset: 1116
+    validMask: 1
+  - position: {x: -48, y: -8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1117
+    validMask: 1
+  - position: {x: -44, y: -8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1118
+    validMask: 1
+  - position: {x: -48, y: -4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1119
+    validMask: 1
+  - position: {x: -44, y: -4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1120
+    validMask: 1
+  - position: {x: -40, y: -8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1121
+    validMask: 1
+  - position: {x: -40, y: -4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1122
+    validMask: 1
+  - position: {x: -36, y: -8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1123
+    validMask: 1
+  - position: {x: -36, y: -4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1124
+    validMask: 1
+  - position: {x: -32, y: -16, z: -24}
+    subdivisionLevel: 1
+    octAtlasOffset: 1125
+    validMask: 1
+  - position: {x: -32, y: -8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1126
+    validMask: 1
+  - position: {x: -32, y: -4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1127
+    validMask: 1
+  - position: {x: -48, y: 0, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1128
+    validMask: 1
+  - position: {x: -44, y: 0, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1129
+    validMask: 1
+  - position: {x: -48, y: 4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1130
+    validMask: 1
+  - position: {x: -44, y: 4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1131
+    validMask: 1
+  - position: {x: -40, y: 0, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1132
+    validMask: 1
+  - position: {x: -36, y: 0, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1133
+    validMask: 1
+  - position: {x: -40, y: 4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1134
+    validMask: 1
+  - position: {x: -36, y: 4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1135
+    validMask: 1
+  - position: {x: -32, y: 0, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1136
+    validMask: 1
+  - position: {x: -32, y: 0, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1137
+    validMask: 1
+  - position: {x: -32, y: 0, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1138
+    validMask: 1
+  - position: {x: -32, y: 0, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1139
+    validMask: 1
+  - position: {x: -32, y: 1, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 1140
+    validMask: 1
+  - position: {x: -32, y: 2, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 1141
+    validMask: 1
+  - position: {x: -32, y: 3, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 1142
+    validMask: 1
+  - position: {x: -32, y: 4, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 1143
+    validMask: 1
+  - position: {x: -32, y: 5, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 1144
+    validMask: 1
+  - position: {x: -32, y: 6, z: -32}
+    subdivisionLevel: 4
+    octAtlasOffset: 1145
+    validMask: 1
+  - position: {x: -32, y: 1, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1146
+    validMask: 1
+  - position: {x: -32, y: 2, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1147
+    validMask: 1
+  - position: {x: -32, y: 1, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1148
+    validMask: 1
+  - position: {x: -32, y: 2, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1149
+    validMask: 1
+  - position: {x: -32, y: 3, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1150
+    validMask: 1
+  - position: {x: -32, y: 4, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1151
+    validMask: 1
+  - position: {x: -32, y: 3, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1152
+    validMask: 1
+  - position: {x: -32, y: 4, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1153
+    validMask: 1
+  - position: {x: -32, y: 1, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1154
+    validMask: 1
+  - position: {x: -32, y: 2, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1155
+    validMask: 1
+  - position: {x: -32, y: 1, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1156
+    validMask: 1
+  - position: {x: -32, y: 2, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1157
+    validMask: 1
+  - position: {x: -32, y: 3, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1158
+    validMask: 1
+  - position: {x: -32, y: 4, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1159
+    validMask: 1
+  - position: {x: -32, y: 3, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1160
+    validMask: 1
+  - position: {x: -32, y: 4, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1161
+    validMask: 1
+  - position: {x: -32, y: 5, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1162
+    validMask: 1
+  - position: {x: -32, y: 6, z: -31}
+    subdivisionLevel: 4
+    octAtlasOffset: 1163
+    validMask: 1
+  - position: {x: -32, y: 5, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1164
+    validMask: 1
+  - position: {x: -32, y: 6, z: -30}
+    subdivisionLevel: 4
+    octAtlasOffset: 1165
+    validMask: 1
+  - position: {x: -32, y: 5, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1166
+    validMask: 1
+  - position: {x: -32, y: 6, z: -29}
+    subdivisionLevel: 4
+    octAtlasOffset: 1167
+    validMask: 1
+  - position: {x: -32, y: 5, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1168
+    validMask: 1
+  - position: {x: -32, y: 6, z: -28}
+    subdivisionLevel: 4
+    octAtlasOffset: 1169
+    validMask: 1
+  - position: {x: -32, y: 0, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1170
+    validMask: 1
+  - position: {x: -32, y: 4, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1171
+    validMask: 1
+  - position: {x: -40, y: -16, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1172
+    validMask: 1
+  - position: {x: -48, y: -8, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1173
+    validMask: 1
+  - position: {x: -40, y: -8, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1174
+    validMask: 1
+  - position: {x: -32, y: -8, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1175
+    validMask: 1
+  - position: {x: -40, y: 0, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1176
+    validMask: 1
+  - position: {x: -48, y: 8, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 1177
+    validMask: 1
+  - position: {x: -40, y: 8, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 1178
+    validMask: 1
+  - position: {x: -48, y: 8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1179
+    validMask: 1
+  - position: {x: -44, y: 8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1180
+    validMask: 1
+  - position: {x: -48, y: 8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1181
+    validMask: 1
+  - position: {x: -44, y: 8, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1182
+    validMask: 1
+  - position: {x: -40, y: 8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1183
+    validMask: 1
+  - position: {x: -40, y: 8, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 1184
+    validMask: 1
+  - position: {x: -36, y: 8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1185
+    validMask: 1
+  - position: {x: -36, y: 8, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 1186
+    validMask: 1
+  - position: {x: -38, y: 8, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 1187
+    validMask: 1
+  - position: {x: -40, y: 8, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 1188
+    validMask: 1
+  - position: {x: -38, y: 8, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 1189
+    validMask: 1
+  - position: {x: -36, y: 8, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 1190
+    validMask: 1
+  - position: {x: -34, y: 8, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 1191
+    validMask: 1
+  - position: {x: -34, y: 8, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 1192
+    validMask: 1
+  - position: {x: -40, y: 12, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1193
+    validMask: 1
+  - position: {x: -36, y: 12, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1194
+    validMask: 1
+  - position: {x: -40, y: 12, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1195
+    validMask: 1
+  - position: {x: -36, y: 12, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1196
+    validMask: 1
+  - position: {x: -32, y: 8, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 1197
+    validMask: 1
+  - position: {x: -32, y: 8, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1198
+    validMask: 1
+  - position: {x: -32, y: 8, z: -36}
+    subdivisionLevel: 3
+    octAtlasOffset: 1199
+    validMask: 1
+  - position: {x: -32, y: 8, z: -34}
+    subdivisionLevel: 3
+    octAtlasOffset: 1200
+    validMask: 1
+  - position: {x: -32, y: 12, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1201
+    validMask: 1
+  - position: {x: -32, y: 12, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1202
+    validMask: 1
+  - position: {x: -40, y: 16, z: -48}
+    subdivisionLevel: 1
+    octAtlasOffset: 1203
+    validMask: 1
+  - position: {x: -48, y: 16, z: -40}
+    subdivisionLevel: 1
+    octAtlasOffset: 1204
+    validMask: 1
+  - position: {x: -40, y: 16, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1205
+    validMask: 1
+  - position: {x: -36, y: 16, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1206
+    validMask: 1
+  - position: {x: -40, y: 16, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1207
+    validMask: 1
+  - position: {x: -36, y: 16, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1208
+    validMask: 1
+  - position: {x: -32, y: 16, z: -40}
+    subdivisionLevel: 2
+    octAtlasOffset: 1209
+    validMask: 1
+  - position: {x: -32, y: 16, z: -36}
+    subdivisionLevel: 2
+    octAtlasOffset: 1210
+    validMask: 1
+  - position: {x: -48, y: 8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1211
+    validMask: 1
+  - position: {x: -44, y: 8, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1212
+    validMask: 1
+  - position: {x: -48, y: 8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1213
+    validMask: 1
+  - position: {x: -44, y: 8, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1214
+    validMask: 1
+  - position: {x: -40, y: 8, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 1215
+    validMask: 1
+  - position: {x: -38, y: 8, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 1216
+    validMask: 1
+  - position: {x: -36, y: 8, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 1217
+    validMask: 1
+  - position: {x: -34, y: 8, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 1218
+    validMask: 1
+  - position: {x: -40, y: 12, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1219
+    validMask: 1
+  - position: {x: -36, y: 12, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1220
+    validMask: 1
+  - position: {x: -40, y: 8, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 1221
+    validMask: 1
+  - position: {x: -40, y: 8, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 1222
+    validMask: 1
+  - position: {x: -38, y: 8, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 1223
+    validMask: 1
+  - position: {x: -36, y: 8, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 1224
+    validMask: 1
+  - position: {x: -38, y: 8, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 1225
+    validMask: 1
+  - position: {x: -36, y: 8, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 1226
+    validMask: 1
+  - position: {x: -34, y: 8, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 1227
+    validMask: 1
+  - position: {x: -34, y: 8, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 1228
+    validMask: 1
+  - position: {x: -40, y: 12, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1229
+    validMask: 1
+  - position: {x: -36, y: 12, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1230
+    validMask: 1
+  - position: {x: -32, y: 8, z: -32}
+    subdivisionLevel: 3
+    octAtlasOffset: 1231
+    validMask: 1
+  - position: {x: -32, y: 12, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1232
+    validMask: 1
+  - position: {x: -32, y: 8, z: -30}
+    subdivisionLevel: 3
+    octAtlasOffset: 1233
+    validMask: 1
+  - position: {x: -32, y: 8, z: -28}
+    subdivisionLevel: 3
+    octAtlasOffset: 1234
+    validMask: 1
+  - position: {x: -32, y: 12, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1235
+    validMask: 1
+  - position: {x: -40, y: 16, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1236
+    validMask: 1
+  - position: {x: -36, y: 16, z: -32}
+    subdivisionLevel: 2
+    octAtlasOffset: 1237
+    validMask: 1
+  - position: {x: -40, y: 16, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1238
+    validMask: 1
+  - position: {x: -36, y: 16, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1239
+    validMask: 1
+  - position: {x: -48, y: 8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1240
+    validMask: 1
+  - position: {x: -44, y: 8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1241
+    validMask: 1
+  - position: {x: -40, y: 8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1242
+    validMask: 1
+  - position: {x: -36, y: 8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1243
+    validMask: 1
+  - position: {x: -40, y: 12, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1244
+    validMask: 1
+  - position: {x: -36, y: 12, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1245
+    validMask: 1
+  - position: {x: -32, y: 8, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1246
+    validMask: 1
+  - position: {x: -32, y: 12, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1247
+    validMask: 1
+  - position: {x: -48, y: 16, z: -24}
+    subdivisionLevel: 1
+    octAtlasOffset: 1248
+    validMask: 1
+  - position: {x: -40, y: 16, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1249
+    validMask: 1
+  - position: {x: -36, y: 16, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1250
+    validMask: 1
+  - position: {x: -32, y: 16, z: -28}
+    subdivisionLevel: 2
+    octAtlasOffset: 1251
+    validMask: 1
+  - position: {x: -32, y: 16, z: -24}
+    subdivisionLevel: 2
+    octAtlasOffset: 1252
+    validMask: 1
+  - position: {x: -48, y: 8, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1253
+    validMask: 1
+  - position: {x: -40, y: 8, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1254
+    validMask: 1
+  - position: {x: -32, y: 8, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1255
+    validMask: 1
+  - position: {x: -40, y: 16, z: -16}
+    subdivisionLevel: 1
+    octAtlasOffset: 1256
+    validMask: 1
+  m_EmbeddedProbeNeighbors:
+  - probeIndex: 9
+    n0: 42
+    n1: -1
+    n2: 20
+    n3: -1
+    n4: -1
+    n5: 8
+  - probeIndex: 10
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: -1
+  - probeIndex: 21
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 20
+  - probeIndex: 31
+    n0: 64
+    n1: -1
+    n2: -1
+    n3: 20
+    n4: -1
+    n5: 30
+  - probeIndex: 32
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: -1
+  - probeIndex: 43
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 42
+  - probeIndex: 54
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 53
+  - probeIndex: 65
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 64
+  - probeIndex: 76
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 75
+  - probeIndex: 87
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 86
+  - probeIndex: 98
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 97
+  - probeIndex: 109
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 108
+  - probeIndex: 120
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 119
+  - probeIndex: 131
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 130
+  - probeIndex: 142
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 141
+  - probeIndex: 153
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 152
+  - probeIndex: 164
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 163
+  - probeIndex: 175
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 174
+  - probeIndex: 186
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 185
+  - probeIndex: 197
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 196
+  - probeIndex: 208
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 207
+  - probeIndex: 219
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 218
+  - probeIndex: 230
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 229
+  - probeIndex: 241
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 240
+  - probeIndex: 252
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 251
+  - probeIndex: 263
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 262
+  - probeIndex: 274
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 273
+  - probeIndex: 285
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 284
+  - probeIndex: 296
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 295
+  - probeIndex: 307
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 306
+  - probeIndex: 318
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 317
+  - probeIndex: 329
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 328
+  - probeIndex: 339
+    n0: -1
+    n1: 306
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 338
+  - probeIndex: 340
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: -1
+  - probeIndex: 350
+    n0: -1
+    n1: 317
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 349
+  - probeIndex: 351
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: -1
+  - probeIndex: 361
+    n0: -1
+    n1: 328
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: 360
+  - probeIndex: 362
+    n0: -1
+    n1: -1
+    n2: -1
+    n3: -1
+    n4: -1
+    n5: -1
+  - probeIndex: 670
+    n0: 711
+    n1: 643
+    n2: 1192
+    n3: 589
+    n4: 923
+    n5: 664
+  - probeIndex: 676
+    n0: -1
+    n1: 669
+    n2: -1
+    n3: 599
+    n4: 925
+    n5: 673
+  - probeIndex: 852
+    n0: 857
+    n1: 850
+    n2: 932
+    n3: 759
+    n4: 862
+    n5: 489
+  - probeIndex: 855
+    n0: 859
+    n1: 853
+    n2: 958
+    n3: 752
+    n4: 864
+    n5: 843
+  - probeIndex: 935
+    n0: 944
+    n1: 933
+    n2: 1056
+    n3: 764
+    n4: 968
+    n5: 884
+  - probeIndex: 938
+    n0: 946
+    n1: 936
+    n2: 958
+    n3: 752
+    n4: 971
+    n5: 887
+  - probeIndex: 955
+    n0: 993
+    n1: 953
+    n2: 1056
+    n3: 764
+    n4: 988
+    n5: 894
+  - probeIndex: 1100
+    n0: -1
+    n1: 1093
+    n2: -1
+    n3: 1018
+    n4: 1112
+    n5: 683
+  m_AtlasA: {fileID: 2800000, guid: 784189e5241cc3045b21ce4e9b5fd939, type: 3}
+  m_AtlasB: {fileID: 2800000, guid: 4ff5aef0391434049ae101951cb1c8ab, type: 3}
+  m_AtlasWidth: 576
+  m_AtlasHeight: 448
+  m_SegmentSplit: 363
+  m_GlobalTilesPerRow: 72
+  m_LocalTilesPerRow: 36
+  m_LocalSegmentY: 48

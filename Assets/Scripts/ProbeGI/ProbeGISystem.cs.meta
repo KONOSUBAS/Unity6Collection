@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 1d4ba532fd3ce474a9157225d5a0bebd
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - m_BakingSet: {instanceID: 0}
+  - m_OctToSHShader: {fileID: 7200000, guid: 1849f2124cb61094782ce0c31fee0f34, type: 3}
+  - m_RelightingShader: {fileID: 7200000, guid: ada71c1bddc959e4ebf3b97c375b70ca, type: 3}
+  - m_SolidAngleWeightsAsset: {instanceID: 0}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
