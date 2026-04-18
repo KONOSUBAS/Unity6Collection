@@ -580,8 +580,8 @@ namespace GlobalWindSystem
             int gy = VolumeResolution.y / _windDiffusionNumThreads.y;
             int gz = VolumeResolution.z / _windDiffusionNumThreads.z;
 
-            // 战神 GDC 调度：Bind→Dispatch 逐轴交替，Y 填补 X 的 write stall，Z 填补 Y 的
-            // GPU timeline: X0→Y0→Z0→X1→Y1→Z1→...→XN→YN→ZN
+            // 3 个分量完全独立：各自操作不同纹理对，GPU 可交替调度填补 write stall
+            // 同一迭代内共用 source/target，全部 dispatch 完再统一 swap
             for (int i = 0; i < windDiffusionIteration; i++)
             {
                 var srcR = _betaIsTarget ? _windVolumeSInt32RAlpha : _windVolumeSInt32RBeta;
@@ -591,18 +591,22 @@ namespace GlobalWindSystem
                 var srcB = _betaIsTarget ? _windVolumeSInt32BAlpha : _windVolumeSInt32BBeta;
                 var dstB = _betaIsTarget ? _windVolumeSInt32BBeta  : _windVolumeSInt32BAlpha;
 
+                // X 分量：沿 X 轴扩散 vx
                 cmd.SetComputeTextureParam(csWindDiffusion, kernelX, "_WindTexturePrevX", srcR);
                 cmd.SetComputeTextureParam(csWindDiffusion, kernelX, "_WindTexturePrevPrevX", dstR);
                 cmd.DispatchCompute(csWindDiffusion, kernelX, gx, gy, gz);
 
+                // Y 分量：沿 Y 轴扩散 vy（填补 X 的 write stall）
                 cmd.SetComputeTextureParam(csWindDiffusion, kernelY, "_WindTexturePrevY", srcG);
                 cmd.SetComputeTextureParam(csWindDiffusion, kernelY, "_WindTexturePrevPrevY", dstG);
                 cmd.DispatchCompute(csWindDiffusion, kernelY, gx, gy, gz);
 
+                // Z 分量：沿 Z 轴扩散 vz（填补 Y 的 write stall）
                 cmd.SetComputeTextureParam(csWindDiffusion, kernelZ, "_WindTexturePrevZ", srcB);
                 cmd.SetComputeTextureParam(csWindDiffusion, kernelZ, "_WindTexturePrevPrevZ", dstB);
                 cmd.DispatchCompute(csWindDiffusion, kernelZ, gx, gy, gz);
 
+                // 3 个 dispatch 全部完成后统一 swap
                 _betaIsTarget = !_betaIsTarget;
             }
         }

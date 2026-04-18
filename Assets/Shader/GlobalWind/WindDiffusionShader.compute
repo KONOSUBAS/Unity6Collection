@@ -12,16 +12,19 @@ RWTexture3D<int> _WindTexturePrevPrevY;
 RWTexture3D<int> _WindTexturePrevPrevZ;
 
 uint3 _WindVolumeTextureSize;
-float _DiffusionAlpha; // 预计算好的 a = fixedDt * strength，C# 端传入
+float _DiffusionAlpha;
+
+// 每个 kernel 只处理自己的速度分量，沿自己的空间轴扩散
+// 3 个分量完全独立，各自操作不同纹理，GPU 可自由调度填补 stall
 
 [numthreads(8,4,8)]
 void DiffusionX (uint3 id : SV_DispatchThreadID)
 {
-    const uint3 offset = uint3(1, 0, 0);
+    const uint3 off = uint3(1, 0, 0);
 
     float prev  = (float)_WindTexturePrevX[id];
-    float left  = (id.x > 0)                            ? (float)_WindTexturePrevX[id - offset] : 0.0;
-    float right = (id.x < _WindVolumeTextureSize.x - 1u) ? (float)_WindTexturePrevX[id + offset] : 0.0;
+    float left  = (id.x > 0)                            ? (float)_WindTexturePrevX[id - off] : 0.0;
+    float right = (id.x < _WindVolumeTextureSize.x - 1u) ? (float)_WindTexturePrevX[id + off] : 0.0;
 
     _WindTexturePrevPrevX[id] = (int)round(prev + _DiffusionAlpha * (left + right - 2.0 * prev));
 }
@@ -29,11 +32,11 @@ void DiffusionX (uint3 id : SV_DispatchThreadID)
 [numthreads(8,4,8)]
 void DiffusionY (uint3 id : SV_DispatchThreadID)
 {
-    const uint3 offset = uint3(0, 1, 0);
+    const uint3 off = uint3(0, 1, 0);
 
     float prev  = (float)_WindTexturePrevY[id];
-    float left  = (id.y > 0)                            ? (float)_WindTexturePrevY[id - offset] : 0.0;
-    float right = (id.y < _WindVolumeTextureSize.y - 1u) ? (float)_WindTexturePrevY[id + offset] : 0.0;
+    float left  = (id.y > 0)                            ? (float)_WindTexturePrevY[id - off] : 0.0;
+    float right = (id.y < _WindVolumeTextureSize.y - 1u) ? (float)_WindTexturePrevY[id + off] : 0.0;
 
     _WindTexturePrevPrevY[id] = (int)round(prev + _DiffusionAlpha * (left + right - 2.0 * prev));
 }
@@ -41,11 +44,11 @@ void DiffusionY (uint3 id : SV_DispatchThreadID)
 [numthreads(8,4,8)]
 void DiffusionZ (uint3 id : SV_DispatchThreadID)
 {
-    const uint3 offset = uint3(0, 0, 1);
+    const uint3 off = uint3(0, 0, 1);
 
     float prev  = (float)_WindTexturePrevZ[id];
-    float left  = (id.z > 0)                            ? (float)_WindTexturePrevZ[id - offset] : 0.0;
-    float right = (id.z < _WindVolumeTextureSize.z - 1u) ? (float)_WindTexturePrevZ[id + offset] : 0.0;
+    float left  = (id.z > 0)                            ? (float)_WindTexturePrevZ[id - off] : 0.0;
+    float right = (id.z < _WindVolumeTextureSize.z - 1u) ? (float)_WindTexturePrevZ[id + off] : 0.0;
 
     _WindTexturePrevPrevZ[id] = (int)round(prev + _DiffusionAlpha * (left + right - 2.0 * prev));
 }
