@@ -1,0 +1,332 @@
+#version 460
+#extension GL_EXT_spirv_intrinsics : require
+
+struct _19
+{
+    mat4 _m0;
+    vec4 _m1;
+    vec4 _m2;
+    mat4 _m3;
+    vec4 _m4;
+    vec4 _m5;
+    vec4 _m6;
+    vec4 _m7;
+    vec4 _m8;
+    vec4 _m9;
+};
+
+vec3 _126;
+vec4 _128;
+
+layout(set = 0, binding = 13, std140) uniform _16_17
+{
+    layout(row_major) mat4 _m0;
+    layout(row_major) mat4 _m1;
+    layout(row_major) mat4 _m2;
+    layout(row_major) mat4 _m3;
+    layout(row_major) mat4 _m4;
+    layout(row_major) mat4 _m5;
+    layout(row_major) mat4 _m6;
+    layout(row_major) mat4 _m7;
+    layout(row_major) mat4 _m8;
+    layout(row_major) mat4 _m9;
+    layout(row_major) mat4 _m10;
+    vec4 _m11;
+    layout(row_major) mat4 _m12;
+    layout(row_major) mat4 _m13;
+    layout(row_major) mat4 _m14;
+    layout(row_major) mat4 _m15;
+    layout(row_major) mat4 _m16;
+    layout(row_major) mat4 _m17;
+    layout(row_major) mat4 _m18;
+    layout(row_major) mat4 _m19;
+    layout(row_major) mat4 _m20;
+    vec4 _m21;
+    vec4 _m22;
+    vec4 _m23;
+    vec4 _m24;
+    vec4 _m25;
+    vec4 _m26;
+    vec4 _m27;
+    vec4 _m28[6];
+    vec4 _m29[6];
+    vec4 _m30;
+    vec4 _m31;
+    vec4 _m32;
+    vec4 _m33;
+    vec4 _m34;
+    vec4 _m35;
+    vec4 _m36;
+    vec4 _m37;
+    float _m38;
+    float _m39;
+    float _m40;
+    uint _m41;
+    vec4 _m42;
+    ivec4 _m43;
+    vec4 _m44;
+    vec4 _m45;
+    vec4 _m46;
+    vec4 _m47;
+    vec4 _m48;
+    vec4 _m49;
+    vec4 _m50;
+    vec4 _m51;
+    vec4 _m52;
+    vec4 _m53;
+    vec4 _m54[4];
+    vec4 _m55[4];
+    vec4 _m56[4];
+    vec4 _m57[4];
+    vec4 _m58;
+    vec4 _m59;
+    vec4 _m60[4];
+    vec4 _m61[4];
+    vec4 _m62[4];
+    vec4 _m63;
+    vec4 _m64;
+    vec4 _m65;
+    vec4 _m66;
+    vec4 _m67;
+    vec4 _m68;
+    vec4 _m69;
+    vec4 _m70;
+    vec4 _m71;
+    vec4 _m72;
+    vec4 _m73;
+    vec4 _m74;
+    vec4 _m75;
+    vec4 _m76;
+    vec4 _m77;
+    vec4 _m78;
+    vec4 _m79;
+    vec4 _m80;
+    vec4 _m81;
+    vec4 _m82;
+    vec4 _m83;
+    vec4 _m84;
+    vec4 _m85;
+    vec4 _m86;
+    vec4 _m87;
+    vec4 _m88;
+    vec4 _m89;
+    vec4 _m90;
+    vec4 _m91;
+    vec4 _m92;
+    vec4 _m93;
+    vec4 _m94;
+    vec4 _m95;
+    vec4 _m96;
+    vec4 _m97;
+    vec4 _m98;
+    vec4 _m99;
+    vec4 _m100;
+    vec4 _m101;
+    vec4 _m102;
+    vec4 _m103;
+    vec4 _m104;
+    vec4 _m105;
+    vec4 _m106;
+    vec4 _m107;
+    vec4 _m108;
+    vec4 _m109;
+    vec4 _m110;
+    vec4 _m111;
+    vec4 _m112;
+    vec4 _m113;
+    vec4 _m114;
+    vec4 _m115;
+    vec4 _m116;
+    vec4 _m117[2];
+    vec4 _m118[2];
+    float _m119;
+    float _m120;
+    float _m121;
+    float _m122;
+    vec4 _m123;
+    vec4 _m124;
+    vec4 _m125;
+    vec4 _m126;
+    vec4 _m127;
+    vec4 _m128;
+    vec4 _m129;
+    vec4 _m130;
+    vec4 _m131;
+    vec4 _m132;
+    vec4 _m133;
+    vec4 _m134;
+    vec4 _m135;
+    vec4 _m136;
+    vec4 _m137;
+    vec4 _m138;
+    vec4 _m139;
+    vec4 _m140;
+    vec4 _m141;
+    vec4 _m142;
+    vec4 _m143;
+    vec4 _m144;
+    vec4 _m145;
+    vec4 _m146;
+    vec4 _m147;
+    vec4 _m148;
+    vec4 _m149;
+    vec4 _m150;
+    vec4 _m151;
+    vec4 _m152;
+    layout(row_major) mat4 _m153;
+    vec4 _m154;
+    vec4 _m155;
+    vec4 _m156[32];
+} _17;
+
+layout(set = 2, binding = 0, std140) uniform _18_20
+{
+    layout(row_major) _19 _m0[256];
+} _20;
+
+layout(set = 1, binding = 0, std140) uniform _27_28
+{
+    float _m0;
+    float _m1;
+    float _m2;
+    float _m3;
+    float _m4;
+    float _m5;
+    float _m6;
+    float _m7;
+    float _m8;
+    float _m9;
+    float _m10;
+    float _m11;
+    float _m12;
+    float _m13;
+    float _m14;
+    float _m15;
+    float _m16;
+    float _m17;
+    float _m18;
+    float _m19;
+    float _m20;
+    float _m21;
+    float _m22;
+    float _m23;
+    float _m24;
+    float _m25;
+    float _m26;
+    float _m27;
+    float _m28;
+    float _m29;
+    float _m30;
+    float _m31;
+    vec4 _m32;
+    vec4 _m33;
+    vec4 _m34;
+    vec4 _m35;
+    float _m36;
+    float _m37;
+    float _m38;
+    float _m39;
+    float _m40;
+    float _m41;
+    float _m42;
+    float _m43;
+    float _m44;
+    float _m45;
+    float _m46;
+    float _m47;
+    float _m48;
+    float _m49;
+    float _m50;
+    float _m51;
+    float _m52;
+    float _m53;
+    float _m54;
+    float _m55;
+} _28;
+
+layout(set = 0, binding = 27, std140) uniform _29_30
+{
+    vec4 _m0;
+    vec4 _m1;
+    vec4 _m2;
+    vec4 _m3;
+    vec4 _m4;
+    uvec4 _m5;
+    vec4 _m6[2048];
+} _30;
+
+layout(set = 1, binding = 4) uniform texture2D _23;
+layout(set = 1, binding = 2) uniform sampler _24;
+layout(set = 1, binding = 3) uniform texture2D _25;
+layout(set = 1, binding = 1) uniform sampler _26;
+
+layout(location = 0) in vec2 _3;
+layout(location = 1) in vec3 _4;
+layout(location = 2) in vec4 _5;
+layout(location = 3) in vec4 _6;
+layout(location = 4) in vec3 _7;
+layout(location = 5) in vec3 _8;
+layout(location = 6) flat in uint _9;
+layout(location = 0) out vec4 _11;
+layout(location = 2) out vec4 _12;
+layout(location = 3) out vec4 _13;
+layout(location = 4) out vec4 _14;
+layout(location = 1) out vec4 _15;
+
+spirv_instruction(set = "GLSL.std.450", id = 80) float spvNMax(float, float);
+spirv_instruction(set = "GLSL.std.450", id = 80) vec2 spvNMax(vec2, vec2);
+spirv_instruction(set = "GLSL.std.450", id = 80) vec3 spvNMax(vec3, vec3);
+spirv_instruction(set = "GLSL.std.450", id = 80) vec4 spvNMax(vec4, vec4);
+
+void main()
+{
+    float _140 = (_5.w > 0.0) ? 1.0 : (-1.0);
+    vec3 _145 = vec4(_5.xyz, _140).xyz;
+    vec4 _158 = texture(sampler2D(_23, _24), _3, _17._m38);
+    vec3 _171 = mix(clamp((_158.xyz * _28._m33.xyz) * _28._m24, vec3(0.0), vec3(1.0)), _28._m33.xyz, vec3(_28._m23));
+    vec4 _175 = texture(sampler2D(_25, _26), _3, _17._m38);
+    float _176 = _175.x;
+    vec4 _178 = vec4(_176, _175.y, 0.0, 1.0);
+    _178.w = _176;
+    vec2 _184 = (_178.wy * 2.0) - vec2(1.0);
+    vec3 _185 = vec3(_184.x, _184.y, _126.z);
+    vec2 _186 = _184.xy;
+    _185.z = spvNMax(1.000000016862383526387164645044e-16, sqrt(1.0 - clamp(dot(_186, _186), 0.0, 1.0)));
+    float _199 = mix(1.0, float((gl_FrontFacing ? true : false) ? 1 : (-1)), _28._m6);
+    vec2 _201 = (_185.xy * _28._m4).xy * _199;
+    vec3 _244 = mat3(_145 * 1.0, (cross(_4, _145) * _140) * 1.0, _4 * 1.0) * vec3(_201.x, _201.y, _185.z);
+    vec3 _249 = (_244 * inversesqrt(spvNMax(1.1754943508222875079687365372222e-38, dot(_244, _244)))) * _199;
+    vec2 _288 = (_7.xy / vec2(spvNMax(_7.z, 9.9999999392252902907785028219223e-09))) - (_8.xy / vec2(spvNMax(_8.z, 9.9999999392252902907785028219223e-09)));
+    _288.y = -_288.y;
+    vec2 _301 = ((sqrt(sqrt(abs(_288 * 0.5))) * vec2(ivec2(sign(_288)))) * 0.5) + vec2(0.5);
+    uint _307 = uint(roundEven(_28._m16 * 31.0));
+    uint _322 = uint(roundEven(_28._m19 * 31.0));
+    vec4 _332;
+    _332.w = float(_322 & 3u) * 0.3333333432674407958984375;
+    vec3 _344 = normalize(_249);
+    vec2 _349 = _344.xz / vec2(dot(vec3(1.0), abs(_344)));
+    vec3 _363;
+    if (_344.y <= 0.0)
+    {
+        vec2 _361 = (vec2(1.0) - abs(_349.yx)) * mix(vec2(-1.0), vec2(1.0), greaterThanEqual(_349.xy, vec2(0.0)));
+        _363 = vec3(_361.x, _344.y, _361.y);
+    }
+    else
+    {
+        _363 = vec3(_349.x, _344.y, _349.y);
+    }
+    vec2 _366 = (_363.xz * 0.5) + vec2(0.5);
+    vec4 _367 = vec4(_366.x, _366.y, _332.z, _332.w);
+    _367.z = mix(_28._m11, _28._m12, _175.z);
+    vec4 _369 = vec4(_171.x, _171.y, _171.z, vec4(0.0).w);
+    _369.w = clamp(mix(1.0, _6.x, _28._m8), 0.0, 1.0);
+    vec4 _371 = vec4(_301.x, _301.y, vec4(0.0).z, vec4(0.0).w);
+    _371.z = 1.0;
+    _371.w = 0.0;
+    _11 = vec4(0.0, 0.0, 0.0, 0.5);
+    _12 = vec4(float((uint(roundEven((((2.0 * _28._m10) * clamp(1.0 - _175.w, 0.0, 1.0)) * ((_28._m18 > 0.0) ? smoothstep(60.0, 50.0, length(_17._m11.xyz - vec3(_20._m0[_9]._m0[0].w, _20._m0[_9]._m0[1].w, _20._m0[_9]._m0[2].w))) : 1.0)) * 127.0)) << 3u) | ((_307 >> 2u) & 7u)) * 0.000977517105638980865478515625, float((uint(roundEven((mix(1.0, _6.x, _28._m9) * clamp(1.0 - (pow((dot(_249, _30._m0.xyz) * 0.5) + 0.5, _28._m21) * _28._m20), 0.0, 1.0)) * 127.0)) << 3u) | uint(roundEven(_28._m25 * 7.0))) * 0.000977517105638980865478515625, float((uint(roundEven(clamp(dot(mix(_249, _4, vec3(_28._m22)), -_30._m0.xyz), 0.0, 1.0) * 127.0)) << 3u) | ((_322 >> 2u) & 7u)) * 0.000977517105638980865478515625, float(_307 & 3u) * 0.3333333432674407958984375);
+    _13 = _367;
+    _14 = _369;
+    _15 = _371;
+}
+

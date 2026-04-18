@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<<< HEAD:Assets/Main/GPUParticle/Texture.meta
 guid: 0d1386729da8bc547a1dd63efdc93a01
+========
+guid: eda1e2b3d6595ed43b120dd269f7c3a7
+>>>>>>>> 58596e9afe59fcb0db8721afd9fddbebf65192c7:Packages/com.unity.render-pipelines.core@7e63c2374bcc/Samples~/Common/Scripts/Editor.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
