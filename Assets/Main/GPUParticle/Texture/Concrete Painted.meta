@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Main/GPUParticle/Texture/Concrete Painted.meta
-guid: 0ef070481d55a8d4aa30da7c0d0109f5
-========
 guid: d2b6d2a66db8e07418eae9d75a2ebb55
->>>>>>>> 58596e9afe59fcb0db8721afd9fddbebf65192c7:Packages/com.unity.render-pipelines.core@7e63c2374bcc/Editor-PrivateShared/AssetCallbacks.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}

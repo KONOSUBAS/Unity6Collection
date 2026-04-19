@@ -1,0 +1,249 @@
+#pragma kernel CSBlindProbeEmitPoints
+#pragma kernel CSBuildProbeDrawArgs
+
+struct ProbePoint
+{
+    float3 positionWS;
+    float upDot;
+    float3 normalWS;
+    float rainDepthDeltaWS;
+};
+
+Texture2D<float> _CameraDepthTexture;
+Texture2D<float4> _CameraNormalsTexture;
+Texture2D<float> _RainDirDepthTex;
+
+RWStructuredBuffer<ProbePoint> gRainSplashProbePoints;
+RWStructuredBuffer<uint> _RainSplashProbePointCounter;
+RWStructuredBuffer<uint> _RainSplashProbeDrawArgs;
+
+float4 _ZBufferParams;
+float4 _CameraPositionWS;
+float4 _RainDirDepthParams;
+float4x4 _InvViewProj;
+float4x4 _RainDirVP;
+float4x4 _RainDirViewMatrix;
+
+int2 _ScreenSize;
+int2 _ProbeResolution;
+int _ProbeStride;
+int _FrameIndex;
+int _FlipY;
+int _MaxProbePoints;
+int _HasNormalsTexture;
+int _NormalEncodingMode;
+int _MeshIndexCount;
+int _MeshIndexStart;
+int _MeshBaseVertex;
+
+float _MinUpDot;
+float _MaxProbeDistance;
+float _RainDirDepthTolerance;
+
+float3 UnpackNormalOctQuadEncode(float2 f)
+{
+    float3 n = float3(f.x, f.y, 1.0 - abs(f.x) - abs(f.y));
+    float t = saturate(-n.z);
+    n.xy += (n.xy >= 0.0) ? float2(-t, -t) : float2(t, t);
+    return normalize(n);
+}
+
+float Hash21(float2 p)
+{
+    float3 p3 = frac(float3(p.xyx) * 0.1031);
+    p3 += dot(p3, p3.yzx + 33.33);
+    return frac((p3.x + p3.y) * p3.z);
+}
+
+float LinearEyeDepthFromRaw(float rawDepth, float4 zBufferParams)
+{
+    return 1.0 / (zBufferParams.z * rawDepth + zBufferParams.w);
+}
+
+float2 PixelToUv(uint2 pixel)
+{
+    float2 uv = (float2(pixel) + 0.5) / float2(_ScreenSize);
+    if (_FlipY > 0)
+    {
+        uv.y = 1.0 - uv.y;
+    }
+    return uv;
+}
+
+float3 ReconstructWorld(uint2 pixel, out bool valid)
+{
+    uint2 clampedPixel = min(pixel, uint2(max(_ScreenSize.x - 1, 0), max(_ScreenSize.y - 1, 0)));
+    float rawDepth = _CameraDepthTexture.Load(int3(clampedPixel, 0));
+    float eyeDepth = LinearEyeDepthFromRaw(rawDepth, _ZBufferParams);
+
+    valid = isfinite(eyeDepth) && eyeDepth > 0.01 && eyeDepth < (_MaxProbeDistance * 1.2);
+    if (!valid)
+    {
+        return 0.0.xxx;
+    }
+
+    float2 uv = PixelToUv(clampedPixel);
+    float4 clip = float4(uv * 2.0 - 1.0, rawDepth, 1.0);
+    float4 world = mul(_InvViewProj, clip);
+    float invW = rcp(max(abs(world.w), 1e-6));
+    return world.xyz * invW;
+}
+
+float3 EstimateNormalWS(uint2 pixel, float3 centerWS)
+{
+    bool validR, validU;
+    float3 rightWS = ReconstructWorld(pixel + uint2(1, 0), validR);
+    float3 upWS = ReconstructWorld(pixel + uint2(0, 1), validU);
+
+    if (!validR || !validU)
+    {
+        return float3(0, 1, 0);
+    }
+
+    float3 n = normalize(cross(rightWS - centerWS, upWS - centerWS));
+    if (!isfinite(n.x) || !isfinite(n.y) || !isfinite(n.z))
+    {
+        return float3(0, 1, 0);
+    }
+
+    if (n.y < 0.0)
+    {
+        n = -n;
+    }
+
+    return n;
+}
+
+float3 DecodeNormalWS(float4 rawNormal)
+{
+    if (_NormalEncodingMode == 2)
+    {
+        return normalize(rawNormal.xyz * 2.0 - 1.0);
+    }
+
+    float2 oct = rawNormal.xy * 2.0 - 1.0;
+    return UnpackNormalOctQuadEncode(oct);
+}
+
+float3 GetSurfaceNormalWS(uint2 pixel, float3 centerWS)
+{
+    if (_HasNormalsTexture > 0)
+    {
+        float4 packed = _CameraNormalsTexture.Load(int3(pixel, 0));
+        float3 n = DecodeNormalWS(packed);
+        if (isfinite(n.x) && isfinite(n.y) && isfinite(n.z))
+        {
+            if (n.y < 0.0)
+                n = -n;
+            return n;
+        }
+    }
+
+    return EstimateNormalWS(pixel, centerWS);
+}
+
+bool PassesRainDirOcclusion(float3 positionWS, out float rainDepthDeltaWS)
+{
+    rainDepthDeltaWS = 0.0;
+
+    float4 occClip = mul(_RainDirVP, float4(positionWS, 1.0));
+    float invW = rcp(max(abs(occClip.w), 1e-6));
+    float2 occUv = occClip.xy * invW * 0.5 + 0.5;
+    if (any(occUv < 0.0.xx) || any(occUv > 1.0.xx))
+    {
+        return false;
+    }
+
+    uint width, height;
+    _RainDirDepthTex.GetDimensions(width, height);
+    if (width == 0 || height == 0)
+    {
+        return false;
+    }
+
+    uint2 pixel = uint2(min(occUv * float2(width, height), float2(width - 1, height - 1)));
+    float sceneDepthN = _RainDirDepthTex.Load(int3(pixel, 0));
+    if (sceneDepthN >= 0.9999)
+    {
+        return false;
+    }
+
+    float farDistance = max(_RainDirDepthParams.x, 1e-5);
+    float pointDepthWS = -mul(_RainDirViewMatrix, float4(positionWS, 1.0)).z;
+    float firstHitDepthWS = sceneDepthN * farDistance - _RainDirDepthParams.y;
+    rainDepthDeltaWS = pointDepthWS - firstHitDepthWS;
+
+    // If the sampled point is deeper than the first rain-direction hit, it is occluded.
+    return rainDepthDeltaWS <= _RainDirDepthTolerance;
+}
+
+[numthreads(8, 8, 1)]
+void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
+{
+    uint2 probeId = dispatchThreadId.xy;
+    if (probeId.x >= _ProbeResolution.x || probeId.y >= _ProbeResolution.y)
+    {
+        return;
+    }
+
+    float jitterX = Hash21(float2(probeId) + float(_FrameIndex) * 0.17);
+    float jitterY = Hash21(float2(probeId.yx) + float(_FrameIndex) * 0.31);
+    uint2 jitter = uint2((uint)(jitterX * _ProbeStride), (uint)(jitterY * _ProbeStride));
+
+    uint2 pixel = probeId * (uint)_ProbeStride + jitter;
+    if (pixel.x >= _ScreenSize.x || pixel.y >= _ScreenSize.y)
+    {
+        return;
+    }
+
+    bool validPosition;
+    float3 positionWS = ReconstructWorld(pixel, validPosition);
+    if (!validPosition)
+    {
+        return;
+    }
+
+    float distanceToCamera = distance(positionWS, _CameraPositionWS.xyz);
+    if (distanceToCamera > _MaxProbeDistance)
+    {
+        return;
+    }
+
+    float rainDepthDeltaWS;
+    if (!PassesRainDirOcclusion(positionWS, rainDepthDeltaWS))
+    {
+        return;
+    }
+
+    float3 normalWS = GetSurfaceNormalWS(pixel, positionWS);
+    float upDot = dot(normalWS, float3(0.0, 1.0, 0.0));
+    if (upDot < _MinUpDot)
+    {
+        return;
+    }
+
+    uint writeIndex;
+    InterlockedAdd(_RainSplashProbePointCounter[0], 1, writeIndex);
+    if (writeIndex >= (uint)_MaxProbePoints)
+    {
+        return;
+    }
+
+    ProbePoint probePoint;
+    probePoint.positionWS = positionWS;
+    probePoint.upDot = upDot;
+    probePoint.normalWS = normalWS;
+    probePoint.rainDepthDeltaWS = rainDepthDeltaWS;
+    gRainSplashProbePoints[writeIndex] = probePoint;
+}
+
+[numthreads(1, 1, 1)]
+void CSBuildProbeDrawArgs(uint3 dispatchThreadId : SV_DispatchThreadID)
+{
+    uint instanceCount = min(_RainSplashProbePointCounter[0], (uint)_MaxProbePoints);
+    _RainSplashProbeDrawArgs[0] = (uint)_MeshIndexCount;
+    _RainSplashProbeDrawArgs[1] = instanceCount;
+    _RainSplashProbeDrawArgs[2] = (uint)_MeshIndexStart;
+    _RainSplashProbeDrawArgs[3] = (uint)_MeshBaseVertex;
+    _RainSplashProbeDrawArgs[4] = 0u;
+}

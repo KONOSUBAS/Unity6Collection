@@ -22,10 +22,8 @@ Shader "Hidden/ProbeGI/CaptureGBuffer"
             #pragma multi_compile_instancing
             #pragma multi_compile _ _PROBE_CAPTURE_NORMAL _PROBE_CAPTURE_DEPTH
 
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/SpaceTransforms.hlsl"
-
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+            
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
             CBUFFER_END
@@ -111,9 +109,7 @@ Shader "Hidden/ProbeGI/CaptureGBuffer"
             #pragma multi_compile_instancing
             #pragma multi_compile _ _PROBE_CAPTURE_NORMAL _PROBE_CAPTURE_DEPTH
 
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/SpaceTransforms.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;
@@ -205,9 +201,7 @@ Shader "Hidden/ProbeGI/CaptureGBuffer"
             #pragma multi_compile_instancing
             #pragma multi_compile _ _PROBE_CAPTURE_NORMAL _PROBE_CAPTURE_DEPTH
 
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Common.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/Packing.hlsl"
-            #include "Packages/com.unity.render-pipelines.core/ShaderLibrary/SpaceTransforms.hlsl"
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
                 float4 _MainTex_ST;

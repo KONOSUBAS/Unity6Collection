@@ -1,9 +1,5 @@
 fileFormatVersion: 2
-<<<<<<<< HEAD:Assets/Scripts/GPUParticle/Shaders.meta
-guid: 95e188312f89cb14cb808895a7f4f426
-========
 guid: 86304ecf756376e4b8ecb6f9d6111b89
->>>>>>>> 58596e9afe59fcb0db8721afd9fddbebf65192c7:Packages/com.unity.render-pipelines.core@7e63c2374bcc/Runtime/PostProcessing/Shaders.meta
 folderAsset: yes
 DefaultImporter:
   externalObjects: {}
