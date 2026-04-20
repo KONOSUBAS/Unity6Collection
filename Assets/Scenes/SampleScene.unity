@@ -147,7 +147,7 @@ Transform:
   m_GameObject: {fileID: 23000056}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.66, y: 0.42, z: -1.07}
+  m_LocalPosition: {x: -4.55, y: 0.42, z: -1.18}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -361,13 +361,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 32216894}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.16808109, y: -0.013313622, z: 0.0022220912, w: 0.98568076}
-  m_LocalPosition: {x: -36.51249, y: 5.4324474, z: -42.622753}
+  m_LocalRotation: {x: 0.9331773, y: -0, z: -0, w: 0.35941657}
+  m_LocalPosition: {x: -35.59, y: 14.31, z: -32.98}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 137.871, y: 0, z: 0}
 --- !u!1 &51998867
 GameObject:
   m_ObjectHideFlags: 0
@@ -1755,18 +1755,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GPUScreenSpaceParticles.RainSplashGpuDrivenSystem
   rainSplashCompute: {fileID: 7200000, guid: 085a60a0aebf63a4cb40679389684b2f, type: 3}
   verboseDiagnostics: 1
+  forceEmitAll: 0
+  flipYOverride: -1
   probeStride: 4
   maxProbePoints: 8192
   minUpDot: 0.6
   maxProbeDistance: 35
   rainDirDepthTolerance: 0.05
+  distanceDensityCompensation: 0.85
+  distanceDensityRefDist: 25
   probeEffectMesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
   probeEffectMaterial: {fileID: 2100000, guid: 14de9901a73e5464298fe1507b56ac2b, type: 2}
   probeEffectScale: {x: 0.1, y: 0.1, z: 0.1}
   probeEffectNormalOffset: 0.005
   enableDebugProbeVisualization: 1
   debugProbeShader: {fileID: 4800000, guid: 1e4fa43988033454fb12f5a4ef2da386, type: 3}
-  debugProbeColor: {r: 1, g: 0.1490565, b: 0.8957177, a: 0.9}
+  debugProbeColor: {r: 1, g: 1, b: 1, a: 0.9}
   debugProbeScale: {x: 1, y: 1, z: 1}
   debugProbeNormalOffset: 0.01
 --- !u!114 &1685147726

@@ -35,10 +35,13 @@ int _NormalEncodingMode;
 int _MeshIndexCount;
 int _MeshIndexStart;
 int _MeshBaseVertex;
+int _ForceEmitAll;
 
 float _MinUpDot;
 float _MaxProbeDistance;
 float _RainDirDepthTolerance;
+float _DistanceDensityCompensation;
+float _DistanceDensityRefDist;
 
 float3 UnpackNormalOctQuadEncode(float2 f)
 {
@@ -46,6 +49,16 @@ float3 UnpackNormalOctQuadEncode(float2 f)
     float t = saturate(-n.z);
     n.xy += (n.xy >= 0.0) ? float2(-t, -t) : float2(t, t);
     return normalize(n);
+}
+
+// Matches URP's Unpack888ToFloat2 (see Packing.hlsl).
+float2 Unpack888ToFloat2(float3 x)
+{
+    uint3 i = (uint3)(x * 255.0);
+    uint hi = i.z >> 4;
+    uint lo = i.z & 15u;
+    uint2 cb = uint2((i.x << 4) | hi, (i.y << 4) | lo);
+    return cb / 4095.0;
 }
 
 float Hash21(float2 p)
@@ -116,13 +129,24 @@ float3 EstimateNormalWS(uint2 pixel, float3 centerWS)
 
 float3 DecodeNormalWS(float4 rawNormal)
 {
+    // Mode 0: raw direction already in [-1,+1] (URP cameraNormalsTexture SNorm, or
+    //         GBuffer2 when _GBUFFER_NORMALS_OCT is disabled).
+    // Mode 1: URP GBuffer2 with _GBUFFER_NORMALS_OCT enabled.
+    //         Stored as PackFloat2To888(saturate(octNormalWS*0.5+0.5)) in RGB (UNorm).
+    // Mode 2: legacy (normalWS*0.5+0.5) in RGB.
+    if (_NormalEncodingMode == 1)
+    {
+        float2 remappedOct = Unpack888ToFloat2(saturate(rawNormal.xyz));
+        float2 oct = remappedOct * 2.0 - 1.0;
+        return UnpackNormalOctQuadEncode(oct);
+    }
+
     if (_NormalEncodingMode == 2)
     {
         return normalize(rawNormal.xyz * 2.0 - 1.0);
     }
 
-    float2 oct = rawNormal.xy * 2.0 - 1.0;
-    return UnpackNormalOctQuadEncode(oct);
+    return normalize(rawNormal.xyz);
 }
 
 float3 GetSurfaceNormalWS(uint2 pixel, float3 centerWS)
@@ -133,8 +157,6 @@ float3 GetSurfaceNormalWS(uint2 pixel, float3 centerWS)
         float3 n = DecodeNormalWS(packed);
         if (isfinite(n.x) && isfinite(n.y) && isfinite(n.z))
         {
-            if (n.y < 0.0)
-                n = -n;
             return n;
         }
     }
@@ -204,20 +226,34 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
     }
 
     float distanceToCamera = distance(positionWS, _CameraPositionWS.xyz);
-    if (distanceToCamera > _MaxProbeDistance)
+    if (distanceToCamera > _MaxProbeDistance && _ForceEmitAll == 0)
     {
         return;
     }
 
+    // Flatten world-space density: screen-uniform samples cover world area ~ d^2 per pixel,
+    // so reject each candidate stochastically by (d / dRef)^2 when compensation is enabled.
+    if (_DistanceDensityCompensation > 0.0 && _ForceEmitAll == 0)
+    {
+        float refDist = max(_DistanceDensityRefDist, 1e-3);
+        float distNorm = saturate(distanceToCamera / refDist);
+        float keepProb = lerp(1.0, distNorm * distNorm, _DistanceDensityCompensation);
+        float rng = Hash21(float2(probeId) * 1.61 + float(_FrameIndex) * 0.53);
+        if (rng > keepProb)
+        {
+            return;
+        }
+    }
+
     float rainDepthDeltaWS;
-    if (!PassesRainDirOcclusion(positionWS, rainDepthDeltaWS))
+    if (!PassesRainDirOcclusion(positionWS, rainDepthDeltaWS) && _ForceEmitAll == 0)
     {
         return;
     }
 
     float3 normalWS = GetSurfaceNormalWS(pixel, positionWS);
     float upDot = dot(normalWS, float3(0.0, 1.0, 0.0));
-    if (upDot < _MinUpDot)
+    if (upDot < _MinUpDot && _ForceEmitAll == 0)
     {
         return;
     }

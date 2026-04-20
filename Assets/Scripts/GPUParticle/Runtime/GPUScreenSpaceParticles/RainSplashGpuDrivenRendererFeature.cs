@@ -43,7 +43,9 @@ namespace GPUScreenSpaceParticles
                     passData.normalsTexture = resourceData.cameraNormalsTexture;
                     passData.activeColorTexture = resourceData.activeColorTexture;
                     passData.activeDepthTexture = resourceData.activeDepthTexture;
-                    passData.normalEncodingMode = 1;
+                    // Mode 0 = raw normalWS in [-1,+1]. Matches URP cameraNormalsTexture (SNorm)
+                    // and GBuffer2 when _GBUFFER_NORMALS_OCT is disabled.
+                    passData.normalEncodingMode = 0;
 
                     if (!passData.normalsTexture.IsValid() &&
                         resourceData.gBuffer != null &&
@@ -51,7 +53,9 @@ namespace GPUScreenSpaceParticles
                         resourceData.gBuffer[2].IsValid())
                     {
                         passData.normalsTexture = resourceData.gBuffer[2];
-                        passData.normalEncodingMode = 1;
+                        // Flip to URP oct packing only when the project actually enabled
+                        // _GBUFFER_NORMALS_OCT on the active deferred renderer.
+                        passData.normalEncodingMode = Shader.IsKeywordEnabled("_GBUFFER_NORMALS_OCT") ? 1 : 0;
                     }
 
                     if (passData.depthTexture.IsValid())

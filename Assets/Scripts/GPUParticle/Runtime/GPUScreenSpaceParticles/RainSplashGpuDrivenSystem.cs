@@ -17,6 +17,10 @@ namespace GPUScreenSpaceParticles
         [Header("Blind Probe Compute")]
         [SerializeField] private ComputeShader rainSplashCompute;
         [SerializeField] private bool verboseDiagnostics = true;
+        [Tooltip("Diagnostic: bypass distance/occlusion/upDot checks so every reconstructed pixel emits a probe.")]
+        [SerializeField] private bool forceEmitAll = false;
+        [Tooltip("Diagnostic: -1=auto from SystemInfo, 0=never flip, 1=always flip. If only half the screen emits, try toggling.")]
+        [Range(-1, 1), SerializeField] private int flipYOverride = -1;
 
         [Header("Blind Probing")]
         [Min(1), SerializeField] private int probeStride = 4;
@@ -24,6 +28,8 @@ namespace GPUScreenSpaceParticles
         [Range(-1f, 1f), SerializeField] private float minUpDot = 0.6f;
         [Min(0.01f), SerializeField] private float maxProbeDistance = 35f;
         [Min(0f), SerializeField] private float rainDirDepthTolerance = 0.05f;
+        [Range(0f, 1f), SerializeField] private float distanceDensityCompensation = 0.85f;
+        [Min(0.1f), SerializeField] private float distanceDensityRefDist = 25f;
 
         [Header("Indirect Probe Effect")]
         [SerializeField] private Mesh probeEffectMesh;
@@ -164,6 +170,13 @@ namespace GPUScreenSpaceParticles
                    _drawArgs != null;
         }
 
+        private int ResolveFlipY()
+        {
+            if (flipYOverride == 0) return 0;
+            if (flipYOverride == 1) return 1;
+            return SystemInfo.graphicsUVStartsAtTop ? 1 : 0;
+        }
+
         private void DispatchBlindProbe(CommandBuffer cmd, Camera cam, RTHandle depthTexture, RTHandle normalsTexture, int normalEncodingMode)
         {
             Texture rainDirDepthTexture = Shader.GetGlobalTexture(RainDirDepthTexId);
@@ -195,13 +208,16 @@ namespace GPUScreenSpaceParticles
             rainSplashCompute.SetInts("_ProbeResolution", probeWidth, probeHeight);
             rainSplashCompute.SetInt("_ProbeStride", probeStride);
             rainSplashCompute.SetInt("_FrameIndex", Time.frameCount);
-            rainSplashCompute.SetInt("_FlipY", SystemInfo.graphicsUVStartsAtTop ? 1 : 0);
+            rainSplashCompute.SetInt("_FlipY", ResolveFlipY());
             rainSplashCompute.SetInt("_HasNormalsTexture", hasNormals ? 1 : 0);
             rainSplashCompute.SetInt("_NormalEncodingMode", normalEncodingMode);
             rainSplashCompute.SetInt("_MaxProbePoints", maxProbePoints);
             rainSplashCompute.SetFloat("_MinUpDot", minUpDot);
             rainSplashCompute.SetFloat("_MaxProbeDistance", maxProbeDistance);
             rainSplashCompute.SetFloat("_RainDirDepthTolerance", rainDirDepthTolerance);
+            rainSplashCompute.SetFloat("_DistanceDensityCompensation", distanceDensityCompensation);
+            rainSplashCompute.SetFloat("_DistanceDensityRefDist", distanceDensityRefDist);
+            rainSplashCompute.SetInt("_ForceEmitAll", forceEmitAll ? 1 : 0);
             rainSplashCompute.SetVector("_CameraPositionWS", cam.transform.position);
             rainSplashCompute.SetVector("_ZBufferParams", Shader.GetGlobalVector("_ZBufferParams"));
             rainSplashCompute.SetVector("_RainDirDepthParams", rainDirDepthParams);
