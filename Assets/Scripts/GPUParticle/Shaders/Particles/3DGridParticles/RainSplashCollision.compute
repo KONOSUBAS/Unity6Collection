@@ -24,18 +24,17 @@ float4x4 _InvViewProj;
 float4x4 _RainDirVP;
 float4x4 _RainDirViewMatrix;
 
-int2 _ScreenSize;
-int2 _ProbeResolution;
-int _ProbeStride;
+uint2 _ScreenSize;
+uint2 _ProbeResolution;
+uint _ProbeStride;
 int _FrameIndex;
 int _FlipY;
-int _MaxProbePoints;
+uint _MaxProbePoints;
 int _HasNormalsTexture;
 int _NormalEncodingMode;
-int _MeshIndexCount;
-int _MeshIndexStart;
-int _MeshBaseVertex;
-int _ForceEmitAll;
+uint _MeshIndexCount;
+uint _MeshIndexStart;
+uint _MeshBaseVertex;
 
 float _MinUpDot;
 float _MaxProbeDistance;
@@ -47,7 +46,8 @@ float3 UnpackNormalOctQuadEncode(float2 f)
 {
     float3 n = float3(f.x, f.y, 1.0 - abs(f.x) - abs(f.y));
     float t = saturate(-n.z);
-    n.xy += (n.xy >= 0.0) ? float2(-t, -t) : float2(t, t);
+    n.x += (n.x >= 0.0) ? -t : t;
+    n.y += (n.y >= 0.0) ? -t : t;
     return normalize(n);
 }
 
@@ -85,7 +85,8 @@ float2 PixelToUv(uint2 pixel)
 
 float3 ReconstructWorld(uint2 pixel, out bool valid)
 {
-    uint2 clampedPixel = min(pixel, uint2(max(_ScreenSize.x - 1, 0), max(_ScreenSize.y - 1, 0)));
+    uint2 screenMax = max(_ScreenSize, uint2(1u, 1u)) - uint2(1u, 1u);
+    uint2 clampedPixel = min(pixel, screenMax);
     float rawDepth = _CameraDepthTexture.Load(int3(clampedPixel, 0));
     float eyeDepth = LinearEyeDepthFromRaw(rawDepth, _ZBufferParams);
 
@@ -151,17 +152,26 @@ float3 DecodeNormalWS(float4 rawNormal)
 
 float3 GetSurfaceNormalWS(uint2 pixel, float3 centerWS)
 {
+    float3 result = float3(0.0, 1.0, 0.0);
+    bool haveNormal = false;
+
     if (_HasNormalsTexture > 0)
     {
         float4 packed = _CameraNormalsTexture.Load(int3(pixel, 0));
-        float3 n = DecodeNormalWS(packed);
-        if (isfinite(n.x) && isfinite(n.y) && isfinite(n.z))
+        float3 decoded = DecodeNormalWS(packed);
+        if (isfinite(decoded.x) && isfinite(decoded.y) && isfinite(decoded.z))
         {
-            return n;
+            result = decoded;
+            haveNormal = true;
         }
     }
 
-    return EstimateNormalWS(pixel, centerWS);
+    if (!haveNormal)
+    {
+        result = EstimateNormalWS(pixel, centerWS);
+    }
+
+    return result;
 }
 
 bool PassesRainDirOcclusion(float3 positionWS, out float rainDepthDeltaWS)
@@ -183,7 +193,10 @@ bool PassesRainDirOcclusion(float3 positionWS, out float rainDepthDeltaWS)
         return false;
     }
 
-    uint2 pixel = uint2(min(occUv * float2(width, height), float2(width - 1, height - 1)));
+    uint maxX = (width > 0u) ? (width - 1u) : 0u;
+    uint maxY = (height > 0u) ? (height - 1u) : 0u;
+    float2 sampleCoord = clamp(occUv * float2(width, height), float2(0.0, 0.0), float2(maxX, maxY));
+    uint2 pixel = uint2(sampleCoord);
     float sceneDepthN = _RainDirDepthTex.Load(int3(pixel, 0));
     if (sceneDepthN >= 0.9999)
     {
@@ -210,9 +223,9 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
 
     float jitterX = Hash21(float2(probeId) + float(_FrameIndex) * 0.17);
     float jitterY = Hash21(float2(probeId.yx) + float(_FrameIndex) * 0.31);
-    uint2 jitter = uint2((uint)(jitterX * _ProbeStride), (uint)(jitterY * _ProbeStride));
+    uint2 jitter = uint2((uint)(jitterX * float(_ProbeStride)), (uint)(jitterY * float(_ProbeStride)));
 
-    uint2 pixel = probeId * (uint)_ProbeStride + jitter;
+    uint2 pixel = probeId * _ProbeStride + jitter;
     if (pixel.x >= _ScreenSize.x || pixel.y >= _ScreenSize.y)
     {
         return;
@@ -226,14 +239,14 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
     }
 
     float distanceToCamera = distance(positionWS, _CameraPositionWS.xyz);
-    if (distanceToCamera > _MaxProbeDistance && _ForceEmitAll == 0)
+    if (distanceToCamera > _MaxProbeDistance)
     {
         return;
     }
 
     // Flatten world-space density: screen-uniform samples cover world area ~ d^2 per pixel,
     // so reject each candidate stochastically by (d / dRef)^2 when compensation is enabled.
-    if (_DistanceDensityCompensation > 0.0 && _ForceEmitAll == 0)
+    if (_DistanceDensityCompensation > 0.0)
     {
         float refDist = max(_DistanceDensityRefDist, 1e-3);
         float distNorm = saturate(distanceToCamera / refDist);
@@ -246,21 +259,21 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
     }
 
     float rainDepthDeltaWS;
-    if (!PassesRainDirOcclusion(positionWS, rainDepthDeltaWS) && _ForceEmitAll == 0)
+    if (!PassesRainDirOcclusion(positionWS, rainDepthDeltaWS))
     {
         return;
     }
 
     float3 normalWS = GetSurfaceNormalWS(pixel, positionWS);
     float upDot = dot(normalWS, float3(0.0, 1.0, 0.0));
-    if (upDot < _MinUpDot && _ForceEmitAll == 0)
+    if (upDot < _MinUpDot)
     {
         return;
     }
 
     uint writeIndex;
-    InterlockedAdd(_RainSplashProbePointCounter[0], 1, writeIndex);
-    if (writeIndex >= (uint)_MaxProbePoints)
+    InterlockedAdd(_RainSplashProbePointCounter[0], 1u, writeIndex);
+    if (writeIndex >= _MaxProbePoints)
     {
         return;
     }
@@ -276,10 +289,10 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
 [numthreads(1, 1, 1)]
 void CSBuildProbeDrawArgs(uint3 dispatchThreadId : SV_DispatchThreadID)
 {
-    uint instanceCount = min(_RainSplashProbePointCounter[0], (uint)_MaxProbePoints);
-    _RainSplashProbeDrawArgs[0] = (uint)_MeshIndexCount;
+    uint instanceCount = min(_RainSplashProbePointCounter[0], _MaxProbePoints);
+    _RainSplashProbeDrawArgs[0] = _MeshIndexCount;
     _RainSplashProbeDrawArgs[1] = instanceCount;
-    _RainSplashProbeDrawArgs[2] = (uint)_MeshIndexStart;
-    _RainSplashProbeDrawArgs[3] = (uint)_MeshBaseVertex;
+    _RainSplashProbeDrawArgs[2] = _MeshIndexStart;
+    _RainSplashProbeDrawArgs[3] = _MeshBaseVertex;
     _RainSplashProbeDrawArgs[4] = 0u;
 }

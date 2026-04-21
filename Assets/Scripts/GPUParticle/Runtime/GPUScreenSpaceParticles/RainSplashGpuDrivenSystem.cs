@@ -17,14 +17,11 @@ namespace GPUScreenSpaceParticles
         [Header("Blind Probe Compute")]
         [SerializeField] private ComputeShader rainSplashCompute;
         [SerializeField] private bool verboseDiagnostics = true;
-        [Tooltip("Diagnostic: bypass distance/occlusion/upDot checks so every reconstructed pixel emits a probe.")]
-        [SerializeField] private bool forceEmitAll = false;
-        [Tooltip("Diagnostic: -1=auto from SystemInfo, 0=never flip, 1=always flip. If only half the screen emits, try toggling.")]
-        [Range(-1, 1), SerializeField] private int flipYOverride = -1;
 
         [Header("Blind Probing")]
         [Min(1), SerializeField] private int probeStride = 4;
-        [Min(64), SerializeField] private int maxProbePoints = 8192;
+        [Tooltip("Hard cap on probe buffer size. The actual buffer auto-sizes to the probe grid (screen/probeStride)^2 up to this cap.")]
+        [Min(1024), SerializeField] private int maxProbePoints = 524288;
         [Range(-1f, 1f), SerializeField] private float minUpDot = 0.6f;
         [Min(0.01f), SerializeField] private float maxProbeDistance = 35f;
         [Min(0f), SerializeField] private float rainDirDepthTolerance = 0.05f;
@@ -85,16 +82,26 @@ namespace GPUScreenSpaceParticles
             ReleaseResources();
         }
 
+        private int _currentProbeBufferCount;
+
+        private void EnsureProbeBufferForCamera(Camera cam)
+        {
+            int probeWidth = Mathf.CeilToInt(cam.pixelWidth / (float)probeStride);
+            int probeHeight = Mathf.CeilToInt(cam.pixelHeight / (float)probeStride);
+            int required = Mathf.Clamp(probeWidth * probeHeight, 1024, maxProbePoints);
+
+            if (_probePoints != null && _probePoints.count == required)
+                return;
+
+            _probePoints?.Release();
+            _probePoints = new ComputeBuffer(required, ProbePointStride, ComputeBufferType.Structured);
+            _currentProbeBufferCount = required;
+        }
+
         private void EnsureResources()
         {
             if (rainSplashCompute == null || !SystemInfo.supportsComputeShaders)
                 return;
-
-            if (_probePoints == null || _probePoints.count != maxProbePoints)
-            {
-                _probePoints?.Release();
-                _probePoints = new ComputeBuffer(maxProbePoints, ProbePointStride, ComputeBufferType.Structured);
-            }
 
             if (_probePointCounter == null)
             {
@@ -152,6 +159,7 @@ namespace GPUScreenSpaceParticles
             _lastCameraId = cam.GetInstanceID();
 
             EnsureResources();
+            EnsureProbeBufferForCamera(cam);
             if (!IsReady())
             {
                 LogDiagnostic("RainSplashGpuDrivenSystem is not ready. Assign a valid ComputeShader.");
@@ -168,13 +176,6 @@ namespace GPUScreenSpaceParticles
                    _probePoints != null &&
                    _probePointCounter != null &&
                    _drawArgs != null;
-        }
-
-        private int ResolveFlipY()
-        {
-            if (flipYOverride == 0) return 0;
-            if (flipYOverride == 1) return 1;
-            return SystemInfo.graphicsUVStartsAtTop ? 1 : 0;
         }
 
         private void DispatchBlindProbe(CommandBuffer cmd, Camera cam, RTHandle depthTexture, RTHandle normalsTexture, int normalEncodingMode)
@@ -208,16 +209,15 @@ namespace GPUScreenSpaceParticles
             rainSplashCompute.SetInts("_ProbeResolution", probeWidth, probeHeight);
             rainSplashCompute.SetInt("_ProbeStride", probeStride);
             rainSplashCompute.SetInt("_FrameIndex", Time.frameCount);
-            rainSplashCompute.SetInt("_FlipY", ResolveFlipY());
+            rainSplashCompute.SetInt("_FlipY", SystemInfo.graphicsUVStartsAtTop ? 1 : 0);
             rainSplashCompute.SetInt("_HasNormalsTexture", hasNormals ? 1 : 0);
             rainSplashCompute.SetInt("_NormalEncodingMode", normalEncodingMode);
-            rainSplashCompute.SetInt("_MaxProbePoints", maxProbePoints);
+            rainSplashCompute.SetInt("_MaxProbePoints", _currentProbeBufferCount);
             rainSplashCompute.SetFloat("_MinUpDot", minUpDot);
             rainSplashCompute.SetFloat("_MaxProbeDistance", maxProbeDistance);
             rainSplashCompute.SetFloat("_RainDirDepthTolerance", rainDirDepthTolerance);
             rainSplashCompute.SetFloat("_DistanceDensityCompensation", distanceDensityCompensation);
             rainSplashCompute.SetFloat("_DistanceDensityRefDist", distanceDensityRefDist);
-            rainSplashCompute.SetInt("_ForceEmitAll", forceEmitAll ? 1 : 0);
             rainSplashCompute.SetVector("_CameraPositionWS", cam.transform.position);
             rainSplashCompute.SetVector("_ZBufferParams", Shader.GetGlobalVector("_ZBufferParams"));
             rainSplashCompute.SetVector("_RainDirDepthParams", rainDirDepthParams);
@@ -275,8 +275,8 @@ namespace GPUScreenSpaceParticles
 
             if (!drawMaterial.enableInstancing)
             {
-                LogDiagnostic("Probe effect material must have GPU Instancing enabled.");
-                return;
+                drawMaterial.enableInstancing = true;
+                LogDiagnostic($"Enabled GPU Instancing on probe effect material '{drawMaterial.name}'.");
             }
 
             rainSplashCompute.SetInt("_MeshIndexCount", (int)drawMesh.GetIndexCount(0));
