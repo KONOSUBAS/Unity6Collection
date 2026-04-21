@@ -37,7 +37,7 @@ half D_GGX_Plants(half NoH, half roughness)
 {
 	half a2 = roughness * roughness;
 	half d = NoH * NoH * (a2 - 1.0) + 1.0;
-	return a2 / (PI * d * d + 1e-5);
+	return a2 / ( d * d + 1e-5);
 }
 
 // Multi-bounce Ambient Occlusion [Frostbite: Moving to PBR]

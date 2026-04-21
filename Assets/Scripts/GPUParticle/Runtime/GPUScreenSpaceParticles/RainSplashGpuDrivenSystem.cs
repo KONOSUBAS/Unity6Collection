@@ -19,7 +19,7 @@ namespace GPUScreenSpaceParticles
         [SerializeField] private bool verboseDiagnostics = true;
 
         [Header("Blind Probing")]
-        [Min(1), SerializeField] private int probeStride = 4;
+        [Min(1), SerializeField] private int probeStride = 50;
         [Tooltip("Hard cap on probe buffer size. The actual buffer auto-sizes to the probe grid (screen/probeStride)^2 up to this cap.")]
         [Min(1024), SerializeField] private int maxProbePoints = 524288;
         [Range(-1f, 1f), SerializeField] private float minUpDot = 0.6f;
