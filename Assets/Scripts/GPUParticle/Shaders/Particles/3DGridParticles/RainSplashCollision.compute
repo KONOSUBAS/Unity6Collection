@@ -1,21 +1,26 @@
 #pragma kernel CSBlindProbeEmitPoints
 #pragma kernel CSBuildProbeDrawArgs
 
-struct ProbePoint
+struct SplashData
 {
     float3 positionWS;
-    float upDot;
+    float  startTime;
     float3 normalWS;
-    float rainDepthDeltaWS;
+    float  lifeTime;
+    float  size;
+    float  rotation;
+    float  intensity;
+    float  _padding;
 };
 
 Texture2D<float> _CameraDepthTexture;
 Texture2D<float4> _CameraNormalsTexture;
 Texture2D<float> _RainDirDepthTex;
 
-RWStructuredBuffer<ProbePoint> gRainSplashProbePoints;
+RWStructuredBuffer<SplashData> _SplashBuffer;
 RWStructuredBuffer<uint> _RainSplashProbePointCounter;
 RWStructuredBuffer<uint> _RainSplashProbeDrawArgs;
+RWStructuredBuffer<uint> _SplashWriteHead;
 
 float4 _ZBufferParams;
 float4 _CameraPositionWS;
@@ -29,7 +34,8 @@ uint2 _ProbeResolution;
 uint _ProbeStride;
 int _FrameIndex;
 int _FlipY;
-uint _MaxProbePoints;
+uint _MaxProbePoints;   // 每帧写入上限 = maxSpawnsPerFrame
+uint _SplashBufferSize; // ring buffer 总槽位 = _maxSplashCount
 int _HasNormalsTexture;
 int _NormalEncodingMode;
 uint _MeshIndexCount;
@@ -41,6 +47,11 @@ float _MaxProbeDistance;
 float _RainDirDepthTolerance;
 float _DistanceDensityCompensation;
 float _DistanceDensityRefDist;
+
+float _SplashLifeTime;
+float _SplashSize;
+float _SplashIntensity;
+float _CurrentTime;
 
 float3 UnpackNormalOctQuadEncode(float2 f)
 {
@@ -271,19 +282,25 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
         return;
     }
 
-    uint writeIndex;
-    InterlockedAdd(_RainSplashProbePointCounter[0], 1u, writeIndex);
-    if (writeIndex >= _MaxProbePoints)
-    {
+    uint debugSlot;
+    InterlockedAdd(_RainSplashProbePointCounter[0], 1u, debugSlot);
+    if (debugSlot >= _MaxProbePoints)
         return;
-    }
 
-    ProbePoint probePoint;
-    probePoint.positionWS = positionWS;
-    probePoint.upDot = upDot;
-    probePoint.normalWS = normalWS;
-    probePoint.rainDepthDeltaWS = rainDepthDeltaWS;
-    gRainSplashProbePoints[writeIndex] = probePoint;
+    uint ringSlot;
+    InterlockedAdd(_SplashWriteHead[0], 1u, ringSlot);
+    uint writeIndex = ringSlot % _SplashBufferSize;
+
+    SplashData splash;
+    splash.positionWS = positionWS;
+    splash.startTime  = _CurrentTime;
+    splash.normalWS   = normalWS;
+    splash.lifeTime   = _SplashLifeTime;
+    splash.size       = _SplashSize;
+    splash.rotation   = 0.0;
+    splash.intensity  = _SplashIntensity * upDot;
+    splash._padding   = 0.0;
+    _SplashBuffer[writeIndex] = splash;
 }
 
 [numthreads(1, 1, 1)]

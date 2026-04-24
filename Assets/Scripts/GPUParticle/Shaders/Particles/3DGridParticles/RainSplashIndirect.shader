@@ -27,18 +27,20 @@ Shader "Hidden/Environment/RainSplashIndirect"
             struct SplashParticle
             {
                 float3 positionWS;
-                float age;
+                float startTime;
                 float3 normalWS;
-                float lifetime;
+                float lifeTime;
                 float size;
+                float rotation;
                 float intensity;
-                float2 _pad;
+                float _padding;
             };
 
-            StructuredBuffer<SplashParticle> gSplashParticles;
+            StructuredBuffer<SplashParticle> _SplashBuffer;
 
             float4 _SplashColor;
             float _GlobalSplashScale;
+            float _CurrentTime;
 
             struct Attributes
             {
@@ -57,10 +59,11 @@ Shader "Hidden/Environment/RainSplashIndirect"
             Varyings vert(Attributes IN)
             {
                 Varyings OUT;
-                SplashParticle p = gSplashParticles[IN.instanceID];
+                SplashParticle p = _SplashBuffer[IN.instanceID];
 
-                float lifeNorm = saturate(p.age / max(p.lifetime, 1e-5));
-                float alive = step(p.age, p.lifetime - 1e-5);
+                float age = _CurrentTime - p.startTime;
+                float lifeNorm = saturate(age / max(p.lifeTime, 1e-5));
+                float alive = step(age, p.lifeTime - 1e-5);
                 float alpha = alive * (1.0 - lifeNorm) * p.intensity;
 
                 float size = p.size * _GlobalSplashScale * alive * lerp(0.8, 1.35, lifeNorm);

@@ -12,36 +12,36 @@ namespace GPUScreenSpaceParticles
         private static readonly HashSet<RainSplashGpuDrivenSystem> s_Instances = new HashSet<RainSplashGpuDrivenSystem>();
         internal static IReadOnlyCollection<RainSplashGpuDrivenSystem> ActiveInstances => s_Instances;
 
-        private const int ProbePointStride = sizeof(float) * 8; // float3 positionWS + upDot + float3 normalWS + rainDepthDeltaWS
+        private const int SplashDataStride = 48; // See RainSplashEffectCommon.hlsl
 
         [Header("Blind Probe Compute")]
-        [SerializeField] private ComputeShader rainSplashCompute;
-        [SerializeField] private bool verboseDiagnostics = true;
+        public ComputeShader rainSplashCompute;
+        public bool verboseDiagnostics = true;
 
         [Header("Blind Probing")]
-        [Min(1), SerializeField] private int probeStride = 50;
-        [Tooltip("Hard cap on probe buffer size. The actual buffer auto-sizes to the probe grid (screen/probeStride)^2 up to this cap.")]
-        [Min(1024), SerializeField] private int maxProbePoints = 524288;
-        [Range(-1f, 1f), SerializeField] private float minUpDot = 0.6f;
-        [Min(0.01f), SerializeField] private float maxProbeDistance = 35f;
-        [Min(0f), SerializeField] private float rainDirDepthTolerance = 0.05f;
-        [Range(0f, 1f), SerializeField] private float distanceDensityCompensation = 0.85f;
-        [Min(0.1f), SerializeField] private float distanceDensityRefDist = 25f;
-
-        [Header("Indirect Probe Effect")]
-        [SerializeField] private Mesh probeEffectMesh;
-        [SerializeField] private Material probeEffectMaterial;
-        [SerializeField] private Vector3 probeEffectScale = Vector3.one * 0.1f;
-        [Min(0f), SerializeField] private float probeEffectNormalOffset = 0.005f;
+        [Min(1)] public int probeStride = 50;
+        [Range(-1f, 1f)] public float minUpDot = 0.6f;
+        [Min(0.01f)] public float maxProbeDistance = 35f;
+        [Min(0f)] public float rainDirDepthTolerance = 0.05f;
+        [Range(0f, 1f)] public float distanceDensityCompensation = 0.85f;
+        [Min(0.1f)] public float distanceDensityRefDist = 25f;
 
         [Header("Debug Probe Visualization")]
-        [SerializeField] private bool enableDebugProbeVisualization = true;
-        [SerializeField] private Shader debugProbeShader;
-        [SerializeField] private Color debugProbeColor = new Color(1f, 0.2f, 0.9f, 0.9f);
-        [SerializeField] private Vector3 debugProbeScale = new Vector3(0.12f, 0.02f, 0.12f);
-        [Min(0f), SerializeField] private float debugProbeNormalOffset = 0.01f;
+        public bool enableDebugProbeVisualization = true;
+        public Shader debugProbeShader;
+        public Color debugProbeColor = new Color(1f, 0.2f, 0.9f, 0.9f);
+        public Vector3 debugProbeScale = new Vector3(0.12f, 0.02f, 0.12f);
+        [Min(0f)] public float debugProbeNormalOffset = 0.01f;
 
-        private ComputeBuffer _probePoints;
+        [Header("Splash Effect (GPU Driven)")]
+        public Mesh splashMesh;
+        public Material splashMaterial;
+        [Min(16)] public int maxSplashCount = 1024;
+        [Min(0.1f)] public float splashLifeTime = 0.5f;
+        [Min(0.01f)] public float splashSize = 0.15f;
+        [Range(0f, 1f)] public float splashIntensity = 1.0f;
+        public bool enableSplashRendering = true;
+
         private ComputeBuffer _probePointCounter;
         private ComputeBuffer _drawArgs;
         private int _kernelBlindProbe;
@@ -49,6 +49,13 @@ namespace GPUScreenSpaceParticles
         private MaterialPropertyBlock _effectPropertyBlock;
         private Material _debugProbeMaterial;
         private Mesh _debugProbeMesh;
+
+        // Splash rendering
+        private ComputeBuffer _splashBuffer;
+        private ComputeBuffer _splashWriteHead;
+        private ComputeBuffer _splashDrawArgs;
+        private MaterialPropertyBlock _splashPropertyBlock;
+        private Mesh _splashQuadMesh;
 
         private int _lastFrameExecuted = -1;
         private int _lastCameraId = -1;
@@ -58,11 +65,17 @@ namespace GPUScreenSpaceParticles
         private static readonly int RainDirViewMatrixId = Shader.PropertyToID("_RainDirViewMatrix");
         private static readonly int RainDirVPId = Shader.PropertyToID("_RainDirVP");
         private static readonly int RainDirDepthParamsId = Shader.PropertyToID("_RainDirDepthParams");
-        private static readonly int ProbePointsId = Shader.PropertyToID("gRainSplashProbePoints");
         private static readonly int ProbePointCounterId = Shader.PropertyToID("_RainSplashProbePointCounter");
-        private static readonly int EffectScaleId = Shader.PropertyToID("_RainSplashEffectScale");
-        private static readonly int EffectNormalOffsetId = Shader.PropertyToID("_RainSplashEffectNormalOffset");
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int SplashBufferId = Shader.PropertyToID("_SplashBuffer");
+        private static readonly int CurrentTimeId = Shader.PropertyToID("_CurrentTime");
+
+        /// <summary>
+        /// The SplashData buffer. Your generation compute writes entries here.
+        /// Stride = 48 bytes, layout see RainSplashEffectCommon.hlsl.
+        /// </summary>
+        public ComputeBuffer SplashBuffer => _splashBuffer;
+        public int MaxSplashCount => maxSplashCount;
 
         private void OnEnable()
         {
@@ -80,22 +93,6 @@ namespace GPUScreenSpaceParticles
         {
             s_Instances.Remove(this);
             ReleaseResources();
-        }
-
-        private int _currentProbeBufferCount;
-
-        private void EnsureProbeBufferForCamera(Camera cam)
-        {
-            int probeWidth = Mathf.CeilToInt(cam.pixelWidth / (float)probeStride);
-            int probeHeight = Mathf.CeilToInt(cam.pixelHeight / (float)probeStride);
-            int required = Mathf.Clamp(probeWidth * probeHeight, 1024, maxProbePoints);
-
-            if (_probePoints != null && _probePoints.count == required)
-                return;
-
-            _probePoints?.Release();
-            _probePoints = new ComputeBuffer(required, ProbePointStride, ComputeBufferType.Structured);
-            _currentProbeBufferCount = required;
         }
 
         private void EnsureResources()
@@ -122,13 +119,42 @@ namespace GPUScreenSpaceParticles
                 _effectPropertyBlock = new MaterialPropertyBlock();
 
             EnsureDebugVisualizationResources();
+            EnsureSplashResources();
+        }
+
+        private void EnsureSplashResources()
+        {
+            bool resized = false;
+            if (_splashBuffer == null || _splashBuffer.count != maxSplashCount)
+            {
+                _splashBuffer?.Release();
+                _splashBuffer = new ComputeBuffer(maxSplashCount, SplashDataStride, ComputeBufferType.Structured);
+                resized = true;
+            }
+
+            if (_splashWriteHead == null)
+            {
+                _splashWriteHead = new ComputeBuffer(1, sizeof(uint), ComputeBufferType.Structured);
+                _splashWriteHead.SetData(new uint[] { 0u });
+            }
+            else if (resized)
+            {
+                // buffer 大小变了，ring 指针归零，否则旧索引越界
+                _splashWriteHead.SetData(new uint[] { 0u });
+            }
+
+            if (_splashDrawArgs == null)
+                _splashDrawArgs = new ComputeBuffer(5, sizeof(uint), ComputeBufferType.IndirectArguments);
+
+            if (_splashPropertyBlock == null)
+                _splashPropertyBlock = new MaterialPropertyBlock();
+
+            if (_splashQuadMesh == null)
+                _splashQuadMesh = CreateSplashQuadMesh();
         }
 
         private void ReleaseResources()
         {
-            _probePoints?.Release();
-            _probePoints = null;
-
             _probePointCounter?.Release();
             _probePointCounter = null;
 
@@ -142,6 +168,19 @@ namespace GPUScreenSpaceParticles
             if (_debugProbeMesh != null)
                 DestroyImmediate(_debugProbeMesh);
             _debugProbeMesh = null;
+
+            _splashBuffer?.Release();
+            _splashBuffer = null;
+
+            _splashWriteHead?.Release();
+            _splashWriteHead = null;
+
+            _splashDrawArgs?.Release();
+            _splashDrawArgs = null;
+
+            if (_splashQuadMesh != null)
+                DestroyImmediate(_splashQuadMesh);
+            _splashQuadMesh = null;
         }
 
         internal void ExecuteForCameraWithRTHandles(CommandBuffer cmd, Camera cam, RTHandle depthTexture, RTHandle normalsTexture, int normalEncodingMode)
@@ -159,7 +198,6 @@ namespace GPUScreenSpaceParticles
             _lastCameraId = cam.GetInstanceID();
 
             EnsureResources();
-            EnsureProbeBufferForCamera(cam);
             if (!IsReady())
             {
                 LogDiagnostic("RainSplashGpuDrivenSystem is not ready. Assign a valid ComputeShader.");
@@ -168,12 +206,15 @@ namespace GPUScreenSpaceParticles
 
             DispatchBlindProbe(cmd, cam, depthTexture, normalsTexture, normalEncodingMode);
             DrawProbeEffects(cmd);
+
+            if (enableSplashRendering)
+                DrawSplashEffects(cmd);
         }
 
         private bool IsReady()
         {
             return rainSplashCompute != null &&
-                   _probePoints != null &&
+                   _splashBuffer != null &&
                    _probePointCounter != null &&
                    _drawArgs != null;
         }
@@ -185,7 +226,6 @@ namespace GPUScreenSpaceParticles
             bool hasRainDirDepth = rainDirDepthTexture != null && rainDirDepthParams.z > 0.5f;
 
             _probePointCounter.SetData(new uint[] { 0u });
-            cmd.SetGlobalBuffer(ProbePointsId, _probePoints);
             cmd.SetGlobalBuffer(ProbePointCounterId, _probePointCounter);
 
             if (!hasRainDirDepth)
@@ -200,7 +240,7 @@ namespace GPUScreenSpaceParticles
             int probeHeight = Mathf.CeilToInt(cam.pixelHeight / (float)probeStride);
             int groupX = Mathf.CeilToInt(probeWidth / 8f);
             int groupY = Mathf.CeilToInt(probeHeight / 8f);
-
+            
             Matrix4x4 view = cam.worldToCameraMatrix;
             Matrix4x4 proj = GL.GetGPUProjectionMatrix(cam.projectionMatrix, true);
             Matrix4x4 invViewProj = (proj * view).inverse;
@@ -212,12 +252,22 @@ namespace GPUScreenSpaceParticles
             rainSplashCompute.SetInt("_FlipY", SystemInfo.graphicsUVStartsAtTop ? 1 : 0);
             rainSplashCompute.SetInt("_HasNormalsTexture", hasNormals ? 1 : 0);
             rainSplashCompute.SetInt("_NormalEncodingMode", normalEncodingMode);
-            rainSplashCompute.SetInt("_MaxProbePoints", _currentProbeBufferCount);
+            // 每帧写入上限 = buffer总量 * (deltaTime / lifetime)
+            // 保证 ring 转完一圈时旧粒子恰好 lifetime 到期
+            float dt = Mathf.Max(Time.deltaTime, 0.001f);
+            int spawnsPerFrame = Mathf.Max(Mathf.CeilToInt(maxSplashCount * dt / splashLifeTime), 1);
+
+            rainSplashCompute.SetInt("_MaxProbePoints", spawnsPerFrame);
+            rainSplashCompute.SetInt("_SplashBufferSize", maxSplashCount);
             rainSplashCompute.SetFloat("_MinUpDot", minUpDot);
             rainSplashCompute.SetFloat("_MaxProbeDistance", maxProbeDistance);
             rainSplashCompute.SetFloat("_RainDirDepthTolerance", rainDirDepthTolerance);
             rainSplashCompute.SetFloat("_DistanceDensityCompensation", distanceDensityCompensation);
             rainSplashCompute.SetFloat("_DistanceDensityRefDist", distanceDensityRefDist);
+            rainSplashCompute.SetFloat("_CurrentTime", Time.time);
+            rainSplashCompute.SetFloat("_SplashLifeTime", splashLifeTime);
+            rainSplashCompute.SetFloat("_SplashSize", splashSize);
+            rainSplashCompute.SetFloat("_SplashIntensity", splashIntensity);
             rainSplashCompute.SetVector("_CameraPositionWS", cam.transform.position);
             rainSplashCompute.SetVector("_ZBufferParams", Shader.GetGlobalVector("_ZBufferParams"));
             rainSplashCompute.SetVector("_RainDirDepthParams", rainDirDepthParams);
@@ -229,7 +279,8 @@ namespace GPUScreenSpaceParticles
             if (hasNormals)
                 cmd.SetComputeTextureParam(rainSplashCompute, _kernelBlindProbe, "_CameraNormalsTexture", normalsTexture);
             cmd.SetComputeTextureParam(rainSplashCompute, _kernelBlindProbe, "_RainDirDepthTex", rainDirDepthTexture);
-            cmd.SetComputeBufferParam(rainSplashCompute, _kernelBlindProbe, ProbePointsId, _probePoints);
+            cmd.SetComputeBufferParam(rainSplashCompute, _kernelBlindProbe, SplashBufferId, _splashBuffer);
+            cmd.SetComputeBufferParam(rainSplashCompute, _kernelBlindProbe, "_SplashWriteHead", _splashWriteHead);
             cmd.SetComputeBufferParam(rainSplashCompute, _kernelBlindProbe, ProbePointCounterId, _probePointCounter);
             cmd.DispatchCompute(rainSplashCompute, _kernelBlindProbe, groupX, groupY, 1);
         }
@@ -239,25 +290,17 @@ namespace GPUScreenSpaceParticles
             if (_drawArgs == null)
                 return;
 
-            bool drewAnything = false;
-            if (probeEffectMesh != null && probeEffectMaterial != null)
-            {
-                DrawSingleProbeEffect(cmd, probeEffectMesh, probeEffectMaterial, probeEffectScale, probeEffectNormalOffset, false);
-                drewAnything = true;
-            }
-
             if (enableDebugProbeVisualization)
             {
                 EnsureDebugVisualizationResources();
                 if (_debugProbeMesh != null && _debugProbeMaterial != null)
                 {
-                    DrawSingleProbeEffect(cmd, _debugProbeMesh, _debugProbeMaterial, debugProbeScale, debugProbeNormalOffset, true);
-                    drewAnything = true;
+                    DrawDebugProbeEffect(cmd);
+                    return;
                 }
             }
 
-            if (!drewAnything)
-                ResetDrawArgs();
+            ResetDrawArgs();
         }
 
         private void ResetDrawArgs()
@@ -268,32 +311,60 @@ namespace GPUScreenSpaceParticles
             _drawArgs.SetData(new uint[] { 0u, 0u, 0u, 0u, 0u });
         }
 
-        private void DrawSingleProbeEffect(CommandBuffer cmd, Mesh drawMesh, Material drawMaterial, Vector3 drawScale, float drawNormalOffset, bool isDebugDraw)
+        private void DrawDebugProbeEffect(CommandBuffer cmd)
         {
-            if (drawMesh == null || drawMaterial == null)
+            if (_debugProbeMesh == null || _debugProbeMaterial == null)
                 return;
 
-            if (!drawMaterial.enableInstancing)
-            {
-                drawMaterial.enableInstancing = true;
-                LogDiagnostic($"Enabled GPU Instancing on probe effect material '{drawMaterial.name}'.");
-            }
-
-            rainSplashCompute.SetInt("_MeshIndexCount", (int)drawMesh.GetIndexCount(0));
-            rainSplashCompute.SetInt("_MeshIndexStart", (int)drawMesh.GetIndexStart(0));
-            rainSplashCompute.SetInt("_MeshBaseVertex", (int)drawMesh.GetBaseVertex(0));
+            rainSplashCompute.SetInt("_MeshIndexCount", (int)_debugProbeMesh.GetIndexCount(0));
+            rainSplashCompute.SetInt("_MeshIndexStart", (int)_debugProbeMesh.GetIndexStart(0));
+            rainSplashCompute.SetInt("_MeshBaseVertex", (int)_debugProbeMesh.GetBaseVertex(0));
             cmd.SetComputeBufferParam(rainSplashCompute, _kernelBuildDrawArgs, ProbePointCounterId, _probePointCounter);
             cmd.SetComputeBufferParam(rainSplashCompute, _kernelBuildDrawArgs, "_RainSplashProbeDrawArgs", _drawArgs);
             cmd.DispatchCompute(rainSplashCompute, _kernelBuildDrawArgs, 1, 1, 1);
 
             _effectPropertyBlock.Clear();
-            _effectPropertyBlock.SetBuffer(ProbePointsId, _probePoints);
-            _effectPropertyBlock.SetVector(EffectScaleId, new Vector4(drawScale.x, drawScale.y, drawScale.z, 1f));
-            _effectPropertyBlock.SetFloat(EffectNormalOffsetId, drawNormalOffset);
-            if (isDebugDraw)
-                _effectPropertyBlock.SetColor(BaseColorId, debugProbeColor);
+            _effectPropertyBlock.SetBuffer(SplashBufferId, _splashBuffer);
+            _effectPropertyBlock.SetFloat(CurrentTimeId, Time.time);
+            _effectPropertyBlock.SetColor(BaseColorId, debugProbeColor);
 
-            cmd.DrawMeshInstancedIndirect(drawMesh, 0, drawMaterial, 0, _drawArgs, 0, _effectPropertyBlock);
+            cmd.DrawMeshInstancedIndirect(_debugProbeMesh, 0, _debugProbeMaterial, 0, _drawArgs, 0, _effectPropertyBlock);
+        }
+
+        /// <summary>
+        /// Same pattern as DrawDebugProbeEffect:
+        /// 1. CSBuildProbeDrawArgs reads _splashCounter → fills _splashDrawArgs
+        /// 2. DrawMeshInstancedIndirect draws instanceCount = counter value
+        /// Your compute writes SplashData[0..N-1] + sets counter = N.
+        /// </summary>
+        private void DrawSplashEffects(CommandBuffer cmd)
+        {
+            Mesh mesh = splashMesh != null ? splashMesh : _splashQuadMesh;
+            if (mesh == null || splashMaterial == null || _splashBuffer == null || _splashDrawArgs == null)
+                return;
+
+            if (!splashMaterial.enableInstancing)
+            {
+                splashMaterial.enableInstancing = true;
+                LogDiagnostic($"Enabled GPU Instancing on splash material '{splashMaterial.name}'.");
+            }
+
+            // Draw args 直接从 C# 侧写入，instanceCount 固定为 maxSplashCount
+            // Shader 通过 startTime/lifeTime 自行跳过死亡粒子
+            _splashDrawArgs.SetData(new uint[]
+            {
+                (uint)mesh.GetIndexCount(0),
+                (uint)maxSplashCount,
+                (uint)mesh.GetIndexStart(0),
+                (uint)mesh.GetBaseVertex(0),
+                0u
+            });
+
+            _splashPropertyBlock.Clear();
+            _splashPropertyBlock.SetBuffer(SplashBufferId, _splashBuffer);
+            _splashPropertyBlock.SetFloat(CurrentTimeId, Time.time);
+
+            cmd.DrawMeshInstancedIndirect(mesh, 0, splashMaterial, 0, _splashDrawArgs, 0, _splashPropertyBlock);
         }
 
         private void EnsureDebugVisualizationResources()
@@ -321,6 +392,34 @@ namespace GPUScreenSpaceParticles
             }
 
             _debugProbeMaterial.SetColor(BaseColorId, debugProbeColor);
+        }
+
+        private static Mesh CreateSplashQuadMesh()
+        {
+            // XY-plane unit quad — shader reads positionOS.xy for billboard offset
+            Mesh mesh = new Mesh
+            {
+                name = "Rain Splash Quad",
+                hideFlags = HideFlags.HideAndDontSave
+            };
+
+            mesh.SetVertices(new[]
+            {
+                new Vector3(-0.5f, -0.5f, 0f),
+                new Vector3( 0.5f, -0.5f, 0f),
+                new Vector3(-0.5f,  0.5f, 0f),
+                new Vector3( 0.5f,  0.5f, 0f)
+            });
+            mesh.SetUVs(0, new[]
+            {
+                new Vector2(0f, 0f),
+                new Vector2(1f, 0f),
+                new Vector2(0f, 1f),
+                new Vector2(1f, 1f)
+            });
+            mesh.SetTriangles(new[] { 0, 2, 1, 2, 3, 1 }, 0, true);
+            mesh.RecalculateBounds();
+            return mesh;
         }
 
         private static Mesh CreateDebugProbeQuadMesh()
