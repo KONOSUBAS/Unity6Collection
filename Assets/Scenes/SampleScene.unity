@@ -274,7 +274,7 @@ MonoBehaviour:
   m_VolumeTrigger: {fileID: 0}
   m_VolumeFrameworkUpdateModeOption: 2
   m_RenderPostProcessing: 1
-  m_Antialiasing: 0
+  m_Antialiasing: 3
   m_AntialiasingQuality: 2
   m_StopNaN: 0
   m_Dithering: 0
@@ -361,13 +361,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 32216894}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.2099172, y: 0, z: 0, w: 0.9777192}
-  m_LocalPosition: {x: -34.914852, y: 6.3699903, z: -43.638092}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -34.914852, y: 1, z: -43.638092}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 24.235, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &51998867
 GameObject:
   m_ObjectHideFlags: 0
@@ -1263,6 +1263,75 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &477212532
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5627696518775099638, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_Name
+      value: VFX_Rain_Splashes_01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5627696518775099638, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800475936192578369, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: SizeModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5800475936192578369, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: CustomDataModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -40.18394
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.8878099
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -24.501566
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8964859838461161948, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 52d71ff0995b9ed46a76e85d36d6389f, type: 3}
 --- !u!1 &499139522
 GameObject:
   m_ObjectHideFlags: 0
@@ -1755,24 +1824,138 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GPUScreenSpaceParticles.RainSplashGpuDrivenSystem
   rainSplashCompute: {fileID: 7200000, guid: 085a60a0aebf63a4cb40679389684b2f, type: 3}
   verboseDiagnostics: 1
-  probeStride: 500
+  probeStride: 50
   minUpDot: 0.6
   maxProbeDistance: 50
   rainDirDepthTolerance: 0.05
-  distanceDensityCompensation: 0.85
-  distanceDensityRefDist: 25
+  distanceDensityCompensation: 1
+  distanceDensityRefDist: 200
   enableDebugProbeVisualization: 0
   debugProbeShader: {fileID: 4800000, guid: bea943faf83f8b341bc12b2495b1b1d1, type: 3}
   debugProbeColor: {r: 1, g: 0, b: 0.87745094, a: 0.9}
   debugProbeScale: {x: 0.12, y: 0.02, z: 0.12}
   debugProbeNormalOffset: 0.01
-  splashMesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+  splashMesh: {fileID: -8345707488172098042, guid: c9535d6012641c74aa69d00545d24244, type: 3}
   splashMaterial: {fileID: 2100000, guid: d1fc0012a243ad0438e5715175d28ffc, type: 2}
   maxSplashCount: 64
-  splashLifeTime: 8
-  splashSize: 1
+  splashLifeTime: 1
   splashIntensity: 1
-  enableSplashRendering: 1
+  enableSplashRendering: 0
+  enableSizeAnim: 1
+  splashBaseSize: {x: 0.15, y: 0.15, z: 0.15}
+  lutResolution: 64
+  sizeCurveX:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 3.8701198
+      outSlope: 3.8701198
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.17736961
+    - serializedVersion: 3
+      time: 0.20464404
+      value: 0.48572063
+      inSlope: 1.5499426
+      outSlope: 1.5499426
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.100951515
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.09541106
+      outSlope: 0.09541106
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.13810807
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  sizeCurveY:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 2.8211513
+      outSlope: 2.8211513
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.19171646
+    - serializedVersion: 3
+      time: 0.19271299
+      value: 0.52077603
+      inSlope: 1.6479814
+      outSlope: 1.6479814
+      tangentMode: 34
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0.080508575
+      outSlope: 0.080508575
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.13620935
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  sizeCurveZ:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 1.697997
+      outSlope: 1.697997
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.3581605
+    - serializedVersion: 3
+      time: 0.22295818
+      value: 0.7585405
+      inSlope: 2.9622345
+      outSlope: 2.9622345
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.2627316
+    - serializedVersion: 3
+      time: 0.43702334
+      value: 0.9689957
+      inSlope: -0.35034662
+      outSlope: -0.35034662
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.16506205
+    - serializedVersion: 3
+      time: 0.9999765
+      value: -0.0000012926757
+      inSlope: -0.46046644
+      outSlope: -0.46046644
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.1760866
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  enableAngleAnim: 0
+  splashStartAngle: {x: -94.5, y: 0, z: 0}
+  splashEndAngle: {x: -94.5, y: 0, z: 0}
+  splashAngleRandomRange: {x: 0, y: 180, z: 0}
 --- !u!114 &1685147726
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1800,13 +1983,15 @@ MonoBehaviour:
   rainOcclusionFar: 160
   rainOcclusionHeight: 70
   rainOcclusionDepthBias: 0.002
+  precipitationOcclusionFadeRange: 0.5
+  snowSettleDepth: 0.5
   useGlobalWind3D: 0
   globalWindVelocityScale: 0.08
   rainWindStokes: 0.12
   snowWindStokes: 0.62
   snowGravityFallScale: 0.42
   rain:
-    amount: 0.068
+    amount: 0
     color: {r: 1, g: 1, b: 1, a: 1}
     colorVariation: {r: 1, g: 1, b: 1, a: 1}
     fallSpeed: 4
@@ -1967,83 +2152,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1711734822}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1001 &1779606753
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 1178785685901581848, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3252523044463365802, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 4614695134777514218, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5934149034062650016, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 6775499775926310110, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -35.10521
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -0.88781
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -42.2414
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7392115289541827938, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 9096402326393282987, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
-      propertyPath: m_Name
-      value: Splash04
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 2ba65cf9583d1c741a1808c7bc254c9e, type: 3}
 --- !u!1 &1856583128
 GameObject:
   m_ObjectHideFlags: 0
@@ -2248,4 +2356,4 @@ SceneRoots:
   - {fileID: 1156326280}
   - {fileID: 499139524}
   - {fileID: 1685147728}
-  - {fileID: 1779606753}
+  - {fileID: 477212532}

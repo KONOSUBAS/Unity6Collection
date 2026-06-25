@@ -7,10 +7,14 @@ struct SplashData
     float  startTime;
     float3 normalWS;
     float  lifeTime;
-    float  size;
-    float  rotation;
+    float3 startsize;
     float  intensity;
-    float  _padding;
+    float3 endsize;
+    float  _pad0;
+    float3 startangle;
+    float  _pad1;
+    float3 endangle;
+    float  _pad2;
 };
 
 Texture2D<float> _CameraDepthTexture;
@@ -49,7 +53,10 @@ float _DistanceDensityCompensation;
 float _DistanceDensityRefDist;
 
 float _SplashLifeTime;
-float _SplashSize;
+float3 _SplashStartSize;
+float3 _SplashStartAngle;
+float3 _SplashEndAngle;
+float3 _SplashAngleRandomRange;
 float _SplashIntensity;
 float _CurrentTime;
 
@@ -291,15 +298,25 @@ void CSBlindProbeEmitPoints(uint3 dispatchThreadId : SV_DispatchThreadID)
     InterlockedAdd(_SplashWriteHead[0], 1u, ringSlot);
     uint writeIndex = ringSlot % _SplashBufferSize;
 
+    // Per-spawn random angle offset, baked into both start and end
+    float3 randAngle;
+    randAngle.x = (Hash21(float2(probeId)     * 7.31 + float(_FrameIndex) * 0.19) * 2.0 - 1.0) * _SplashAngleRandomRange.x;
+    randAngle.y = (Hash21(float2(probeId.yx)  * 3.17 + float(_FrameIndex) * 0.73) * 2.0 - 1.0) * _SplashAngleRandomRange.y;
+    randAngle.z = (Hash21(float2(probeId)     * 4.73 + float(_FrameIndex) * 0.43) * 2.0 - 1.0) * _SplashAngleRandomRange.z;
+
     SplashData splash;
     splash.positionWS = positionWS;
     splash.startTime  = _CurrentTime;
     splash.normalWS   = normalWS;
     splash.lifeTime   = _SplashLifeTime;
-    splash.size       = _SplashSize;
-    splash.rotation   = 0.0;
+    splash.startsize  = _SplashStartSize;
     splash.intensity  = _SplashIntensity * upDot;
-    splash._padding   = 0.0;
+    splash.endsize    = 0.0;  // unused: size animation handled by LUT in shader
+    splash._pad0      = 0.0;
+    splash.startangle = _SplashStartAngle + randAngle;
+    splash._pad1      = 0.0;
+    splash.endangle   = _SplashEndAngle   + randAngle;
+    splash._pad2      = 0.0;
     _SplashBuffer[writeIndex] = splash;
 }
 

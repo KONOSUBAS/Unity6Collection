@@ -70,7 +70,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GPUScreenSpaceParticles.RainSplashGpuDrivenRendererFeature
   m_Active: 1
   settings:
-    passEvent: 400
+    passEvent: 450
 --- !u!114 &7833122117494664109
 MonoBehaviour:
   m_ObjectHideFlags: 0

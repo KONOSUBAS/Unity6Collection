@@ -2,22 +2,42 @@
 #define RAIN_SPLASH_EFFECT_COMMON_INCLUDED
 
 // SplashData layout — must match your generation compute shader.
-// Stride: 48 bytes (12 floats), 16-byte aligned rows.
+// Stride: 96 bytes (24 floats), 16-byte aligned rows.
 struct SplashData
 {
     float3 positionWS;    // 12B
     float  startTime;     //  4B  — _Time.y at spawn      (row 0: 16B)
     float3 normalWS;      // 12B
     float  lifeTime;      //  4B  — duration in seconds    (row 1: 16B)
-    float  size;          //  4B
-    float  rotation;      //  4B  — radians around normal
-    float  intensity;     //  4B
-    float  _padding;      //  4B                           (row 2: 16B)
+    float3 startsize;     // 12B
+    float  intensity;     //  4B                           (row 2: 16B)
+    float3 endsize;       // 12B
+    float  _pad0;         //  4B                           (row 3: 16B)
+    float3 startangle;    // 12B  — euler angles (radians) at birth
+    float  _pad1;         //  4B                           (row 4: 16B)
+    float3 endangle;      // 12B  — euler angles (radians) at death
+    float  _pad2;         //  4B                           (row 5: 16B)
 };
 
 float SplashGetLifeNorm(SplashData s, float currentTime)
 {
     return saturate((currentTime - s.startTime) / max(s.lifeTime, 1e-5));
+}
+
+// Rotate pos around world axes: Rx then Ry then Rz (XYZ intrinsic, radians)
+float3 SplashRotate(float3 eulerRad, float3 pos)
+{
+    float cx = cos(eulerRad.x), sx = sin(eulerRad.x);
+    float cy = cos(eulerRad.y), sy = sin(eulerRad.y);
+    float cz = cos(eulerRad.z), sz = sin(eulerRad.z);
+
+    // Combined matrix: Rz * Ry * Rx
+    float3x3 R = float3x3(
+         cy*cz,  sx*sy*cz - cx*sz,  cx*sy*cz + sx*sz,
+         cy*sz,  sx*sy*sz + cx*cz,  cx*sy*sz - sx*cz,
+           -sy,           sx*cy,             cx*cy
+    );
+    return mul(R, pos);
 }
 
 void SplashBuildRotatedBasis(float3 normalWS, float rotationRad,

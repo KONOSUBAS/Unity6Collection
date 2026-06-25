@@ -12,7 +12,7 @@ namespace GPUScreenSpaceParticles
         private static readonly HashSet<RainSplashGpuDrivenSystem> s_Instances = new HashSet<RainSplashGpuDrivenSystem>();
         internal static IReadOnlyCollection<RainSplashGpuDrivenSystem> ActiveInstances => s_Instances;
 
-        private const int SplashDataStride = 48; // See RainSplashEffectCommon.hlsl
+        private const int SplashDataStride = 96; // See RainSplashEffectCommon.hlsl
 
         [Header("Blind Probe Compute")]
         public ComputeShader rainSplashCompute;
@@ -38,9 +38,22 @@ namespace GPUScreenSpaceParticles
         public Material splashMaterial;
         [Min(16)] public int maxSplashCount = 1024;
         [Min(0.1f)] public float splashLifeTime = 0.5f;
-        [Min(0.01f)] public float splashSize = 0.15f;
         [Range(0f, 1f)] public float splashIntensity = 1.0f;
         public bool enableSplashRendering = true;
+
+        [Header("Size")]
+        public bool enableSizeAnim = false;
+        public Vector3 splashBaseSize = new Vector3(0.15f, 0.15f, 0.15f);
+        [Min(8)] public int lutResolution = 64;
+        public AnimationCurve sizeCurveX = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+        public AnimationCurve sizeCurveY = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+        public AnimationCurve sizeCurveZ = AnimationCurve.EaseInOut(0f, 1f, 1f, 0f);
+
+        [Header("Angle")]
+        public bool enableAngleAnim = false;
+        public Vector3 splashStartAngle = Vector3.zero;
+        public Vector3 splashEndAngle   = Vector3.zero;
+        public Vector3 splashAngleRandomRange = Vector3.zero;
 
         private ComputeBuffer _probePointCounter;
         private ComputeBuffer _drawArgs;
@@ -56,6 +69,7 @@ namespace GPUScreenSpaceParticles
         private ComputeBuffer _splashDrawArgs;
         private MaterialPropertyBlock _splashPropertyBlock;
         private Mesh _splashQuadMesh;
+        private Texture2D _animLUT;
 
         private int _lastFrameExecuted = -1;
         private int _lastCameraId = -1;
@@ -72,7 +86,7 @@ namespace GPUScreenSpaceParticles
 
         /// <summary>
         /// The SplashData buffer. Your generation compute writes entries here.
-        /// Stride = 48 bytes, layout see RainSplashEffectCommon.hlsl.
+        /// Stride = 96 bytes, layout see RainSplashEffectCommon.hlsl.
         /// </summary>
         public ComputeBuffer SplashBuffer => _splashBuffer;
         public int MaxSplashCount => maxSplashCount;
@@ -81,6 +95,7 @@ namespace GPUScreenSpaceParticles
         {
             s_Instances.Add(this);
             EnsureResources();
+            BakeAnimLUT();
         }
 
         private void OnDisable()
@@ -181,7 +196,51 @@ namespace GPUScreenSpaceParticles
             if (_splashQuadMesh != null)
                 DestroyImmediate(_splashQuadMesh);
             _splashQuadMesh = null;
+
+            if (_animLUT != null)
+                DestroyImmediate(_animLUT);
+            _animLUT = null;
         }
+
+        private void BakeAnimLUT()
+        {
+            int n = Mathf.Max(lutResolution, 8);
+
+            if (_animLUT == null || _animLUT.width != n || _animLUT.height != 1)
+            {
+                if (_animLUT != null)
+                    DestroyImmediate(_animLUT);
+                _animLUT = new Texture2D(n, 1, TextureFormat.RGBAFloat, false, true);
+                _animLUT.filterMode = FilterMode.Bilinear;
+                _animLUT.wrapMode   = TextureWrapMode.Clamp;
+                _animLUT.name       = "SplashAnimLUT";
+            }
+
+            var pixels = new Color[n];
+            for (int i = 0; i < n; i++)
+            {
+                float t = n > 1 ? i / (float)(n - 1) : 0f;
+                pixels[i] = new Color(
+                    sizeCurveX.Evaluate(t),
+                    sizeCurveY.Evaluate(t),
+                    sizeCurveZ.Evaluate(t),
+                    1f);
+            }
+            _animLUT.SetPixels(pixels);
+            _animLUT.Apply(false);
+
+            if (splashMaterial != null)
+                splashMaterial.SetTexture("_AnimLUT", _animLUT);
+        }
+
+#if UNITY_EDITOR
+        private void OnValidate()
+        {
+            // Re-bake whenever a curve or resolution is changed in the Inspector
+            if (isActiveAndEnabled)
+                BakeAnimLUT();
+        }
+#endif
 
         internal void ExecuteForCameraWithRTHandles(CommandBuffer cmd, Camera cam, RTHandle depthTexture, RTHandle normalsTexture, int normalEncodingMode)
         {
@@ -266,7 +325,10 @@ namespace GPUScreenSpaceParticles
             rainSplashCompute.SetFloat("_DistanceDensityRefDist", distanceDensityRefDist);
             rainSplashCompute.SetFloat("_CurrentTime", Time.time);
             rainSplashCompute.SetFloat("_SplashLifeTime", splashLifeTime);
-            rainSplashCompute.SetFloat("_SplashSize", splashSize);
+            rainSplashCompute.SetVector("_SplashStartSize", splashBaseSize);
+            rainSplashCompute.SetVector("_SplashStartAngle",        splashStartAngle        * Mathf.Deg2Rad);
+            rainSplashCompute.SetVector("_SplashEndAngle",          enableAngleAnim ? (Vector4)(splashEndAngle * Mathf.Deg2Rad) : (Vector4)(splashStartAngle * Mathf.Deg2Rad));
+            rainSplashCompute.SetVector("_SplashAngleRandomRange",  splashAngleRandomRange  * Mathf.Deg2Rad);
             rainSplashCompute.SetFloat("_SplashIntensity", splashIntensity);
             rainSplashCompute.SetVector("_CameraPositionWS", cam.transform.position);
             rainSplashCompute.SetVector("_ZBufferParams", Shader.GetGlobalVector("_ZBufferParams"));
@@ -348,6 +410,9 @@ namespace GPUScreenSpaceParticles
                 splashMaterial.enableInstancing = true;
                 LogDiagnostic($"Enabled GPU Instancing on splash material '{splashMaterial.name}'.");
             }
+
+            splashMaterial.SetKeyword(new UnityEngine.Rendering.LocalKeyword(splashMaterial.shader, "_SIZE_ANIM"),  enableSizeAnim);
+            splashMaterial.SetKeyword(new UnityEngine.Rendering.LocalKeyword(splashMaterial.shader, "_ANGLE_ANIM"), enableAngleAnim);
 
             // Draw args 直接从 C# 侧写入，instanceCount 固定为 maxSplashCount
             // Shader 通过 startTime/lifeTime 自行跳过死亡粒子

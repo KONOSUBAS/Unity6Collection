@@ -64,6 +64,10 @@ public class PrecipitationManager : MonoBehaviour
     [Min(10f), SerializeField] private float rainOcclusionFar = 160f;
     [Min(1f), SerializeField] private float rainOcclusionHeight = 70f;
     [Min(0f), SerializeField] private float rainOcclusionDepthBias = 0.002f;
+    [Tooltip("遮挡边界过渡带宽度（世界空间单位）。值越大边缘越柔和，适合雪的飘摆；雨保持较小值即可。")]
+    [Min(0f), SerializeField] private float precipitationOcclusionFadeRange = 0.5f;
+    [Tooltip("雪落地后静止淡出的范围（世界空间单位）。粒子穿入表面的深度用作「落地后的时间」驱动淡出，0 = 关闭。")]
+    [Min(0f), SerializeField] private float snowSettleDepth = 0.5f;
 
     [Header("3D 全局风 (GlobalWind3D) — 物理近似")]
     [Tooltip("在 shader 内用 SampleWindVolume：合速度方向 normalize(g_ws + k*V_air)，沿该方向下落；k 雨雪分离。需 GlobalWind3D。")]
@@ -165,11 +169,12 @@ public class PrecipitationManager : MonoBehaviour
             1f);
         
         RenderEnvironmentParticles(
-            snow, 
+            snow,
             CreateMaterialIfNull("Hidden/Environment/GridSnowParticle", ref _snowMaterial), _cachedMaxTravelDistance,
             _cachedWindRotationMatrix,
             snowWindStokes,
             snowGravityFallScale);
+        _snowMaterial?.SetFloat("_SnowSettleDepth", snowSettleDepth);
     }
     
     void OnPlayerGridChange(Vector3Int playerGrid) {
@@ -238,7 +243,7 @@ public class PrecipitationManager : MonoBehaviour
             the max travel distance the hypotenuse of a right triangle with it's adjacent
             side as the grid size
                     |\
-                    |a\         
+                    |a\
           gridSize  |  \
                     |   \
                     |    \
@@ -318,7 +323,7 @@ public class PrecipitationManager : MonoBehaviour
                 _rainOcclusionCamera.farClipPlane,
                 rainOcclusionDepthBias,
                 1f,
-                0f));
+                precipitationOcclusionFadeRange));
         }
         else
         {

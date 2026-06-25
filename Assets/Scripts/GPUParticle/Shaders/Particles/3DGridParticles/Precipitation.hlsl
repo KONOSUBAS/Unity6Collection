@@ -23,6 +23,8 @@ float4x4 rotationMatrix90(float3 axis) {
 TEXTURE2D(_MainTex); SAMPLER(sampler_MainTex);
 TEXTURE2D(_NoiseTex); SAMPLER(sampler_NoiseTex);
 TEXTURE2D(_RainDirDepthTex); SAMPLER(sampler_RainDirDepthTex);
+TEXTURE2D_X_FLOAT(_CameraDepthTexture);
+float4 _CameraDepthTexture_TexelSize;
 
 #define VERTEX_THRESHOLD_LEVELS 4
 
@@ -53,7 +55,8 @@ float _PrecipitationWindStokes;
 float _PrecipitationGravityFallScale;
 float4x4 _RainDirViewMatrix;
 float4x4 _RainDirVP;
-float4 _RainDirDepthParams; // x = farDistance, y = depthBiasWS, z = enabled, w = unused
+float4 _RainDirDepthParams; // x = farDistance, y = depthBiasWS, z = enabled, w = fadeRange
+float _SnowSettleDepth;     // world-space overshoot range for snow landing fade (0 = disabled)
 
 struct MeshData
 {
@@ -103,11 +106,35 @@ void AddVertex (inout TriangleStream<g2f> stream, float3 vertex, float2 uv, floa
 }
 
 void CreateQuad (inout TriangleStream<g2f> stream, float3 bottomMiddle, float3 topMiddle, float3 perpDir, float colorVariation, float opacity)
-{    
+{
     AddVertex (stream, bottomMiddle - perpDir, float2(0, 0), colorVariation, opacity);
     AddVertex (stream, bottomMiddle + perpDir, float2(1, 0), colorVariation, opacity);
     AddVertex (stream, topMiddle - perpDir, float2(0, 1), colorVariation, opacity);
     AddVertex (stream, topMiddle + perpDir, float2(1, 1), colorVariation, opacity);
+    stream.RestartStrip();
+}
+
+// World-space vertex/quad helpers used by the snow landing (settled) pass.
+void AddVertexWS(inout TriangleStream<g2f> stream, float3 vertexWS, float2 uv, float colorVariation, float opacity)
+{
+    g2f OUT;
+    ZERO_INITIALIZE(g2f, OUT);
+    UNITY_INITIALIZE_VERTEX_OUTPUT_STEREO(OUT);
+    OUT.pos = TransformWorldToHClip(vertexWS);
+    OUT.Sh = SampleSH(float3(0, 1, 0));
+    OUT.positionWS = vertexWS;
+    OUT.uv.xy = uv;
+    OUT.uv.z = opacity;
+    OUT.uv.w = colorVariation;
+    stream.Append(OUT);
+}
+
+void CreateQuadWS(inout TriangleStream<g2f> stream, float3 bottomMiddleWS, float3 topMiddleWS, float3 perpDirWS, float colorVariation, float opacity)
+{
+    AddVertexWS(stream, bottomMiddleWS - perpDirWS, float2(0, 0), colorVariation, opacity);
+    AddVertexWS(stream, bottomMiddleWS + perpDirWS, float2(1, 0), colorVariation, opacity);
+    AddVertexWS(stream, topMiddleWS - perpDirWS,    float2(0, 1), colorVariation, opacity);
+    AddVertexWS(stream, topMiddleWS + perpDirWS,    float2(1, 1), colorVariation, opacity);
     stream.RestartStrip();
 }
 
@@ -179,8 +206,8 @@ float3 EvaluatePrecipitationPositionOS(PrecipitationTrajectory trajectory, float
     return trajectory.anchorOS + trajectory.downDirOS * travelDistance + EvaluatePrecipitationFlutterOffset(trajectory, travelDistance, noise);
 }
 
-#if defined(RAIN)
-float ComputeRainVisibility(float3 positionWS)
+// Global direction occlusion — shared by both rain and snow
+float ComputePrecipitationVisibility(float3 positionWS)
 {
     float enabled = step(0.5, _RainDirDepthParams.z);
 
@@ -195,11 +222,15 @@ float ComputeRainVisibility(float3 positionWS)
     float sceneDepthWS = sceneDepthN * farDistance - _RainDirDepthParams.y;
 
     float noHit = step(0.9999, sceneDepthN);
-    float aboveSurface = step(particleDepthWS, sceneDepthWS);
-    float occluded = enabled * insideMap * (1.0 - max(noHit, aboveSurface));
+    // Soft fade: depthDiff > 0 means particle is above/ahead of surface (safe),
+    // depthDiff < 0 means particle is behind surface (occluded).
+    // _RainDirDepthParams.w = fadeRange (world-space transition band).
+    float depthDiff = sceneDepthWS - particleDepthWS;
+    float fadeRange = max(_RainDirDepthParams.w, 1e-5);
+    float softAboveSurface = saturate(depthDiff / fadeRange);
+    float occluded = enabled * insideMap * (1.0 - max(noHit, softAboveSurface));
     return 1.0 - occluded;
 }
-#endif
 
 /*
     this geom function actually builds the quad from each vertex in the
@@ -208,7 +239,7 @@ float ComputeRainVisibility(float3 positionWS)
 #if defined(RAIN)
 [maxvertexcount(8)] // rain draws 2 quads
 #else
-[maxvertexcount(4)] // snow draws one quad that's billboarded towards the camera
+[maxvertexcount(8)] // snow: 1 flying quad + 1 settled quad when landing
 #endif
 void geom(point MeshData IN[1], inout TriangleStream<g2f> stream) {    
 
@@ -236,10 +267,9 @@ void geom(point MeshData IN[1], inout TriangleStream<g2f> stream) {
 
     float3 positionWS = TransformObjectToWorld(pos);
 
-    #if defined(RAIN)
-    if (ComputeRainVisibility(positionWS) <= 0.0)
+    float occVisibility = ComputePrecipitationVisibility(positionWS);
+    if (occVisibility <= 0.0)
         return;
-    #endif
 
     float3 cameraPositionWS = GetCameraPositionWS();
     float3 vectorFromCam = positionWS - cameraPositionWS;
@@ -272,7 +302,8 @@ void geom(point MeshData IN[1], inout TriangleStream<g2f> stream) {
     // this way the particle fades out as it get's too far, and doesnt just pop out of existence
     float camDistanceInterpolation = 1.0 - min(max(distanceForFade - _CameraRange.x, 0) / max(_CameraRange.y - _CameraRange.x, 1e-5), 1);
     opacity *= camDistanceInterpolation;
-    
+    opacity *= occVisibility;
+
     if (opacity <= 0)
         return;
 
@@ -305,6 +336,59 @@ void geom(point MeshData IN[1], inout TriangleStream<g2f> stream) {
     // rain draws 2 quads perpendicular to eachotehr
     rightDirection = mul((float3x3)rotationMatrix90(quadUpDirection), rightDirection);
     CreateQuad (stream, pos, topMiddle, rightDirection, colorVariation, opacity);
+    #endif
+
+    #if !defined(RAIN)
+    // ── Snow landing: detect surface collision via screen-space depth ──
+    // One-frame offset is acceptable here as motion vectors provide TAA/reprojection compensation.
+    //
+    // When a particle's eye depth exceeds the scene depth (overshoot > 0), it has passed through
+    // a surface. Reconstruct the surface world position via UNITY_MATRIX_I_VP, render a flat
+    // settled quad there, and fade it out as overshoot grows.
+    if (_SnowSettleDepth > 0.0)
+    {
+        float4 posCS           = TransformWorldToHClip(positionWS);
+        float  particleEyeDepth = posCS.w;
+        float2 screenUV        = posCS.xy / posCS.w * 0.5 + 0.5;
+        #if UNITY_UV_STARTS_AT_TOP
+        screenUV.y = 1.0 - screenUV.y;
+        #endif
+
+        bool inScreen = all(screenUV > 0.001) && all(screenUV < 0.999) && (particleEyeDepth > 0.01);
+        if (inScreen)
+        {
+            float2 depthTextureSize = max(_ScaledScreenParams.xy, float2(1.0, 1.0));
+            uint2 depthPixelCoord   = (uint2)clamp(screenUV * depthTextureSize, float2(0.0, 0.0), depthTextureSize - 1.0);
+            float rawDepth          = LOAD_TEXTURE2D_X(_CameraDepthTexture, depthPixelCoord).r;
+            float sceneEyeDepth = LinearEyeDepth(rawDepth, _ZBufferParams);
+            float overshoot     = max(0.0, particleEyeDepth - sceneEyeDepth); // > 0 = behind surface
+
+            if (overshoot > 0.0)
+            {
+                float settleOpacity = opacity * (1.0 - saturate(overshoot / _SnowSettleDepth));
+                if (settleOpacity > 0.001)
+                {
+                    // Reconstruct surface world-space position from depth buffer
+                    float2 ndc = screenUV * 2.0 - 1.0;
+                    #if UNITY_UV_STARTS_AT_TOP
+                    ndc.y = -ndc.y;
+                    #endif
+                    float4 surfaceWorldH = mul(UNITY_MATRIX_I_VP, float4(ndc, rawDepth, 1.0));
+                    float3 surfaceWS     = surfaceWorldH.xyz / surfaceWorldH.w;
+                    float3 center        = surfaceWS + float3(0, 0.02, 0); // tiny lift to avoid z-fight
+
+                    // Flat settled flake with per-particle random orientation in the ground plane
+                    float  angle        = noise.x * 6.2832;
+                    float3 settledRight = float3( cos(angle), 0.0, sin(angle)) * quadSize.x * 0.5;
+                    float3 settledFwd   = float3(-sin(angle), 0.0, cos(angle));
+                    CreateQuadWS(stream,
+                        center - settledFwd * quadSize.y * 0.3,
+                        center + settledFwd * quadSize.y * 0.3,
+                        settledRight, colorVariation, settleOpacity);
+                }
+            }
+        }
+    }
     #endif
 }
 

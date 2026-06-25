@@ -12,7 +12,7 @@ Shader "Hidden/Environment/GridSnowParticle"
             "IgnoreProjector" = "True"  
         }
         LOD 100
-        CULL FRONT
+        Cull Off
         Blend One OneMinusSrcAlpha
         ZWrite Off
 
